@@ -3241,15 +3241,19 @@ def crack(args):
         for f in (root / "img").glob("*.jpg"):
             if f.name.startswith(("p_", "loc_")):
                 shutil.copy(f, root / "portraits" / f.name)
-        # voices
+        # voices: older voice files are moved aside so they can never be mixed in
+        _old = root / "audio_old"; _old.mkdir(exist_ok=True)
+        for f in list((root / "audio").glob("*")):
+            if f.is_file() and "_v3" not in f.name and f.name != "disclaimer_v3.mp3":
+                shutil.move(str(f), str(_old / f.name))
         voices, total = {}, 0.0
         for cid, c in CK_CHARS.items():
             voices[cid] = {"gem": c[2], "voice": c[3], "pitch": c[4]}
         durs = []
         for i, (seg, spk, line, vi, pic, refs, mood) in enumerate(SHOTS):
             if spk:
-                ap = root / "audio" / f"{i:02}_{spk}_{hashlib.md5(line.encode()).hexdigest()[:6]}_v2.mp3"
-                TTS_PACE[0] = (", as a slow rhythmic chant" if seg in (1, 8) else ", slowly and clearly")
+                ap = root / "audio" / f"{i:02}_{spk}_{hashlib.md5(line.encode()).hexdigest()[:6]}_v3.mp3"
+                TTS_PACE[0] = (", as spoken rhymed verse in a steady speaking voice, not sung" if seg in (1, 8) else ", at a normal natural conversational pace")
                 for _a in range(2):
                     ck_speak(line, voices[spk], ap, "narrator" if spk == "narrator" else "")
                     if ap.with_suffix(".ok").exists():
@@ -3283,8 +3287,8 @@ def crack(args):
     DAYCAP[0] = max(DAYCAP[0], est * 1.5 + 2.0)
     # intro: spoken disclaimer, then the title
     music0 = music_track("calm", root)
-    dv = root / "audio" / "disclaimer_v2.mp3"
-    TTS_PACE[0] = ", slowly and clearly"
+    dv = root / "audio" / "disclaimer_v3.mp3"
+    TTS_PACE[0] = ", at a normal natural conversational pace"
     ck_speak(CK_DISCLAIMER, voices["narrator"], dv, "narrator")
     intro1 = card(root, "disclaimer", [CK_DISCLAIMER, "", "AI-generated."], duration(dv) + 4.5, music0, voice=dv)
     intro2 = card(root, "title", ["The Small Crack"], 4, music0)
@@ -3402,7 +3406,7 @@ def crack(args):
     sys.exit(f"FINISHED: {final} ({duration(final) / 60:.1f} min)\nIn Files: Internal storage, Download, AutoStory25, episodes, crack01. Also the 8 parts are in crack01/parts (seg1.mp4 to seg8.mp4).\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "57"
+VERSION = "58"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
