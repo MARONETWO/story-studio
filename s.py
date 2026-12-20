@@ -3177,16 +3177,10 @@ def ck_audio_check(ap, line, kind):
         return {"ok": True, "problem": ""}
 
 def ck_speak(text, v, out, role):
-    """A character keeps ONE voice: Google's voice is tried three times before the backup voice is ever used."""
+    """Edge voices only: free, steady, one fixed English voice per character, normal pace. Google's voice quota ran out."""
     if done(out):
         return
-    for _ in range(3):
-        GEM_TTS["fails"] = 0
-        GEM_TTS["off"] = False
-        if gem_tts(text, v, out, "calm", "", role):
-            return
-        time.sleep(2)
-    speak(text, v, out, "calm", "", role)
+    speak(text, {**v, "gem": None}, out, "calm", "", role)
 
 def ck_still(img, secs, out):
     tmp = out.with_name("tmp_" + out.name)
@@ -3244,7 +3238,7 @@ def crack(args):
         # voices: older voice files are moved aside so they can never be mixed in
         _old = root / "audio_old"; _old.mkdir(exist_ok=True)
         for f in list((root / "audio").glob("*")):
-            if f.is_file() and "_v3" not in f.name and f.name != "disclaimer_v3.mp3":
+            if f.is_file() and "_v4" not in f.name and f.name != "disclaimer_v4.mp3":
                 shutil.move(str(f), str(_old / f.name))
         voices, total = {}, 0.0
         for cid, c in CK_CHARS.items():
@@ -3252,7 +3246,7 @@ def crack(args):
         durs = []
         for i, (seg, spk, line, vi, pic, refs, mood) in enumerate(SHOTS):
             if spk:
-                ap = root / "audio" / f"{i:02}_{spk}_{hashlib.md5(line.encode()).hexdigest()[:6]}_v3.mp3"
+                ap = root / "audio" / f"{i:02}_{spk}_{hashlib.md5(line.encode()).hexdigest()[:6]}_v4.mp3"
                 TTS_PACE[0] = (", as spoken rhymed verse in a steady speaking voice, not sung" if seg in (1, 8) else ", at a normal natural conversational pace")
                 for _a in range(2):
                     ck_speak(line, voices[spk], ap, "narrator" if spk == "narrator" else "")
@@ -3287,7 +3281,7 @@ def crack(args):
     DAYCAP[0] = max(DAYCAP[0], est * 1.5 + 2.0)
     # intro: spoken disclaimer, then the title
     music0 = music_track("calm", root)
-    dv = root / "audio" / "disclaimer_v3.mp3"
+    dv = root / "audio" / "disclaimer_v4.mp3"
     TTS_PACE[0] = ", at a normal natural conversational pace"
     ck_speak(CK_DISCLAIMER, voices["narrator"], dv, "narrator")
     intro1 = card(root, "disclaimer", [CK_DISCLAIMER, "", "AI-generated."], duration(dv) + 4.5, music0, voice=dv)
@@ -3406,7 +3400,7 @@ def crack(args):
     sys.exit(f"FINISHED: {final} ({duration(final) / 60:.1f} min)\nIn Files: Internal storage, Download, AutoStory25, episodes, crack01. Also the 8 parts are in crack01/parts (seg1.mp4 to seg8.mp4).\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "58"
+VERSION = "59"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
