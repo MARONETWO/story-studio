@@ -1591,7 +1591,7 @@ def gem_tts(text, v, out, mood, accent, role):
             "comic": "playfully", "calm": "naturally"}.get(mood, "naturally")
     who = " as a storyteller" if role == "narrator" else ""
     acc = f" with a natural {accent} accent" if accent else ""
-    prompt = f"Say{who} {tone}{acc}, in a clear, full, audible voice at normal speaking volume, never whispering or murmuring{TTS_PACE[0]}: {text}"
+    prompt = f"Say{who} {tone}{acc}{TTS_PACE[0]}: {text}"
     models = [os.environ["GEMINI_TTS_MODEL"]] if os.environ.get("GEMINI_TTS_MODEL") else ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"]
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                        "generationConfig": {"responseModalities": ["AUDIO"],
@@ -3166,7 +3166,7 @@ def ck_audio_check(ap, line, kind):
     try:
         want = {"boy": "a boy or young male voice", "woman": "a female voice", "man": "a male voice"}.get(kind, "a clear voice")
         q = (f'Listen to this audio. The expected words are: "{line}". The speaker must be {want}. Check: the words are spoken correctly and completely, nothing is repeated, '
-             "the voice is clear and at normal or loud volume (not a whisper, not a murmur), no strange noises or music. "
+             "the language is English (a light accent is fine and must NOT be penalised), the voice is clear and at normal or loud volume (not a whisper, not a murmur), no strange noises or music. "
              'Reply JSON only: {"ok": true/false, "heard": "words you heard", "problem": "one short sentence"}')
         r = llm(q, [("audio/mp3", ap.read_bytes())], cheap=True, temp=0.1)
         return r if isinstance(r, dict) else {"ok": True, "problem": ""}
@@ -3175,6 +3175,18 @@ def ck_audio_check(ap, line, kind):
     except (RuntimeError, ValueError, KeyError, QuotaDone, BadKey) as e:
         log(f"Voice check could not run ({str(e)[:80]})")
         return {"ok": True, "problem": ""}
+
+def ck_speak(text, v, out, role):
+    """A character keeps ONE voice: Google's voice is tried three times before the backup voice is ever used."""
+    if done(out):
+        return
+    for _ in range(3):
+        GEM_TTS["fails"] = 0
+        GEM_TTS["off"] = False
+        if gem_tts(text, v, out, "calm", "", role):
+            return
+        time.sleep(2)
+    speak(text, v, out, "calm", "", role)
 
 def ck_still(img, secs, out):
     tmp = out.with_name("tmp_" + out.name)
@@ -3236,10 +3248,10 @@ def crack(args):
         durs = []
         for i, (seg, spk, line, vi, pic, refs, mood) in enumerate(SHOTS):
             if spk:
-                ap = root / "audio" / f"{i:02}_{spk}_{hashlib.md5(line.encode()).hexdigest()[:6]}.mp3"
-                TTS_PACE[0] = (", as a slow, steady, rhythmic folk chant with a gentle sing-song melody, stressing each rhyme, with a pause at the end of each line" if seg in (1, 8) else ", slowly and calmly, with clear pauses between phrases")
+                ap = root / "audio" / f"{i:02}_{spk}_{hashlib.md5(line.encode()).hexdigest()[:6]}_v2.mp3"
+                TTS_PACE[0] = (", as a slow rhythmic chant" if seg in (1, 8) else ", slowly and clearly")
                 for _a in range(2):
-                    speak(line, voices[spk], ap, "calm", "Vietnamese", "narrator" if spk == "narrator" else "")
+                    ck_speak(line, voices[spk], ap, "narrator" if spk == "narrator" else "")
                     if ap.with_suffix(".ok").exists():
                         break
                     r = ck_audio_check(ap, line, CK_CHARS[spk][1])
@@ -3271,9 +3283,9 @@ def crack(args):
     DAYCAP[0] = max(DAYCAP[0], est * 1.5 + 2.0)
     # intro: spoken disclaimer, then the title
     music0 = music_track("calm", root)
-    dv = root / "audio" / "disclaimer.mp3"
-    TTS_PACE[0] = ", slowly and calmly, with clear pauses between sentences"
-    speak(CK_DISCLAIMER, voices["narrator"], dv, "calm", "", "narrator")
+    dv = root / "audio" / "disclaimer_v2.mp3"
+    TTS_PACE[0] = ", slowly and clearly"
+    ck_speak(CK_DISCLAIMER, voices["narrator"], dv, "narrator")
     intro1 = card(root, "disclaimer", [CK_DISCLAIMER, "", "AI-generated."], duration(dv) + 4.5, music0, voice=dv)
     intro2 = card(root, "title", ["The Small Crack"], 4, music0)
     intro = root / "parts" / "intro.mp4"
@@ -3390,7 +3402,7 @@ def crack(args):
     sys.exit(f"FINISHED: {final} ({duration(final) / 60:.1f} min)\nIn Files: Internal storage, Download, AutoStory25, episodes, crack01. Also the 8 parts are in crack01/parts (seg1.mp4 to seg8.mp4).\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "56"
+VERSION = "57"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
