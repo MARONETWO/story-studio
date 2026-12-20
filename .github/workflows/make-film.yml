@@ -1,0 +1,59 @@
+name: Make film
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type yes to allow spending money on WaveSpeed"
+        required: true
+        default: "no"
+      max_dollars:
+        description: "Never spend more than this many dollars (worst case price must be below it)"
+        required: true
+        default: "16"
+
+jobs:
+  film:
+    if: ${{ github.event.inputs.confirm == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install edge-tts
+      - name: Restore earlier work
+        uses: actions/cache/restore@v4
+        with:
+          path: out
+          key: film-none
+          restore-keys: film-
+      - name: Make The Small Crack
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
+          STORY_AUTO_YES_MAX: ${{ github.event.inputs.max_dollars }}
+        run: python s.py --crack --noupdate --out out
+      - name: Save work so a rerun continues
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: out
+          key: film-${{ github.run_id }}
+      - name: Finished film
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: small-crack-film
+          path: |
+            out/episodes/crack01/SMALL_CRACK.mp4
+            out/episodes/crack01/quality_report.txt
+            out/episodes/crack01/portraits
+          if-no-files-found: warn

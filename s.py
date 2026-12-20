@@ -3269,7 +3269,15 @@ def crack(args):
         print(f"The faces and places are in Files: Internal storage, Download, AutoStory25, episodes, crack01, portraits. Open them and look.")
         print(f"Price: about ${est:.2f} on your WaveSpeed account (480p, ${W3_RATE['480p']}/second), up to about ${est * 1.4:.2f} if the checker makes some shots again. Small Google charges are extra.")
         print("Type yes to make the video. Type faces to make new faces first. Anything else stops with nothing spent.")
-        ans = "yes" if TEST else (input("Your answer: ").strip().lower() if sys.stdin.isatty() else "")
+        _cap = os.environ.get("STORY_AUTO_YES_MAX", "").strip()
+        if _cap and not TEST:
+            try:
+                ans = "yes" if est * 1.4 <= float(_cap) else ""
+            except ValueError:
+                ans = ""
+            print(f"Cloud run: spending limit ${_cap}; the worst-case price is ${est * 1.4:.2f}. " + ("Going ahead." if ans == "yes" else "Too high: stopped."))
+        else:
+            ans = "yes" if TEST else (input("Your answer: ").strip().lower() if sys.stdin.isatty() else "")
         if ans == "faces":
             for f in list((root / "img").glob("p_*")) + list((root / "img").glob("loc_*")):
                 f.unlink()
@@ -3400,7 +3408,7 @@ def crack(args):
     sys.exit(f"FINISHED: {final} ({duration(final) / 60:.1f} min)\nIn Files: Internal storage, Download, AutoStory25, episodes, crack01. Also the 8 parts are in crack01/parts (seg1.mp4 to seg8.mp4).\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "59"
+VERSION = "60"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
