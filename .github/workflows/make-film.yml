@@ -11,10 +11,16 @@ on:
         description: "Spending limit in dollars. 0 = only make faces and voices, spend nothing on video"
         required: true
         default: "16"
+  push:
+    paths:
+      - ".github/test-run.txt"
+
+permissions:
+  contents: write
 
 jobs:
   film:
-    if: ${{ github.event.inputs.confirm == 'yes' }}
+    if: ${{ github.event_name == 'push' || github.event.inputs.confirm == 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -39,8 +45,10 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
-          STORY_AUTO_YES_MAX: ${{ github.event.inputs.max_dollars }}
-        run: python s.py --crack --noupdate --out out
+          STORY_AUTO_YES_MAX: ${{ github.event.inputs.max_dollars || '0' }}
+        run: |
+          set -o pipefail
+          python s.py --crack --noupdate --out out 2>&1 | tee "$RUNNER_TEMP/run.log"
       - name: Save work so a rerun continues
         if: always()
         uses: actions/cache/save@v4
@@ -57,3 +65,29 @@ jobs:
             out/episodes/crack01/quality_report.txt
             out/episodes/crack01/portraits
           if-no-files-found: warn
+      - name: Publish a cleaned log
+        if: always()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          p = os.path.join(os.environ["RUNNER_TEMP"], "run.log")
+          t = open(p, errors="replace").read() if os.path.exists(p) else "no log"
+          for k in ("GEMINI_API_KEY", "CF_API_TOKEN", "WAVESPEED_API_KEY", "CF_ACCOUNT_ID"):
+              v = os.environ.get(k, "")
+              if v:
+                  t = t.replace(v, "***")
+          open(os.path.join(os.environ["RUNNER_TEMP"], "run_clean.log"), "w").write(t[-80000:])
+          PY
+          git config user.name actions
+          git config user.email actions@users.noreply.github.com
+          git checkout --orphan runlogs
+          git rm -rf . -q
+          cp "$RUNNER_TEMP/run_clean.log" run_clean.log
+          git add run_clean.log
+          git commit -qm "log ${{ github.run_id }}"
+          git push -f origin runlogs
