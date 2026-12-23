@@ -48,7 +48,7 @@ jobs:
           STORY_AUTO_YES_MAX: ${{ github.event.inputs.max_dollars || '0' }}
         run: |
           set -o pipefail
-          python s.py --crack --noupdate --out out 2>&1 | tee "$RUNNER_TEMP/run.log"
+          STORY_UPDATED=1 python s.py --crack --out out 2>&1 | tee "$RUNNER_TEMP/run.log"
       - name: Save work so a rerun continues
         if: always()
         uses: actions/cache/save@v4
