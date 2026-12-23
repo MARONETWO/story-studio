@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: "Type yes to allow spending money on WaveSpeed"
+        description: "yes = go ahead (spends up to the limit below)"
         required: true
-        default: "no"
+        default: "yes"
       max_dollars:
-        description: "Never spend more than this many dollars (worst case price must be below it)"
+        description: "Spending limit in dollars. 0 = only make faces and voices, spend nothing on video"
         required: true
         default: "16"
 
