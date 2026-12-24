@@ -3451,9 +3451,9 @@ STORY = {
  "look": "Real documentary footage, vertical phone video, natural muted colours, steady camera, soft sunrise light, no text or subtitles on screen. ",
  "chars": {
     "jalal": ("Chacha Jalal", "man", "en-IN-PrabhatNeural", "-15Hz",
-              "62-year-old Lucknowi man, kind lined face, neat white moustache. White embroidered Lucknowi cap, cream chikankari kurta, black waistcoat."),
+              "62-year-old Lucknowi tailor, kind lined face, neat white moustache. White embroidered Lucknowi cap, cream chikankari kurta, black waistcoat."),
     "verma": ("Verma ji", "man", "en-GB-RyanNeural", "+0Hz",
-              "45-year-old Indian office clerk, round face, round glasses, thick black moustache. Half-sleeve blue-and-white checked shirt, grey trousers, a small cloth bag over one shoulder."),
+              "45-year-old Indian stationery shop owner, round face, round glasses, thick black moustache. Half-sleeve blue-and-white checked shirt, grey trousers, a small cloth bag over one shoulder."),
     "bablu": ("Bablu", "boy", "en-US-GuyNeural", "+30Hz",
               "15-year-old thin Indian boy with short black hair and a shy cheerful face. Faded grey T-shirt, a stained white apron, a checked cotton gamchha on his shoulder."),
  },
@@ -3472,34 +3472,35 @@ STORY = {
     "verma": "45-year-old man, round glasses, thick black moustache, checked shirt",
     "bablu": "15-year-old thin boy, short black hair, grey T-shirt, apron",
  },
- "place": ("An old-city street chai stall in Lucknow at sunrise: a steel counter with a steaming brass kettle, glass jars and a stack of tea glasses, a small hand-painted shop board above (no readable text), "
-           "weathered cream arched old buildings behind, soft golden sunrise light. On the counter stands one single golden samosa on a steel plate. No people."),
- "place_rule": "No people at all. An old-city chai stall: steel counter, steaming brass kettle, glasses, weathered cream arched buildings behind, soft sunrise light, one single samosa on a steel plate on the counter, nothing floating.",
- "place_video": "the Lucknow chai stall, steel counter in the foreground with the steaming kettle, cream arched old buildings behind, the same soft sunrise light",
- "present": [["jalal"], ["jalal"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma", "bablu"], ["jalal", "verma", "bablu"]],
+ "place": ("A narrow old-city lane in Lucknow at sunrise: in the foreground a steel-counter chai stall with a steaming brass kettle and tea glasses; on the left a small tailor's shop front with bolts of coloured cloth hanging; "
+           "on the right a small stationery shop front with notebooks and pens on display (no readable text anywhere); weathered cream arched old buildings, soft golden sunrise light. "
+           "One single golden samosa stands on a steel plate on the chai stall counter. No people."),
+ "place_rule": "No people at all. A narrow old-city lane: chai stall with steel counter and steaming kettle in the foreground, a tailor's shop front with coloured cloth on the left, a stationery shop front on the right, cream arched buildings, soft sunrise light, one single samosa on a steel plate on the counter, nothing floating.",
+ "place_video": "the narrow Lucknow lane: chai stall with steel counter and steaming kettle in the foreground, the tailor's shop front with coloured cloth on the left, the stationery shop front on the right, cream arched old buildings, the same soft sunrise light",
+ "present": [["jalal", "verma"], ["jalal", "verma"], ["jalal"], ["verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma", "bablu"]],
  "props": [
-    "One single golden samosa lies on a steel plate on the counter.",
-    "One single golden samosa lies on a steel plate on the counter.",
-    "One single golden samosa lies on a steel plate on the counter.",
-    "One single golden samosa lies on a steel plate on the counter.",
-    "One single golden samosa lies on a steel plate on the counter.",
+    "One single golden samosa stands on a steel plate on the chai stall counter.",
+    "One single golden samosa stands on a steel plate on the chai stall counter.",
+    "No samosa in this shot.",
+    "No samosa in this shot.",
+    "One single golden samosa stands on a steel plate on the chai stall counter.",
+    "One single golden samosa lies on a steel plate on the chai stall counter.",
+    "One single golden samosa lies on the steel plate between the two men.",
+    "One single golden samosa lies on the steel plate between the two men.",
     "One single golden samosa lies on the steel plate that the two men push back and forth.",
-    "One single golden samosa lies on a steel plate on the counter.",
-    "One single golden samosa lies on a steel plate on the counter.",
-    "Bablu carries a big steel tray piled high with many fresh golden samosas.",
-    "Each man holds a fresh golden samosa; the big tray of samosas is on the counter.",
+    "Bablu carries a big steel tray piled high with many fresh golden samosas; each man takes one fresh samosa from it.",
  ],
  "shots": [
-  ("r2v", "", "", "Vertical establishing shot of the chai stall at sunrise with the steaming kettle and one golden samosa on the counter. Chacha Jalal walks up to the stall from the left, stops, and smiles happily at the samosa. The camera stays still.", ["place", "jalal"]),
-  ("i2v", "", "", "Medium shot. Chacha Jalal slowly reaches out his hand toward the samosa and his hand hovers just above the plate, his eyes shining.", []),
-  ("r2v", "", "", "Verma ji walks into the frame from the right and reaches for the same samosa. Their hands meet over the plate, both freeze, and they look at each other in surprise. Both men are in the frame.", ["verma", "jalal"]),
-  ("r2v", "verma", "Pehle aap, Chacha! Please, you take it.", "Verma ji bows politely with a big smile, his hand pointing to the samosa for Chacha Jalal, and speaks to him. Chacha Jalal listens.", ["verma", "jalal"]),
-  ("r2v", "jalal", "Nahin, nahin! You are the guest, Verma ji. You first!", "Chacha Jalal shakes his head and both hands, bows back with a polite smile, and speaks to Verma ji.", ["jalal", "verma"]),
-  ("i2v", "", "", "Both men keep bowing and politely pushing the steel plate back and forth to each other, faster and faster, the samosa almost sliding off the plate.", []),
-  ("r2v", "verma", "I insist! I am not even hungry!", "Verma ji presses his hand on his chest, with a very serious polite face, and speaks to Chacha Jalal while the plate rests between them.", ["verma", "jalal"]),
-  ("r2v", "jalal", "Then nobody eats. Bablu, take it away!", "Chacha Jalal lifts his chin proudly, folds his arms, and calls out loudly to the side. Verma ji looks shocked.", ["jalal", "verma"]),
-  ("r2v", "bablu", "Chacha, a fresh batch! Fifty samosas!", "Bablu runs into the frame with a big steel tray piled high with fresh golden samosas and speaks excitedly. Both men stare at the tray with open mouths.", ["bablu", "jalal", "verma"]),
-  ("i2v", "", "", "Both men happily take a samosa from the tray, take a big bite and laugh together with Bablu; the camera slowly pulls back from the chai stall in the warm sunrise light.", []),
+  ("r2v", "", "", "Vertical establishing shot of the narrow lane at sunrise. On the left Chacha Jalal stands at the door of his tailor shop with a broom, on the right Verma ji pulls up the shutter of his stationery shop, the chai stall with the one samosa in the middle foreground. The two men see each other across the lane and glare at each other with arms folded. The camera stays still.", ["place", "jalal", "verma"]),
+  ("i2v", "", "", "Chacha Jalal angrily sweeps dust across the lane toward Verma ji's shop. Verma ji notices, grabs a notebook and fans the dust back with a fierce frown. Both glare at each other.", []),
+  ("r2v", "jalal", "Thirty years, and he has never once said good morning!", "Close medium shot of Chacha Jalal alone in front of his tailor shop, grumbling angrily toward the camera, his broom in his hand.", ["jalal"]),
+  ("r2v", "verma", "That tailor sells torn cloth at double the price!", "Close medium shot of Verma ji alone in front of his stationery shop, grumbling angrily toward the camera with a frown.", ["verma"]),
+  ("r2v", "", "", "Both men, still muttering, turn away from each other and walk toward the chai stall from opposite sides of the frame, each looking down at the ground and not seeing the other, each eyeing the one golden samosa on the counter.", ["place", "jalal", "verma"]),
+  ("i2v", "", "", "Both men reach for the samosa at the same moment, their hands meet over the plate, they look up and see each other, and both freeze in horror and disbelief.", []),
+  ("r2v", "verma", "Pehle aap, Chacha. Please.", "Verma ji forces a stiff fake smile with clenched teeth, bows stiffly, points to the samosa for Chacha Jalal and speaks to him. Chacha Jalal stares angrily back.", ["verma", "jalal"]),
+  ("r2v", "jalal", "No, no, Verma ji. You first.", "Chacha Jalal forces a stiff fake smile with clenched teeth, bows stiffly and speaks to Verma ji, pushing the plate toward him.", ["jalal", "verma"]),
+  ("i2v", "", "", "Both men keep bowing with fake smiles and fierce eyes, pushing the steel plate back and forth faster and faster, the samosa almost sliding off the plate.", []),
+  ("r2v", "bablu", "Chacha, Verma ji! A fresh batch of fifty samosas!", "Bablu runs into the frame with a big steel tray piled high with fresh golden samosas and speaks excitedly. Both men stare, then smile and laugh together, each take a fresh samosa and clink them together like glasses.", ["bablu", "jalal", "verma"]),
  ],
 }
 
@@ -3822,7 +3823,7 @@ def mini(args):
     sys.exit(f"FINISHED: {final} ({duration(final):.0f} s)\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "70"
+VERSION = "71"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
