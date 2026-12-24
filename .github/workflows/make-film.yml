@@ -39,6 +39,19 @@ jobs:
           path: out
           key: film-none
           restore-keys: film-
+      - name: Check saved secrets (lengths only)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          for k in ("GEMINI_API_KEY", "CF_API_TOKEN", "WAVESPEED_API_KEY"):
+              v = os.environ.get(k, "")
+              kind = "same as its own name" if v.strip() in (k, "CF_ACCOUNT_ID") else ("empty" if not v.strip() else "looks like a key")
+              print(f"CHECK {k}: length {len(v)}, {kind}, has_space_or_newline={v != v.strip()}")
+          PY
       - name: Make The Small Crack
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
