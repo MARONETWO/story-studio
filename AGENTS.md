@@ -37,3 +37,10 @@ Shots: 1 wide lane; 2 sweeping/fanning dust feud; 3 Jalal alone angry ("Thirty y
 
 ## How to report to him
 Plain, direct, numbered lists, no jargon. Honest results, even bad ones. Say money spent and balance. WaveSpeed balance about $7 on 24 Dec.
+
+## Shot design rules (Mohammed, 24 Dec 23:51) — many short shots, fast, perfectly continuous
+- Break every scene into as MANY short shots as possible (about 2-4 seconds each, one simple action each). Cost is per second of video, not per shot, so more shots do not cost more, and a failed short shot is cheap to redo.
+- Every shot gets a CONTINUITY CARD written before anything is drawn: place map (what is left/right/far/near), time and light, who is in frame and where, what each person wears and holds, object COUNTS (e.g. exactly one samosa), direction and speed of movement, the exact start state and end state of the shot.
+- FAST + CONTINUOUS: draw one still KEYFRAME per shot boundary first (parallel, free). Check every keyframe (Gemini twice, Codex, Claude). Then make all clips IN PARALLEL, each clip from its start keyframe to the next keyframe (image-to-video with first and last frame). Do not chain clips one after another unless the parallel method fails a small test.
+- Test the first-frame + last-frame method on 2 clips (cheap) before trusting it for a whole film.
+- All agents work as one team and aim for what human film crews would make. Agents rate every keyframe and clip; the majority decides; the final report lists any doubts.
