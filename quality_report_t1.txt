@@ -1,0 +1,30 @@
+shot 1 try 1: critic1=True critic2=True join similarity 1.00
+shot 1: approved by the critic twice
+shot 2 try 1: critic1=False critic2=False join similarity 0.99 | Verma ji does not grab a notebook and fan the dust back as intended. / Verma ji does not grab a notebook and fan the dust back as intended in the action script.
+shot 2 try 2: critic1=False critic2=False join similarity 0.99 | Verma ji's action of grabbing a notebook and fanning the dust back is missing in the video frames. / Verma ji turns around and walks away from the lane instead of facing and reacting to Chacha Jalal.
+shot 2: KEPT WITH A PROBLEM: Verma ji's action of grabbing a notebook and fanning the dust back is missing in the video frames. / Verma ji turns around and walks away from the lane instead 
+shot 3 try 1: critic1=False critic2=False join similarity 0.83 | Verma ji disappears from the scene and the camera cuts to a much closer framing of Chacha Jalal instead of a smooth continuation. / Verma ji disappears entirely from the scene and the camera angle shi
+shot 3 try 2: critic1=False critic2=False join similarity 0.72 | Verma ji is still visible in the background and foreground of the new clip instead of Chacha Jalal being shown alone. / Verma ji is still visible walking away in the background instead of being comple
+shot 3: KEPT WITH A PROBLEM: Verma ji is still visible in the background and foreground of the new clip instead of Chacha Jalal being shown alone. / Verma ji is still visible walking away i
+shot 4 try 1: critic1=False critic2=False join similarity 0.93 | Verma ji is holding a broom and has inherited Chacha Jalal's pose and clothing from the previous shot instead of being alone and grumbling in front of his stationery shop. / Verma ji is holding a broo
+shot 4 try 2: critic1=True critic2=True join similarity 0.43
+shot 4: KEPT WITH A PROBLEM: visible jump at the join (similarity 0.43)
+shot 5 try 1: critic1=False critic2=False join similarity 0.61 | Both characters suddenly appear at the chai stall together already standing next to each other rather than walking from opposite sides of the frame. / The video clip shows the men walking away from th
+shot 5 try 2: critic1=False critic2=False join similarity 0.37 | The characters do not start walking toward the chai stall from opposite sides; instead, Verma ji is already standing at the chai stall and Chacha Jalal suddenly appears next to him. / Only Verma ji st
+shot 5: KEPT WITH A PROBLEM: The characters do not start walking toward the chai stall from opposite sides; instead, Verma ji is already standing at the chai stall and Chacha Jalal suddenly
+shot 6 try 1: critic1=False critic2=False join similarity 0.99 | The characters turned around and walked back towards the camera instead of continuing away from it to reach for the samosa. / The characters turn around and reach for the plate, but they do not freeze
+shot 6 try 2: critic1=False critic2=False join similarity 0.99 | The characters suddenly turn around to face the camera instead of walking away from it, and they do not reach for the samosa as intended. / The characters turn around and walk back towards the camera 
+shot 6: KEPT WITH A PROBLEM: The characters suddenly turn around to face the camera instead of walking away from it, and they do not reach for the samosa as intended. / The characters turn 
+shot 7 try 1: critic1=False critic2=False join similarity 0.82 | Both characters are still grabbing for the samosa instead of Verma ji performing the required fake smile, bow, and pointing gesture while speaking to an angry Chacha Jalal. / Both characters are grabb
+shot 7 try 2: critic1=False critic2=True join similarity 0.80 | Verma ji smiles naturally instead of a stiff fake smile and does not bow.
+shot 7: KEPT WITH A PROBLEM: Verma ji smiles naturally instead of a stiff fake smile and does not bow.
+shot 8 try 1: critic1=False critic2=False join similarity 0.80 | Chacha Jalal does not display the requested stiff fake smile with clenched teeth and does not speak while bowing. / Chacha Jalal does not force a smile or bow stiffly, and Verma ji's action is incorre
+shot 8 try 2: critic1=False critic2=False join similarity 0.76 | Verma ji's action contradicts the prompt as he stops pointing and his facial expression shifts away from the requested stiff fake smile while Chacha Jalal performs the push. / Chacha Jalal does not pe
+shot 8: KEPT WITH A PROBLEM: Verma ji's action contradicts the prompt as he stops pointing and his facial expression shifts away from the requested stiff fake smile while Chacha Jalal perfo
+shot 9 try 1: critic1=False critic2=False join similarity 0.99 | The action of pushing the plate back and forth faster is not depicted; instead, Verma ji is just holding the plate. / The action of pushing the plate back and forth does not escalate in speed, and Ver
+shot 9 try 2: critic1=False critic2=False join similarity 0.99 | Verma ji is not pushing the plate back towards Chacha Jalal as intended. / Verma ji's glasses completely change style from thick round frames to rectangular frames during the clip.
+shot 9: KEPT WITH A PROBLEM: Verma ji is not pushing the plate back towards Chacha Jalal as intended. / Verma ji's glasses completely change style from thick round frames to rectangular fra
+shot 10 try 1: critic1=True critic2=True join similarity 0.45
+shot 10 try 2: critic1=False critic2=False join similarity 0.42 | Bablu enters with the tray, but Chacha Jalal and Verma ji do not complete the action of taking fresh samosas and clinking them together. / The characters fail to clink the samosas together like glasse
+shot 10: KEPT WITH A PROBLEM: Bablu enters with the tray, but Chacha Jalal and Verma ji do not complete the action of taking fresh samosas and clinking them together. / The characters fail t
+final film: 60.0 s, average loudness -26.6 dB
