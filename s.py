@@ -3454,19 +3454,19 @@ MINI_TRAITS = {
 MINI_PLACE = ("A narrow stone-paved footpath climbing a terraced barley hillside in a Nepali mountain village in the early morning, dry-stone walls, strings of coloured prayer flags "
               "on a wooden pole, snow peaks far behind in soft haze, a few stone houses with slate roofs high up, no people.")
 MINI_LOOK = "Real documentary footage, natural muted colours, steady camera, soft morning light, no text or subtitles. "
-MINI_NO = " Only the named people are in the picture; nobody else walks in or out. The brass bell, the red jacket and the walking stick look the same in every moment."
+MINI_NO = " Only the named people are in the picture; nobody else appears. The brass bell, the red jacket and the walking stick look the same in every moment."
 # (kind r2v/i2v, speaker, line, what happens, extra refs)
 MINI_SHOTS = [
- ("r2v", "", "", "Very wide establishing shot of the stone footpath on the terraced hillside with prayer flags fluttering. Small in the frame, Pema walks slowly up the path carrying a woven basket on her back. The camera stays still.", ["place", "pema"]),
- ("i2v", "", "", "Medium shot. Pema stops walking, something small shines on the stones ahead of her. She looks down, then crouches slowly toward it.", []),
- ("i2v", "", "", "Close medium shot. Still crouching, Pema picks up a small brass bell with a leather strap, turns it in her hand, then stands up and looks up the path.", []),
- ("r2v", "pema", "Grandfather, is this your bell?", "Pema walks up the path and meets Grandfather Tenzin, who stands on the path leaning on his walking stick. She holds out the brass bell toward him and speaks to him.", ["pema", "tenzin"]),
- ("r2v", "tenzin", "My bell! I searched since sunrise.", "Grandfather Tenzin looks at the bell, his eyes widen, he takes it from her hand with a happy face and speaks to her.", ["tenzin", "pema"]),
- ("i2v", "", "", "Grandfather Tenzin ties the bell strap onto the top of his walking stick and shakes the stick once, the bell rings. Pema smiles beside him.", []),
- ("i2v", "", "", "Grandfather Tenzin gently puts his hand on Pema's head, then both turn to face up the path and take their first steps uphill together.", []),
- ("r2v", "tenzin", "Whoever looks closely finds what the eyes miss.", "Walking slowly uphill beside Pema, Grandfather Tenzin speaks to her with a warm smile. Pema nods.", ["tenzin", "pema"]),
- ("i2v", "", "", "From behind, the camera follows Pema and Grandfather Tenzin as they keep walking slowly up the stone path, the bell ringing softly with each step.", []),
- ("i2v", "", "", "The camera slowly pulls back and rises into a very wide shot: two small figures keep walking up the terraced hillside among prayer flags in the morning light.", []),
+ ("r2v", "", "", "Very wide establishing shot of the stone footpath on the terraced hillside with prayer flags fluttering. Small in the frame, old Grandfather Tenzin bends over the stones and searches along the path, looking left and right. The camera stays still.", ["place", "tenzin"]),
+ ("i2v", "", "", "Medium shot. Grandfather Tenzin keeps searching beside the dry-stone wall, pushing aside grass and turning small stones with his hand, looking everywhere. He finds nothing and slowly shakes his head.", []),
+ ("r2v", "tenzin", "It is gone. Come, it is time to go.", "Grandfather Tenzin slowly straightens up with a tired sad face, leans on his walking stick, and speaks quietly to himself.", ["tenzin"]),
+ ("i2v", "", "", "Grandfather Tenzin turns and walks slowly to the stone wall, leans his back against it, his shoulders low, looking sadly at the ground.", []),
+ ("r2v", "", "", "Young Pema walks into the frame from the lower end of the stone path carrying a woven basket on her back. She notices a small brass bell glinting on the stones near the wall, stops, and crouches toward it. Grandfather Tenzin still leans sadly against the wall.", ["pema", "tenzin"]),
+ ("i2v", "", "", "Pema picks up the small brass bell with its leather strap, turns it in her hand, stands up, and looks at the sad old man against the wall.", []),
+ ("r2v", "pema", "Grandfather, is this your bell?", "Pema walks up to Grandfather Tenzin, who looks up at her. She holds out the brass bell toward him and speaks to him.", ["pema", "tenzin"]),
+ ("r2v", "tenzin", "My bell! Young eyes see what tired eyes miss.", "Grandfather Tenzin's eyes widen, he takes the bell from her hand with a happy smile and speaks to her. Pema smiles back.", ["tenzin", "pema"]),
+ ("i2v", "", "", "Grandfather Tenzin ties the bell onto the top of his walking stick and shakes it, the bell rings. He puts his hand on Pema's head, then both turn and begin walking slowly uphill together, the bell ringing softly.", []),
+ ("i2v", "", "", "The camera slowly pulls back and rises into a very wide shot: two small figures keep walking up the terraced hillside among the prayer flags in the morning light.", []),
 ]
 
 def ck_last_frame(raw, out):
@@ -3638,7 +3638,7 @@ def mini(args):
     sys.exit(f"FINISHED: {final} ({duration(final):.0f} s)\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "63"
+VERSION = "64"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
