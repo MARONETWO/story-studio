@@ -3462,13 +3462,6 @@ MINI_VISIBLE = {
 MINI_PLACE = ("A narrow stone-paved footpath climbing a terraced barley hillside in a Nepali mountain village in the early morning, dry-stone walls, strings of coloured prayer flags "
               "on a wooden pole, snow peaks far behind in soft haze, a few stone houses with slate roofs high up, no people.")
 MINI_LOOK = "Real documentary footage, natural muted colours, steady camera, soft morning light, no text or subtitles. "
-MINI_BIBLE = (" CONTINUITY RULES FOR EVERY SHOT: the same single place all the time (a narrow stone-paved footpath climbing a terraced barley hillside, dry-stone wall on the left, "
-              "prayer-flag pole beside the path, snow peaks behind, no other buildings close). The same soft early-morning light from the left, the same muted natural colours, no change of weather or time of day. "
-              "Uphill is always toward the right side of the screen. Pema: red woollen jacket, striped apron, grey skirt, two long black braids, woven basket on her back. "
-              "Grandfather Tenzin: maroon wool cap with ear flaps, brown wool robe, green sash, wooden walking stick, thin white moustache. "
-              "A movement that is happening at the end of one shot is still happening, at the same speed and direction, at the start of the next.")
-MINI_NO = " Only the named people are in the picture; nobody else appears. The brass bell, the red jacket and the walking stick look the same in every moment."
-# (kind r2v/i2v, speaker, line, what happens, extra refs)
 MINI_SHOTS = [
  ("r2v", "", "", "Very wide establishing shot of the stone footpath on the terraced hillside with prayer flags fluttering. Small in the frame, old Grandfather Tenzin bends over the stones and searches along the path, looking left and right. The camera stays still.", ["place", "tenzin"]),
  ("i2v", "", "", "Medium shot. Grandfather Tenzin keeps searching beside the dry-stone wall, pushing aside grass and turning small stones with his hand, looking everywhere. He finds nothing and slowly shakes his head.", []),
@@ -3482,7 +3475,22 @@ MINI_SHOTS = [
  ("i2v", "", "", "The camera slowly pulls back and rises into a very wide shot: two small figures keep walking up the terraced hillside among the prayer flags in the morning light.", []),
 ]
 
-MINI_NO = MINI_BIBLE + MINI_NO
+MINI_PRESENT = [["tenzin"]] * 4 + [["pema", "tenzin"]] * 6
+def mini_no(i):
+    ppl = MINI_PRESENT[i]
+    names = " and ".join(MINI_CHARS[p][0] for p in ppl)
+    t = (" CONTINUITY RULES: the same single place all the time (a narrow stone-paved footpath climbing a terraced barley hillside, dry-stone wall on the left, "
+         "prayer-flag pole beside the path, snow peaks behind, no other buildings close). The same soft early-morning light from the left, the same muted natural colours. Uphill is toward the right side of the screen. ")
+    for p in ppl:
+        t += {"pema": "Pema: red woollen jacket, striped apron, grey skirt, two long black braids, woven basket on her back. ",
+              "tenzin": "Grandfather Tenzin: maroon wool cap with ear flaps, brown wool robe, green sash, wooden walking stick, thin white moustache. "}[p]
+    t += f"ONLY {names} {'is' if len(ppl) == 1 else 'are'} in this shot, nobody else. "
+    if "pema" not in ppl:
+        t += "There is no girl, no child, no second person and no bell anywhere in this shot. "
+    elif i >= 4:
+        t += "The small brass bell with a leather strap looks the same whenever it is seen. "
+    t += "Do the action described exactly as written, in that order; a movement still happening at the end of one shot is still happening at the start of the next unless the story action says otherwise."
+    return t
 
 def ck_join_score(prev_frame, raw):
     """Free check: how much does the first picture of this clip look like the last picture of the shot before? 1.0 = same, below about 0.55 = a visible jump."""
@@ -3625,31 +3633,32 @@ def mini_audio_critic(ap, line, kind, temp):
          'Reply JSON only: {"ok": true/false, "heard": "words you heard", "problem": "one short sentence"}')
     return _strict(q, [("audio/mp3", ap.read_bytes())], temp)
 
-def mini_clip_critic(raw, prev, who_paths, who_names, memory, temp):
+def mini_clip_critic(raw, prev, who_paths, who_names, memory, temp, intended="", present=""):
     """One clip: identity against the portraits, continuity against the last picture of the shot before and the written memory. Also describes the last moment for the next shot."""
     if TEST:
         return {"ok": True, "problem": "", "fix": "", "state": "test"}
     imgs = ([("image/jpeg", prev.read_bytes())] if prev else []) + [("image/jpeg", p.read_bytes()) for p in who_paths] + ck_frames(raw)
     order = (("Image 1 is the LAST PICTURE OF THE SHOT BEFORE. " if prev else "") +
              "".join(f"The next image is the reference portrait of {n}. " for n in who_names) + "The last 3 images are frames (early, middle, late) from ONE new video clip. ")
-    q = ("You are a strict film continuity critic. " + order + f"Story memory so far: {memory or 'nothing yet, this is the first shot'}. "
+    q = ("You are a strict film continuity critic. " + order + f"Story memory so far: {memory or 'nothing yet, this is the first shot'}. THE SHOT IS MEANT TO SHOW: {intended} Only these people should be in it: {present}. "
          "Check ALL of these: 1) every person who appears closely is the same person as in their portrait (face, age, hair, facial hair, clothes and colours); "
-         "2) the clip begins consistent with the last picture of the shot before (same place, same light, same colours, same clothes, same position and the same direction and speed of movement, no jump); "
+         "2) the clip really does the intended action in the right order (the story action has priority over simply continuing the earlier movement), and it begins consistent with the last picture of the shot before (same place, same light, same colours, same clothes, same position and the same direction and speed of movement, no jump); "
          "3) the place stays the same: stone footpath uphill toward the right of the screen, dry-stone wall on the left, prayer flags, terraced barley, snow peaks; "
          "4) nobody appears or disappears who should not; 5) no text, no collage, no duplicated people, no extra fingers or limbs, nothing floating; natural muted colours and the same soft morning light. "
          'Reply JSON only: {"ok": true/false, "problem": "one short sentence", "fix": "one short instruction to add to the video prompt", '
          '"state": "one sentence: where each person is, what they are doing, direction of movement and what they hold, in the LAST frame"}')
     return _strict(q, imgs, temp)
 
+TAKE = "t2"   # new take: new clips, same approved faces, place and voices
 def mini(args):
     import hashlib
     DOC[0] = True
     global MUSIC_HINT
     MUSIC_HINT = "bansuri-like bamboo flute, a soft sarangi, quiet Himalayan village feeling; place: Nepal mountains"
     root = Path(args.out).expanduser() / "episodes" / "mini01"
-    for d in ("img", "audio", "clips", "music", "shots", "portraits", "parts"):
+    for d in ("img", "audio", f"clips_{TAKE}", "music", f"shots_{TAKE}", "portraits", f"parts_{TAKE}"):
         (root / d).mkdir(parents=True, exist_ok=True)
-    report = root / "quality_report.txt"
+    report = root / f"quality_report_{TAKE}.txt"
     def note(t):
         with open(report, "a", encoding="utf-8") as qr:
             qr.write(t + "\n")
@@ -3716,9 +3725,9 @@ def mini(args):
     memory = ""
     finals = []
     for i, (kind, spk, line, what, extra) in enumerate(MINI_SHOTS):
-        raw, fin = root / "clips" / f"{i:02}.mp4", root / "clips" / f"{i:02}_n.mp4"
-        lastf = root / "shots" / f"{i:02}_last.jpg"
-        memf = root / "shots" / f"{i:02}.memory"
+        raw, fin = root / f"clips_{TAKE}" / f"{i:02}.mp4", root / f"clips_{TAKE}" / f"{i:02}_n.mp4"
+        lastf = root / f"shots_{TAKE}" / f"{i:02}_last.jpg"
+        memf = root / f"shots_{TAKE}" / f"{i:02}.memory"
         last = i == len(MINI_SHOTS) - 1
         if not done(fin):
             who = [r for r in extra if r in MINI_CHARS] or [r for r in MINI_CHARS if r in what.lower()]
@@ -3735,12 +3744,12 @@ def mini(args):
                             rf = ([prev] if prev else []) + [root / "img" / ("loc_place.jpg" if r == "place" else f"p_{r}.jpg") for r in extra]
                             names = "; ".join(f"{MINI_CHARS[r][0]} is the person in reference picture {rf.index(root / 'img' / f'p_{r}.jpg') + 1}" for r in extra if r in MINI_CHARS)
                             prompt = (MINI_LOOK + what + (" The first reference picture is the exact moment just before this shot: continue from it with the same place, light, clothes and body position, the same action and the same direction of movement. " if prev else " ")
-                                      + memtxt + names + ". Every face, hairstyle and piece of clothing looks exactly like the reference pictures." + MINI_NO)
+                                      + memtxt + names + ". Every face, hairstyle and piece of clothing looks exactly like the reference pictures." + mini_no(i))
                             if spk:
                                 prompt += f' {MINI_CHARS[spk][0]} speaks this line, mouth moving exactly to the reference audio: "{line}".'
                             w3_clip(rf, prompt + fix, secs, "480p", raw, audio=durs[i], seed=7 + i + 31 * attempt)
                         else:
-                            prompt = (MINI_LOOK + "The shot continues the action exactly from the first picture, same place, same light, same clothes, same direction of movement, no jump and no change of speed. " + what + " " + memtxt + MINI_NO)
+                            prompt = (MINI_LOOK + "The shot continues the action exactly from the first picture, same place, same light, same clothes, same direction of movement, no jump and no change of speed. " + what + " " + memtxt + mini_no(i))
                             w3_i2v(prev, prompt + fix, secs, "480p", raw, seed=7 + i + 31 * attempt)
                 except CapReached as e:
                     sys.exit("Stopped: " + str(e))
@@ -3751,8 +3760,8 @@ def mini(args):
                 except RuntimeError as e:
                     sys.exit("Stopped: " + str(e)[:200] + "\nRun again: the paid clip is kept.")
                 try:
-                    c1 = mini_clip_critic(raw, prev, who_paths, who_names, memory, 0.1)
-                    c2 = mini_clip_critic(raw, prev, who_paths, who_names, memory, 0.5)
+                    c1 = mini_clip_critic(raw, prev, who_paths, who_names, memory, 0.1, what, " and ".join(MINI_CHARS[p][0] for p in MINI_PRESENT[i]))
+                    c2 = mini_clip_critic(raw, prev, who_paths, who_names, memory, 0.5, what, " and ".join(MINI_CHARS[p][0] for p in MINI_PRESENT[i]))
                 except CriticDown as e:
                     sys.exit(f"STOPPED: the critic stopped working at shot {i + 1} ({str(e)[:120]}). Finished shots are kept. Fix the Gemini key and run again.")
                 join = ck_join_score(prev, raw) if (prev and not TEST) else 1.0
@@ -3777,12 +3786,12 @@ def mini(args):
             memf.write_text(memory)
         prev = lastf
         finals.append(fin)
-    lst = root / "parts" / "all.txt"
+    lst = root / f"parts_{TAKE}" / "all.txt"
     lst.write_text("".join(f"file '{f.resolve().as_posix()}'\n" for f in finals))
-    body = root / "parts" / "body.mp4"
+    body = root / f"parts_{TAKE}" / "body.mp4"
     if not done(body):
-        ff("-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", root / "parts" / "tmp_body.mp4")
-        publish(root / "parts" / "tmp_body.mp4", body)
+        ff("-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", root / f"parts_{TAKE}" / "tmp_body.mp4")
+        publish(root / f"parts_{TAKE}" / "tmp_body.mp4", body)
     mp = music_track("calm", root)
     final = root / "THE_YAK_BELL.mp4"
     tmpf = root / "tmp_final.mp4"
@@ -3794,7 +3803,7 @@ def mini(args):
     sys.exit(f"FINISHED: {final} ({duration(final):.0f} s)\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "67"
+VERSION = "69"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""

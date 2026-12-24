@@ -96,7 +96,7 @@ jobs:
             out/episodes/crack01/quality_report.txt
             out/episodes/crack01/portraits
             out/episodes/mini01/THE_YAK_BELL.mp4
-            out/episodes/mini01/quality_report.txt
+            out/episodes/mini01/quality_report_t2.txt
             out/episodes/mini01/portraits
             out/episodes/mini01/shots
           if-no-files-found: warn
@@ -106,7 +106,7 @@ jobs:
           f=out/episodes/mini01/THE_YAK_BELL.mp4
           [ -f "$f" ] || exit 0
           d=$(mktemp -d)
-          cp "$f" out/episodes/mini01/quality_report.txt "$d"/ 2>/dev/null || true
+          cp "$f" out/episodes/mini01/quality_report_t2.txt "$d"/ 2>/dev/null || true
           cp -r out/episodes/mini01/portraits "$d"/ 2>/dev/null || true
           cd "$d"
           git init -q
