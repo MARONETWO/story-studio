@@ -3310,7 +3310,7 @@ def crack(args):
     # clips
     shot_files = []
     from concurrent.futures import ThreadPoolExecutor
-    _pool = ThreadPoolExecutor(max_workers=int(os.environ.get("STORY_PARALLEL", "5")))
+    _pool = ThreadPoolExecutor(max_workers=int(os.environ.get("STORY_PARALLEL", "12")))
     _futs = {}
     for _phase in (0, 1):
       if _phase == 1:
@@ -3439,7 +3439,7 @@ def crack(args):
     sys.exit(f"FINISHED: {final} ({duration(final) / 60:.1f} min)\nIn Files: Internal storage, Download, AutoStory25, episodes, crack01. Also the 8 parts are in crack01/parts (seg1.mp4 to seg8.mp4).\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "61"
+VERSION = "62"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
