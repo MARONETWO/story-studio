@@ -44,3 +44,11 @@ Plain, direct, numbered lists, no jargon. Honest results, even bad ones. Say mon
 - FAST + CONTINUOUS: draw one still KEYFRAME per shot boundary first (parallel, free). Check every keyframe (Gemini twice, Codex, Claude). Then make all clips IN PARALLEL, each clip from its start keyframe to the next keyframe (image-to-video with first and last frame). Do not chain clips one after another unless the parallel method fails a small test.
 - Test the first-frame + last-frame method on 2 clips (cheap) before trusting it for a whole film.
 - All agents work as one team and aim for what human film crews would make. Agents rate every keyframe and clip; the majority decides; the final report lists any doubts.
+
+## Reference bank and continuity over time (Mohammed, 24 Dec 23:54)
+- Before any shot, build a REFERENCE BANK once per story: for every character a face close-up AND a full-body picture (front, plus one side view) in their exact dress; for every location a master picture (and a second angle); for every important prop its picture. Each reference is checked by all critics and then FROZEN (never redrawn mid-story).
+- EVERY shot card lists which references it uses, and they are attached to that shot's image/video request. When a character, place or prop returns after several shots, the SAME frozen references are attached again, plus the last approved frame where that character appeared, so look, dress, face, body, colour, light and location do not drift.
+- Continuity covers: look, dress, colour, lighting, location and geography, face and facial features, body, emotion on faces, mood, dialogue, idea, feel and the story's direction. A shot that breaks any of these fails.
+- Keep animals and birds to the MINIMUM (they cause many problems). Use them only when the story needs them, and then with their own frozen reference pictures.
+- MOOD TRACK: write one line per beat: emotion, light, colour palette, music (one or two local instruments), location. Light, colour, music and background must all match that beat's mood and move the story forward. A shot that does not push the story ahead is cut.
+- The model accepts only a few reference images per call, so each shot card must pick the 2-4 most important references for that shot, not all of them.
