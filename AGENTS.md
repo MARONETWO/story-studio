@@ -1,0 +1,39 @@
+# AGENTS.md — read this first (handover to Codex, 24 Dec 2026)
+
+Owner: Mohammed (solo, non-technical, India, Android phone only). He cannot run commands, copy-paste or press buttons repeatedly.
+GOAL: Story Studio (`s.py`, one Python file) makes AI-dramatised story videos FULLY AUTOMATICALLY in GitHub Actions. He only (1) reads each story, (2) approves the still pictures, (3) says "yes" to a named dollar amount before paid video.
+
+## Non-negotiable rules
+- Relatable, uplifting stories. English speech with local flavour. Natural muted COLOUR only. "The End" only at the finish.
+- Consistent faces, dress, props, animals, geography in every shot. Faces local, real, unretouched.
+- Male voices on male faces, female on female, distinct voice per character. No hiss. A useful insight ("bulb moment") per episode.
+- ONE story at a time; he decides when the next starts. Cheapest providers. Tick YouTube altered/synthetic box on uploads.
+- No character gives medical/legal/financial advice as real. He reads each story BEFORE it is made.
+- Never spend his money or upload anywhere without his explicit yes naming the action and amount. Auto-pay stays OFF.
+- Never ask him to paste keys/tokens in chat. Keys only in GitHub Settings > Secrets (GEMINI_API_KEY, CF_API_TOKEN, WAVESPEED_API_KEY; CF_ACCOUNT_ID is hardcoded in the workflow). Repo is public: never commit keys.
+
+## Pipeline (see `mini()` in s.py, workflow `.github/workflows/make-film.yml`)
+- Free test: touch `.github/test-run.txt` (limit $0). Paid run: touch `.github/go.txt` (limit $5) — ONLY after his explicit yes.
+- STORYBOARD FIRST (his order, 24 Dec): make one still picture per shot, he reviews and lists what is wrong, fix only those, THEN make video from approved pictures (image-to-video). Do not go to paid video before he approves the pictures.
+- Faces via Cloudflare flux (free), voices via Edge-TTS, critics via Gemini (vision+audio), video via WaveSpeed Wan 3.0 (r2v/i2v, ~$0.045/s at 480p). Vertical 9:16, 720x1280.
+- Each shot starts from the last frame of the previous shot. Every picture is checked twice before video.
+
+## Critics and arbitration (his order)
+Builder builds; Gemini (and Codex) check pictures, sound, video. Each critic must give evidence visible in the picture. Two against one wins; a tie goes to Mohammed. Add a COMMON-SENSE check before accepting any picture: Could this place exist? Is anything standing where it physically cannot (a shop/table in the middle of a road)? Are object COUNTS right (one samosa = one samosa)? Is every character who belongs in the scene present (Bablu behind the stall counter)?
+
+## Current film: "Pehle Aap" (1-minute vertical comedy, Dec 24)
+Chacha Jalal (62, tailor: white embroidered cap, cream chikankari kurta, black waistcoat, white moustache; voice en-IN-PrabhatNeural) and Verma ji (45, stationery shop owner: round glasses, thick moustache, checked half-sleeve shirt; voice en-GB-RyanNeural) hate each other. They arrive at Bablu's chai stall (Bablu, 15, apron; voice en-US-GuyNeural), both reach for the ONLY samosa, freeze, then absurdly say "After you, Chacha" / "No, no, Verma ji. You first." until Bablu brings fifty samosas; they laugh and clink samosas. "The End".
+CORRECT GEOGRAPHY: narrow old stone lane, middle clear. LEFT: Jalal's cloth shop. RIGHT: Verma's stationery shop. FAR END: Bablu's chai stall built INTO the wall (counter under a tin awning). Nothing stands on the lane floor.
+Shots: 1 wide lane; 2 sweeping/fanning dust feud; 3 Jalal alone angry ("Thirty years, and he has never once said good morning!"); 4 Verma alone angry ("That tailor sells torn cloth at double the price!"); 5 both walk toward the stall from opposite sides; 6 hands meet on the single samosa, freeze; 7 Verma "After you, Chacha. Please."; 8 Jalal "No, no, Verma ji. You first."; 9 bowing, pushing the plate; 10 Bablu: "Chacha, Verma ji! A fresh batch of fifty samosas!" then they laugh and clink.
+
+## Mistakes already made — never repeat
+1. Put a table/stall in the middle of the road (place picture approved twice by Gemini — critic missed it).
+2. Two samosas in shots that should show one.
+3. Bablu missing from stall shots.
+4. Video model did not perform scripted actions (too many actions per 6 s shot). Keep ONE simple action per shot.
+5. Wasted money remaking shots for tiny action details. Remake only when face or place breaks.
+6. Deleted a helper (`ck_join_score`) during refactor and crashed a paid run — run an undefined-name check before any paid run.
+7. Did not tell him early that the builder cannot hear. Be honest about limits.
+
+## How to report to him
+Plain, direct, numbered lists, no jargon. Honest results, even bad ones. Say money spent and balance. WaveSpeed balance about $7 on 24 Dec.
