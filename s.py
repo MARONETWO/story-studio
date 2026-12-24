@@ -3497,7 +3497,7 @@ STORY = {
   ("r2v", "verma", "That tailor sells torn cloth at double the price!", "Close medium shot of Verma ji alone in front of his stationery shop, grumbling angrily toward the camera with a frown.", ["verma"]),
   ("r2v", "", "", "Both men, still muttering, turn away from each other and walk toward the chai stall from opposite sides of the frame, each looking down at the ground and not seeing the other, each eyeing the one golden samosa on the counter.", ["place", "jalal", "verma"]),
   ("i2v", "", "", "Both men reach for the samosa at the same moment, their hands meet over the plate, they look up and see each other, and both freeze in horror and disbelief.", []),
-  ("r2v", "verma", "Pehle aap, Chacha. Please.", "Verma ji forces a stiff fake smile with clenched teeth, bows stiffly, points to the samosa for Chacha Jalal and speaks to him. Chacha Jalal stares angrily back.", ["verma", "jalal"]),
+  ("r2v", "verma", "After you, Chacha. Please.", "Verma ji forces a stiff fake smile with clenched teeth, bows stiffly, points to the samosa for Chacha Jalal and speaks to him. Chacha Jalal stares angrily back.", ["verma", "jalal"]),
   ("r2v", "jalal", "No, no, Verma ji. You first.", "Chacha Jalal forces a stiff fake smile with clenched teeth, bows stiffly and speaks to Verma ji, pushing the plate toward him.", ["jalal", "verma"]),
   ("i2v", "", "", "Both men keep bowing with fake smiles and fierce eyes, pushing the steel plate back and forth faster and faster, the samosa almost sliding off the plate.", []),
   ("r2v", "bablu", "Chacha, Verma ji! A fresh batch of fifty samosas!", "Bablu runs into the frame with a big steel tray piled high with fresh golden samosas and speaks excitedly. Both men stare, then smile and laugh together, each take a fresh samosa and clink them together like glasses.", ["bablu", "jalal", "verma"]),
@@ -3646,9 +3646,9 @@ def mini_audio_critic(ap, line, kind, temp):
         return {"ok": True, "problem": ""}
     if ck_loud(ap) < -30:
         return {"ok": False, "problem": "too quiet"}
-    want = {"girl": "a girl or young female voice", "boy": "a boy or young male voice", "woman": "a female voice", "man": "an older male voice"}.get(kind, "a clear voice")
+    want = {"girl": "a girl or young female voice", "boy": "a boy or young male voice", "woman": "a female voice", "man": "an adult male voice"}.get(kind, "a clear voice")
     q = (f'Listen to this audio. The expected words are: "{line}". The speaker must be {want}. Check: the words are spoken correctly and completely, nothing is repeated, '
-         "the language is English (a light accent is fine and must NOT be penalised), clear and at normal volume (not a whisper), no strange noises or music, normal conversational pace. "
+         "the language is English (a light accent is fine and must NOT be penalised; names and polite words such as Chacha, Verma ji or Bablu may be said loosely and must NOT be penalised), clear and at normal volume (not a whisper), no strange noises or music, normal conversational pace. "
          'Reply JSON only: {"ok": true/false, "heard": "words you heard", "problem": "one short sentence"}')
     return _strict(q, [("audio/mp3", ap.read_bytes())], temp)
 
@@ -3823,7 +3823,7 @@ def mini(args):
     sys.exit(f"FINISHED: {final} ({duration(final):.0f} s)\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "71"
+VERSION = "72"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
