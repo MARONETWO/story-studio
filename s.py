@@ -3454,6 +3454,11 @@ MINI_TRAITS = {
 MINI_PLACE = ("A narrow stone-paved footpath climbing a terraced barley hillside in a Nepali mountain village in the early morning, dry-stone walls, strings of coloured prayer flags "
               "on a wooden pole, snow peaks far behind in soft haze, a few stone houses with slate roofs high up, no people.")
 MINI_LOOK = "Real documentary footage, natural muted colours, steady camera, soft morning light, no text or subtitles. "
+MINI_BIBLE = (" CONTINUITY RULES FOR EVERY SHOT: the same single place all the time (a narrow stone-paved footpath climbing a terraced barley hillside, dry-stone wall on the left, "
+              "prayer-flag pole beside the path, snow peaks behind, no other buildings close). The same soft early-morning light from the left, the same muted natural colours, no change of weather or time of day. "
+              "Uphill is always toward the right side of the screen. Pema: red woollen jacket, striped apron, grey skirt, two long black braids, woven basket on her back. "
+              "Grandfather Tenzin: maroon wool cap with ear flaps, brown wool robe, green sash, wooden walking stick, thin white moustache. "
+              "A movement that is happening at the end of one shot is still happening, at the same speed and direction, at the start of the next.")
 MINI_NO = " Only the named people are in the picture; nobody else appears. The brass bell, the red jacket and the walking stick look the same in every moment."
 # (kind r2v/i2v, speaker, line, what happens, extra refs)
 MINI_SHOTS = [
@@ -3468,6 +3473,19 @@ MINI_SHOTS = [
  ("i2v", "", "", "Grandfather Tenzin ties the bell onto the top of his walking stick and shakes it, the bell rings. He puts his hand on Pema's head, then both turn and begin walking slowly uphill together, the bell ringing softly.", []),
  ("i2v", "", "", "The camera slowly pulls back and rises into a very wide shot: two small figures keep walking up the terraced hillside among the prayer flags in the morning light.", []),
 ]
+
+MINI_NO = MINI_BIBLE + MINI_NO
+
+def ck_join_score(prev_frame, raw):
+    """Free check: how much does the first picture of this clip look like the last picture of the shot before? 1.0 = same, below about 0.55 = a visible jump."""
+    try:
+        r = subprocess.run(["ffmpeg", "-v", "info", "-i", str(raw), "-i", str(prev_frame), "-lavfi",
+                            "[0:v]select=eq(n\\,0),scale=832:480,format=yuv420p[a];[1:v]scale=832:480,format=yuv420p[b];[a][b]ssim", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        m = re.search(r"All:([\d.]+)", r.stderr)
+        return float(m.group(1)) if m else -1.0
+    except Exception:
+        return -1.0
 
 def ck_last_frame(raw, out):
     if done(out):
@@ -3616,6 +3634,11 @@ def mini(args):
                     sys.exit(f"Shot {i + 1} failed at WaveSpeed ({str(e)[:150]}). Run again: finished shots are kept and no shot is paid twice.")
                 except RuntimeError as e:
                     sys.exit("Stopped: " + str(e)[:200] + "\nRun again: the paid clip is kept.")
+            if prev and not TEST:
+                sc = ck_join_score(prev, raw)
+                with open(root / "quality_report.txt", "a", encoding="utf-8") as qr:
+                    qr.write(f"join {i} to {i + 1}: similarity {sc:.2f}" + (" (VISIBLE JUMP)" if 0 <= sc < 0.55 else "") + "\n")
+                log(f"Join between shot {i} and {i + 1}: similarity {sc:.2f}")
             ck_norm(raw, durs[i], "", fin, end=last, dur=secs)
         ck_last_frame(raw, lastf)
         prev = lastf
@@ -3638,7 +3661,7 @@ def mini(args):
     sys.exit(f"FINISHED: {final} ({duration(final):.0f} s)\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "64"
+VERSION = "65"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
