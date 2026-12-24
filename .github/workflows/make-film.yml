@@ -12,7 +12,7 @@ on:
         required: true
         default: "5"
       mode:
-        description: "mini = The Yak Bell (1 minute, about $2.70). crack = The Small Crack (3-4 minutes, about $10)"
+        description: "mini = Pehle Aap (1 minute vertical comedy, about $2.70). crack = The Small Crack (3-4 minutes, about $10)"
         required: true
         default: "mini"
   push:
@@ -95,19 +95,19 @@ jobs:
             out/episodes/crack01/SMALL_CRACK.mp4
             out/episodes/crack01/quality_report.txt
             out/episodes/crack01/portraits
-            out/episodes/mini01/THE_YAK_BELL.mp4
-            out/episodes/mini01/quality_report_t2.txt
-            out/episodes/mini01/portraits
-            out/episodes/mini01/shots
+            out/episodes/pehle_aap/THE_PEHLE_AAP.mp4
+            out/episodes/pehle_aap/quality_report_t1.txt
+            out/episodes/pehle_aap/portraits
+            out/episodes/pehle_aap/shots_t1
           if-no-files-found: warn
       - name: Publish the film to the films branch
         if: always()
         run: |
-          f=out/episodes/mini01/THE_YAK_BELL.mp4
+          f=out/episodes/pehle_aap/THE_PEHLE_AAP.mp4
           [ -f "$f" ] || exit 0
           d=$(mktemp -d)
-          cp "$f" out/episodes/mini01/quality_report_t2.txt "$d"/ 2>/dev/null || true
-          cp -r out/episodes/mini01/portraits "$d"/ 2>/dev/null || true
+          cp "$f" out/episodes/pehle_aap/quality_report_t1.txt "$d"/ 2>/dev/null || true
+          cp -r out/episodes/pehle_aap/portraits "$d"/ 2>/dev/null || true
           cd "$d"
           git init -q
           git checkout -q -b films

@@ -2785,6 +2785,9 @@ def acttest(args):
 # ---------- Wan 3.0 reference test: 4 short clips that must keep the same faces, clothes and boat ----------
 W3_RATE = {"480p": 0.045, "720p": 0.09}   # dollars per second on WaveSpeed (their listed price)
 
+ASPECT = ["16:9"]
+VIDSZ = [1280, 720]
+
 class ClipFailed(RuntimeError):
     pass
 
@@ -2792,7 +2795,7 @@ def w3_clip(refs, prompt, secs, res, out, audio=None, seed=7):
     est = secs * W3_RATE[res]
     if TEST and not os.environ.get("W3_FAKE_HTTP"):
         tmp = out.with_name("tmp_" + out.name)
-        ff("-f", "lavfi", "-i", f"testsrc2=s=832x480:d={secs}:r=24", "-pix_fmt", "yuv420p", tmp)
+        ff("-f", "lavfi", "-i", f"testsrc2=s={'480x832' if ASPECT[0] == '9:16' else '832x480'}:d={secs}:r=24", "-pix_fmt", "yuv420p", tmp)
         publish(tmp, out)
         return 0.0
     if spend_today() + est > DAYCAP[0]:
@@ -2806,7 +2809,7 @@ def w3_clip(refs, prompt, secs, res, out, audio=None, seed=7):
     else:
         try:
             urls = [ws_upload(r, head) for r in refs]
-            req = {"prompt": prompt, "reference_images": urls, "resolution": res, "aspect_ratio": "16:9", "duration": secs,
+            req = {"prompt": prompt, "reference_images": urls, "resolution": res, "aspect_ratio": ASPECT[0], "duration": secs,
                    "generate_audio": audio is not None, "enable_prompt_expansion": False, "seed": seed}
             if audio is not None:
                 req["reference_audios"] = [ws_upload(audio, head)]
@@ -3198,7 +3201,7 @@ def ck_still(img, secs, out):
 def ck_norm(clip, audio, sub, out, end=False, dur=None):
     """One shot: 1280x720, 25 fps, own clear voice (never the model's own sound), Vietnamese subtitle burned in."""
     dur = dur or duration(clip)
-    vf = "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=25,tpad=stop_mode=clone:stop_duration=10,setsar=1"
+    vf = f"scale={VIDSZ[0]}:{VIDSZ[1]}:force_original_aspect_ratio=decrease,pad={VIDSZ[0]}:{VIDSZ[1]}:(ow-iw)/2:(oh-ih)/2,fps=25,tpad=stop_mode=clone:stop_duration=10,setsar=1"
     ff_font = find_font()
     n = 0
     if sub:
@@ -3439,69 +3442,85 @@ def crack(args):
     sys.exit(f"FINISHED: {final} ({duration(final) / 60:.1f} min)\nIn Files: Internal storage, Download, AutoStory25, episodes, crack01. Also the 8 parts are in crack01/parts (seg1.mp4 to seg8.mp4).\nSpent today: ${spend_today():.2f}")
 
 
-# ---------- "The Yak Bell": a 60-second story, one place, two people, every shot continues from the last frame of the one before ----------
-MINI_STYLE = "Documentary photograph, natural muted colours, soft morning daylight, a high Himalayan village in Nepal. "
-MINI_CHARS = {
-    "pema": ("Pema", "girl", "en-IN-NeerjaNeural", "+25Hz",
-             "11-year-old Sherpa girl from a Nepali mountain village, round sun-weathered cheeks with a little redness, two long black braids, dark eyes. Red hand-woven woollen jacket, a dark grey wool skirt, a striped Tibetan-style apron, sturdy old leather shoes."),
-    "tenzin": ("Grandfather Tenzin", "man", "en-IN-PrabhatNeural", "-12Hz",
-               "72-year-old Sherpa grandfather, deeply wrinkled weathered face, thin white moustache, kind tired eyes. Maroon wool cap with ear flaps, a heavy brown wrap-around wool robe (chuba) tied with a faded green sash, a wooden walking stick."),
+# ---------- one-minute stories: one place, few people, every shot continues from the last frame of the one before ----------
+# (kind r2v/i2v, speaker, line, what happens, extra refs)
+STORY = {
+ "folder": "pehle_aap", "title": "Pehle Aap", "file": "THE_PEHLE_AAP.mp4", "aspect": "9:16", "size": (720, 1280), "take": "t1",
+ "style": "Documentary photograph, natural muted colours, soft early-morning daylight, the old city of Lucknow, India. ",
+ "music": "soft sarangi and tabla, gentle playful Lucknow old-city feeling; place: Lucknow, India",
+ "look": "Real documentary footage, vertical phone video, natural muted colours, steady camera, soft sunrise light, no text or subtitles on screen. ",
+ "chars": {
+    "jalal": ("Chacha Jalal", "man", "en-IN-PrabhatNeural", "-15Hz",
+              "62-year-old Lucknowi man, kind lined face, neat white moustache. White embroidered Lucknowi cap, cream chikankari kurta, black waistcoat."),
+    "verma": ("Verma ji", "man", "en-GB-RyanNeural", "+0Hz",
+              "45-year-old Indian office clerk, round face, round glasses, thick black moustache. Half-sleeve blue-and-white checked shirt, grey trousers, a small cloth bag over one shoulder."),
+    "bablu": ("Bablu", "boy", "en-US-GuyNeural", "+30Hz",
+              "15-year-old thin Indian boy with short black hair and a shy cheerful face. Faded grey T-shirt, a stained white apron, a checked cotton gamchha on his shoulder."),
+ },
+ "dress": {
+    "jalal": "white embroidered cap, cream chikankari kurta, black waistcoat, neat white moustache",
+    "verma": "round glasses, thick black moustache, blue-and-white checked half-sleeve shirt, grey trousers, cloth bag on one shoulder",
+    "bablu": "grey T-shirt, stained white apron, checked gamchha on his shoulder, short black hair",
+ },
+ "facehint": {
+    "jalal": "The white embroidered cap and the cream kurta collar with the black waistcoat are visible.",
+    "verma": "The round glasses and the checked shirt collar are visible.",
+    "bablu": "The grey T-shirt neck and the apron strap with the gamchha are visible.",
+ },
+ "visible": {
+    "jalal": "62-year-old man, white moustache, white embroidered cap, cream kurta, black waistcoat",
+    "verma": "45-year-old man, round glasses, thick black moustache, checked shirt",
+    "bablu": "15-year-old thin boy, short black hair, grey T-shirt, apron",
+ },
+ "place": ("An old-city street chai stall in Lucknow at sunrise: a steel counter with a steaming brass kettle, glass jars and a stack of tea glasses, a small hand-painted shop board above (no readable text), "
+           "weathered cream arched old buildings behind, soft golden sunrise light. On the counter stands one single golden samosa on a steel plate. No people."),
+ "place_rule": "No people at all. An old-city chai stall: steel counter, steaming brass kettle, glasses, weathered cream arched buildings behind, soft sunrise light, one single samosa on a steel plate on the counter, nothing floating.",
+ "place_video": "the Lucknow chai stall, steel counter in the foreground with the steaming kettle, cream arched old buildings behind, the same soft sunrise light",
+ "present": [["jalal"], ["jalal"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma"], ["jalal", "verma", "bablu"], ["jalal", "verma", "bablu"]],
+ "props": [
+    "One single golden samosa lies on a steel plate on the counter.",
+    "One single golden samosa lies on a steel plate on the counter.",
+    "One single golden samosa lies on a steel plate on the counter.",
+    "One single golden samosa lies on a steel plate on the counter.",
+    "One single golden samosa lies on a steel plate on the counter.",
+    "One single golden samosa lies on the steel plate that the two men push back and forth.",
+    "One single golden samosa lies on a steel plate on the counter.",
+    "One single golden samosa lies on a steel plate on the counter.",
+    "Bablu carries a big steel tray piled high with many fresh golden samosas.",
+    "Each man holds a fresh golden samosa; the big tray of samosas is on the counter.",
+ ],
+ "shots": [
+  ("r2v", "", "", "Vertical establishing shot of the chai stall at sunrise with the steaming kettle and one golden samosa on the counter. Chacha Jalal walks up to the stall from the left, stops, and smiles happily at the samosa. The camera stays still.", ["place", "jalal"]),
+  ("i2v", "", "", "Medium shot. Chacha Jalal slowly reaches out his hand toward the samosa and his hand hovers just above the plate, his eyes shining.", []),
+  ("r2v", "", "", "Verma ji walks into the frame from the right and reaches for the same samosa. Their hands meet over the plate, both freeze, and they look at each other in surprise. Both men are in the frame.", ["verma", "jalal"]),
+  ("r2v", "verma", "Pehle aap, Chacha! Please, you take it.", "Verma ji bows politely with a big smile, his hand pointing to the samosa for Chacha Jalal, and speaks to him. Chacha Jalal listens.", ["verma", "jalal"]),
+  ("r2v", "jalal", "Nahin, nahin! You are the guest, Verma ji. You first!", "Chacha Jalal shakes his head and both hands, bows back with a polite smile, and speaks to Verma ji.", ["jalal", "verma"]),
+  ("i2v", "", "", "Both men keep bowing and politely pushing the steel plate back and forth to each other, faster and faster, the samosa almost sliding off the plate.", []),
+  ("r2v", "verma", "I insist! I am not even hungry!", "Verma ji presses his hand on his chest, with a very serious polite face, and speaks to Chacha Jalal while the plate rests between them.", ["verma", "jalal"]),
+  ("r2v", "jalal", "Then nobody eats. Bablu, take it away!", "Chacha Jalal lifts his chin proudly, folds his arms, and calls out loudly to the side. Verma ji looks shocked.", ["jalal", "verma"]),
+  ("r2v", "bablu", "Chacha, a fresh batch! Fifty samosas!", "Bablu runs into the frame with a big steel tray piled high with fresh golden samosas and speaks excitedly. Both men stare at the tray with open mouths.", ["bablu", "jalal", "verma"]),
+  ("i2v", "", "", "Both men happily take a samosa from the tray, take a big bite and laugh together with Bablu; the camera slowly pulls back from the chai stall in the warm sunrise light.", []),
+ ],
 }
-MINI_TRAITS = {
-    "pema": "a girl with two long black braids, red woollen jacket, striped apron, grey skirt",
-    "tenzin": "an old man, thin white moustache, maroon wool cap with ear flaps, brown wool robe with a green sash, wooden walking stick",
-}
-MINI_FACEHINT = {
-    "pema": "Her two long black braids hang in front of her shoulders, the red woollen jacket and the striped apron top are visible.",
-    "tenzin": "He wears a maroon wool cap whose two fur-lined ear flaps hang down beside his cheeks, a thin white moustache, and the brown wool robe collar is visible.",
-}
-MINI_VISIBLE = {
-    "pema": "11-year-old Sherpa girl, round weathered cheeks, two long black braids, red woollen jacket, striped apron",
-    "tenzin": "72-year-old Sherpa grandfather, wrinkled weathered face, thin white moustache, maroon wool cap with ear flaps, brown wool robe",
-}
-MINI_PLACE = ("A narrow stone-paved footpath climbing a terraced barley hillside in a Nepali mountain village in the early morning, dry-stone walls, strings of coloured prayer flags "
-              "on a wooden pole, snow peaks far behind in soft haze, a few stone houses with slate roofs high up, no people.")
-MINI_LOOK = "Real documentary footage, natural muted colours, steady camera, soft morning light, no text or subtitles. "
-MINI_SHOTS = [
- ("r2v", "", "", "Very wide establishing shot of the stone footpath on the terraced hillside with prayer flags fluttering. Small in the frame, old Grandfather Tenzin bends over the stones and searches along the path, looking left and right. The camera stays still.", ["place", "tenzin"]),
- ("i2v", "", "", "Medium shot. Grandfather Tenzin keeps searching beside the dry-stone wall, pushing aside grass and turning small stones with his hand, looking everywhere. He finds nothing and slowly shakes his head.", []),
- ("r2v", "tenzin", "It is gone. Come, it is time to go.", "Grandfather Tenzin slowly straightens up with a tired sad face, leans on his walking stick, and speaks quietly to himself.", ["tenzin"]),
- ("i2v", "", "", "Grandfather Tenzin turns and walks slowly to the stone wall, leans his back against it, his shoulders low, looking sadly at the ground.", []),
- ("r2v", "", "", "Young Pema walks into the frame from the lower end of the stone path carrying a woven basket on her back. She notices a small brass bell glinting on the stones near the wall, stops, and crouches toward it. Grandfather Tenzin still leans sadly against the wall.", ["pema", "tenzin"]),
- ("i2v", "", "", "Pema picks up the small brass bell with its leather strap, turns it in her hand, stands up, and looks at the sad old man against the wall.", []),
- ("r2v", "pema", "Grandfather, is this your bell?", "Pema walks up to Grandfather Tenzin, who looks up at her. She holds out the brass bell toward him and speaks to him.", ["pema", "tenzin"]),
- ("r2v", "tenzin", "My bell! Young eyes see what tired eyes miss.", "Grandfather Tenzin's eyes widen, he takes the bell from her hand with a happy smile and speaks to her. Pema smiles back.", ["tenzin", "pema"]),
- ("i2v", "", "", "Grandfather Tenzin ties the bell onto the top of his walking stick and shakes it, the bell rings. He puts his hand on Pema's head, then both turn and begin walking slowly uphill together, the bell ringing softly.", []),
- ("i2v", "", "", "The camera slowly pulls back and rises into a very wide shot: two small figures keep walking up the terraced hillside among the prayer flags in the morning light.", []),
-]
 
-MINI_PRESENT = [["tenzin"]] * 4 + [["pema", "tenzin"]] * 6
+def story_ready():
+    ASPECT[0] = STORY["aspect"]
+    VIDSZ[0], VIDSZ[1] = STORY["size"]
+
 def mini_no(i):
-    ppl = MINI_PRESENT[i]
-    names = " and ".join(MINI_CHARS[p][0] for p in ppl)
-    t = (" CONTINUITY RULES: the same single place all the time (a narrow stone-paved footpath climbing a terraced barley hillside, dry-stone wall on the left, "
-         "prayer-flag pole beside the path, snow peaks behind, no other buildings close). The same soft early-morning light from the left, the same muted natural colours. Uphill is toward the right side of the screen. ")
+    ppl = STORY["present"][i]
+    names = " and ".join(STORY["chars"][p][0] for p in ppl)
+    t = (f" CONTINUITY RULES: the same single place all the time: {STORY['place_video']}. The same soft light and the same muted natural colours. ")
     for p in ppl:
-        t += {"pema": "Pema: red woollen jacket, striped apron, grey skirt, two long black braids, woven basket on her back. ",
-              "tenzin": "Grandfather Tenzin: maroon wool cap with ear flaps, brown wool robe, green sash, wooden walking stick, thin white moustache. "}[p]
+        t += f"{STORY['chars'][p][0]}: {STORY['dress'][p]}. "
     t += f"ONLY {names} {'is' if len(ppl) == 1 else 'are'} in this shot, nobody else. "
-    if "pema" not in ppl:
-        t += "There is no girl, no child, no second person and no bell anywhere in this shot. "
-    elif i >= 4:
-        t += "The small brass bell with a leather strap looks the same whenever it is seen. "
+    absent = [STORY["chars"][p][0] for p in STORY["chars"] if p not in ppl]
+    if absent:
+        t += f"{' and '.join(absent)} {'is' if len(absent) == 1 else 'are'} NOT in this shot and must not appear. "
+    t += STORY["props"][i] + " "
     t += "Do the action described exactly as written, in that order; a movement still happening at the end of one shot is still happening at the start of the next unless the story action says otherwise."
     return t
 
-def ck_join_score(prev_frame, raw):
-    """Free check: how much does the first picture of this clip look like the last picture of the shot before? 1.0 = same, below about 0.55 = a visible jump."""
-    try:
-        r = subprocess.run(["ffmpeg", "-v", "info", "-i", str(raw), "-i", str(prev_frame), "-lavfi",
-                            "[0:v]select=eq(n\\,0),scale=832:480,format=yuv420p[a];[1:v]scale=832:480,format=yuv420p[b];[a][b]ssim", "-f", "null", "-"],
-                           capture_output=True, text=True)
-        m = re.search(r"All:([\d.]+)", r.stderr)
-        return float(m.group(1)) if m else -1.0
-    except Exception:
-        return -1.0
 
 def ck_last_frame(raw, out):
     if done(out):
@@ -3515,7 +3534,7 @@ def w3_i2v(image_path, prompt, secs, res, out, seed=7):
     est = secs * W3_RATE[res]
     if TEST and not os.environ.get("W3_FAKE_HTTP"):
         tmp = out.with_name("tmp_" + out.name)
-        ff("-f", "lavfi", "-i", f"testsrc2=s=832x480:d={secs}:r=24", "-pix_fmt", "yuv420p", tmp)
+        ff("-f", "lavfi", "-i", f"testsrc2=s={'480x832' if ASPECT[0] == '9:16' else '832x480'}:d={secs}:r=24", "-pix_fmt", "yuv420p", tmp)
         publish(tmp, out)
         return 0.0
     if spend_today() + est > DAYCAP[0]:
@@ -3528,7 +3547,7 @@ def w3_i2v(image_path, prompt, secs, res, out, seed=7):
         log(f"Resuming the earlier WaveSpeed job {rid} (no new charge)")
     else:
         try:
-            req = {"prompt": prompt, "image": ws_upload(image_path, head), "resolution": res, "aspect_ratio": "16:9", "duration": secs,
+            req = {"prompt": prompt, "image": ws_upload(image_path, head), "resolution": res, "aspect_ratio": ASPECT[0], "duration": secs,
                    "generate_audio": False, "enable_prompt_expansion": False, "seed": seed}
             raw, _ = http(WS + "alibaba/wan-3.0/image-to-video", json.dumps(req).encode(), {**head, "Content-Type": "application/json"}, tries=1)
         except NoCredit:
@@ -3591,8 +3610,7 @@ def mini_img_critic(path, what, portrait, temp):
     rule = ("Exactly one person, front-facing, plain background, a real unretouched local face with natural skin texture (no smooth or beauty-filter look), "
             "the age, hair, facial hair, headwear and the clothes that are VISIBLE in the frame as described. Judge ONLY what is visible: a sash, stick, basket or shoes that are out of frame must NOT be penalised. "
             "A softly blurred plain or simple background is fine, small natural background details are fine." if portrait else
-            "No people at all. A narrow stone-paved footpath climbing a terraced barley hillside, a dry-stone wall on the LEFT side of the path, a pole with coloured prayer flags beside the path, snow peaks far behind, "
-            "natural early-morning light, muted real colours, nothing floating.")
+            STORY["place_rule"])
     q = (f"You are a strict picture checker. Description it must match: {what}. Rules: {rule} One single photograph, not a collage or split panels, no text, no extra fingers or limbs. "
          'Reply JSON only: {"ok": true/false, "problem": "one short sentence", "fix": "one short instruction to add to the picture prompt"}')
     return _strict(q, [("image/jpeg", path.read_bytes())], temp)
@@ -3643,19 +3661,20 @@ def mini_clip_critic(raw, prev, who_paths, who_names, memory, temp, intended="",
     q = ("You are a strict film continuity critic. " + order + f"Story memory so far: {memory or 'nothing yet, this is the first shot'}. THE SHOT IS MEANT TO SHOW: {intended} Only these people should be in it: {present}. "
          "Check ALL of these: 1) every person who appears closely is the same person as in their portrait (face, age, hair, facial hair, clothes and colours); "
          "2) the clip really does the intended action in the right order (the story action has priority over simply continuing the earlier movement), and it begins consistent with the last picture of the shot before (same place, same light, same colours, same clothes, same position and the same direction and speed of movement, no jump); "
-         "3) the place stays the same: stone footpath uphill toward the right of the screen, dry-stone wall on the left, prayer flags, terraced barley, snow peaks; "
-         "4) nobody appears or disappears who should not; 5) no text, no collage, no duplicated people, no extra fingers or limbs, nothing floating; natural muted colours and the same soft morning light. "
+         f"3) the place stays the same: {STORY['place_video']}; "
+         "4) nobody appears or disappears who should not; 5) no text, no collage, no duplicated people, no extra fingers or limbs, nothing floating; natural muted colours and the same soft light. "
          'Reply JSON only: {"ok": true/false, "problem": "one short sentence", "fix": "one short instruction to add to the video prompt", '
          '"state": "one sentence: where each person is, what they are doing, direction of movement and what they hold, in the LAST frame"}')
     return _strict(q, imgs, temp)
 
-TAKE = "t2"   # new take: new clips, same approved faces, place and voices
+TAKE = STORY["take"]
 def mini(args):
     import hashlib
     DOC[0] = True
     global MUSIC_HINT
-    MUSIC_HINT = "bansuri-like bamboo flute, a soft sarangi, quiet Himalayan village feeling; place: Nepal mountains"
-    root = Path(args.out).expanduser() / "episodes" / "mini01"
+    story_ready()
+    MUSIC_HINT = STORY["music"]
+    root = Path(args.out).expanduser() / "episodes" / STORY["folder"]
     for d in ("img", "audio", f"clips_{TAKE}", "music", f"shots_{TAKE}", "portraits", f"parts_{TAKE}"):
         (root / d).mkdir(parents=True, exist_ok=True)
     report = root / f"quality_report_{TAKE}.txt"
@@ -3668,19 +3687,19 @@ def mini(args):
             _strict('Reply with JSON only: {"ok": true}', None, 0.0)
         except CriticDown as e:
             sys.exit("STOPPED BEFORE ANYTHING WAS MADE: the critic (Gemini) is not working, so nothing may go on to video. Reason: " + str(e) + "\nFix the GEMINI_API_KEY secret, then run again. Nothing was spent.")
-    log("The Yak Bell: making the two faces and the place (each picture must pass the critic twice)")
+    log(f"{STORY['title']}: making the two faces and the place (each picture must pass the critic twice)")
     seed = 800
-    for k, (cid, c) in enumerate(MINI_CHARS.items()):
-        mini_good_image(MINI_STYLE + "Front-facing head-and-shoulders portrait against a plain pale stone wall, soft shade, true skin tone. " + SKIN + c[4] + " " + MINI_TRAITS[cid] + ". " + MINI_FACEHINT[cid],
-                        root / "img" / f"p_{cid}.jpg", MINI_VISIBLE[cid], True, 448, 448, seed + k)
-    mini_good_image(MINI_STYLE + MINI_PLACE + " Single photograph, not a collage.", root / "img" / "loc_place.jpg", MINI_PLACE, False, 1024, 576, seed + 40)
+    for k, (cid, c) in enumerate(STORY["chars"].items()):
+        mini_good_image(STORY["style"] + "Front-facing head-and-shoulders portrait against a plain pale stone wall, soft shade, true skin tone. " + SKIN + c[4] + " " + STORY["facehint"][cid],
+                        root / "img" / f"p_{cid}.jpg", STORY["visible"][cid], True, 448, 448, seed + k)
+    mini_good_image(STORY["style"] + STORY["place"] + " Single photograph, not a collage.", root / "img" / "loc_place.jpg", STORY["place"], False, 576, 1024, seed + 40)
     for f in (root / "img").glob("*.jpg"):
         shutil.copy(f, root / "portraits" / f.name)
     durs = []
-    for i, (kind, spk, line, what, extra) in enumerate(MINI_SHOTS):
+    for i, (kind, spk, line, what, extra) in enumerate(STORY["shots"]):
         ap = None
         if spk:
-            c = MINI_CHARS[spk]
+            c = STORY["chars"][spk]
             ap = root / "audio" / f"{i:02}_{spk}_{hashlib.md5(line.encode()).hexdigest()[:6]}_m2.mp3"
             TTS_PACE[0] = ", at a normal natural conversational pace"
             for attempt in range(3):
@@ -3700,8 +3719,8 @@ def mini(args):
                 log(f"Warning: line {i + 1} is long for a 6 second shot")
         durs.append(ap)
     secs = 6
-    est = len(MINI_SHOTS) * secs * W3_RATE["480p"]
-    print(f"\nThe Yak Bell: {len(MINI_SHOTS)} shots of {secs} seconds, one minute of film. Every shot starts from the last frame of the one before.")
+    est = len(STORY["shots"]) * secs * W3_RATE["480p"]
+    print(f"\n{STORY["title"]}: {len(STORY["shots"])} shots of {secs} seconds, one minute of film. Every shot starts from the last frame of the one before.")
     print("The faces and the place passed the critic twice. They are in the portraits folder of the download.")
     print(f"Price: about ${est:.2f} on your WaveSpeed account (480p). A shot the critic rejects is made again ONCE, so the worst case is about ${est * 2:.2f}.")
     _cap = os.environ.get("STORY_AUTO_YES_MAX", "").strip()
@@ -3724,32 +3743,32 @@ def mini(args):
     prev = None
     memory = ""
     finals = []
-    for i, (kind, spk, line, what, extra) in enumerate(MINI_SHOTS):
+    for i, (kind, spk, line, what, extra) in enumerate(STORY["shots"]):
         raw, fin = root / f"clips_{TAKE}" / f"{i:02}.mp4", root / f"clips_{TAKE}" / f"{i:02}_n.mp4"
         lastf = root / f"shots_{TAKE}" / f"{i:02}_last.jpg"
         memf = root / f"shots_{TAKE}" / f"{i:02}.memory"
-        last = i == len(MINI_SHOTS) - 1
+        last = i == len(STORY["shots"]) - 1
         if not done(fin):
-            who = [r for r in extra if r in MINI_CHARS] or [r for r in MINI_CHARS if r in what.lower()]
+            who = [r for r in extra if r in STORY["chars"]] or [r for r in STORY["chars"] if r in what.lower()]
             who_paths = [root / "img" / f"p_{r}.jpg" for r in who]
-            who_names = [MINI_CHARS[r][0] for r in who]
+            who_names = [STORY["chars"][r][0] for r in who]
             fix = ""
             status = "approved by the critic twice"
             for attempt in range(2):
-                log(f"Shot {i + 1} of {len(MINI_SHOTS)} ({kind}){' - remake' if attempt else ''}")
+                log(f"Shot {i + 1} of {len(STORY["shots"])} ({kind}){' - remake' if attempt else ''}")
                 memtxt = ("Where the story is now: " + memory + " ") if memory else ""
                 try:
                     if not done(raw):
                         if kind == "r2v":
                             rf = ([prev] if prev else []) + [root / "img" / ("loc_place.jpg" if r == "place" else f"p_{r}.jpg") for r in extra]
-                            names = "; ".join(f"{MINI_CHARS[r][0]} is the person in reference picture {rf.index(root / 'img' / f'p_{r}.jpg') + 1}" for r in extra if r in MINI_CHARS)
-                            prompt = (MINI_LOOK + what + (" The first reference picture is the exact moment just before this shot: continue from it with the same place, light, clothes and body position, the same action and the same direction of movement. " if prev else " ")
+                            names = "; ".join(f"{STORY["chars"][r][0]} is the person in reference picture {rf.index(root / 'img' / f'p_{r}.jpg') + 1}" for r in extra if r in STORY["chars"])
+                            prompt = (STORY["look"] + what + (" The first reference picture is the exact moment just before this shot: continue from it with the same place, light, clothes and body position, the same action and the same direction of movement. " if prev else " ")
                                       + memtxt + names + ". Every face, hairstyle and piece of clothing looks exactly like the reference pictures." + mini_no(i))
                             if spk:
-                                prompt += f' {MINI_CHARS[spk][0]} speaks this line, mouth moving exactly to the reference audio: "{line}".'
+                                prompt += f' {STORY["chars"][spk][0]} speaks this line, mouth moving exactly to the reference audio: "{line}".'
                             w3_clip(rf, prompt + fix, secs, "480p", raw, audio=durs[i], seed=7 + i + 31 * attempt)
                         else:
-                            prompt = (MINI_LOOK + "The shot continues the action exactly from the first picture, same place, same light, same clothes, same direction of movement, no jump and no change of speed. " + what + " " + memtxt + mini_no(i))
+                            prompt = (STORY["look"] + "The shot continues the action exactly from the first picture, same place, same light, same clothes, same direction of movement, no jump and no change of speed. " + what + " " + memtxt + mini_no(i))
                             w3_i2v(prev, prompt + fix, secs, "480p", raw, seed=7 + i + 31 * attempt)
                 except CapReached as e:
                     sys.exit("Stopped: " + str(e))
@@ -3760,8 +3779,8 @@ def mini(args):
                 except RuntimeError as e:
                     sys.exit("Stopped: " + str(e)[:200] + "\nRun again: the paid clip is kept.")
                 try:
-                    c1 = mini_clip_critic(raw, prev, who_paths, who_names, memory, 0.1, what, " and ".join(MINI_CHARS[p][0] for p in MINI_PRESENT[i]))
-                    c2 = mini_clip_critic(raw, prev, who_paths, who_names, memory, 0.5, what, " and ".join(MINI_CHARS[p][0] for p in MINI_PRESENT[i]))
+                    c1 = mini_clip_critic(raw, prev, who_paths, who_names, memory, 0.1, what, " and ".join(STORY["chars"][p][0] for p in STORY["present"][i]))
+                    c2 = mini_clip_critic(raw, prev, who_paths, who_names, memory, 0.5, what, " and ".join(STORY["chars"][p][0] for p in STORY["present"][i]))
                 except CriticDown as e:
                     sys.exit(f"STOPPED: the critic stopped working at shot {i + 1} ({str(e)[:120]}). Finished shots are kept. Fix the Gemini key and run again.")
                 join = ck_join_score(prev, raw) if (prev and not TEST) else 1.0
@@ -3793,7 +3812,7 @@ def mini(args):
         ff("-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", root / f"parts_{TAKE}" / "tmp_body.mp4")
         publish(root / f"parts_{TAKE}" / "tmp_body.mp4", body)
     mp = music_track("calm", root)
-    final = root / "THE_YAK_BELL.mp4"
+    final = root / STORY["file"]
     tmpf = root / "tmp_final.mp4"
     ff("-i", body, "-stream_loop", -1, "-i", mp, "-f", "lavfi", "-i", "anoisesrc=color=brown:amplitude=0.03:r=48000",
        "-filter_complex", "[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.15[m];[2:a]aformat=channel_layouts=stereo,lowpass=f=900,volume=0.5[n];"
@@ -3803,7 +3822,7 @@ def mini(args):
     sys.exit(f"FINISHED: {final} ({duration(final):.0f} s)\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "69"
+VERSION = "70"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
@@ -3849,7 +3868,7 @@ def main():
     a.add_argument("--clips", type=int, default=5, help="how many talking clips the --acttest makes (each about 50 cents)")
     a.add_argument("--clip-test", action="store_true", help="make ONE paid test clip (about 30 cents) from your newest picture")
     a.add_argument("--reef", action="store_true", help="make the approved episode The Quiet Reef")
-    a.add_argument("--mini", action="store_true", help="make the 60-second story The Yak Bell (about $2.70)")
+    a.add_argument("--mini", action="store_true", help="make the 60-second vertical comedy Pehle Aap (about $2.70)")
     a.add_argument("--crack", action="store_true", help="make the 3-minute short The Small Crack (real video, about $8, asks yes first)")
     a.add_argument("--w3test", action="store_true", help="test Wan 3.0 reference-to-video on four Reef shots (about $2.2, asks yes first)")
     a.add_argument("--test", action="store_true", help="offline self-test, no keys")
