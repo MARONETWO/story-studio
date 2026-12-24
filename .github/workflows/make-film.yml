@@ -10,7 +10,11 @@ on:
       max_dollars:
         description: "Spending limit in dollars. 0 = only make faces and voices, spend nothing on video"
         required: true
-        default: "16"
+        default: "4"
+      mode:
+        description: "mini = The Yak Bell (1 minute, about $2.70). crack = The Small Crack (3-4 minutes, about $10)"
+        required: true
+        default: "mini"
   push:
     paths:
       - ".github/test-run.txt"
@@ -58,10 +62,11 @@ jobs:
           CF_ACCOUNT_ID: "f788bfe51810c16460687be77811da55"
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
+          MODE: ${{ github.event.inputs.mode || 'mini' }}
           STORY_AUTO_YES_MAX: ${{ github.event.inputs.max_dollars || '0' }}
         run: |
           set -o pipefail
-          STORY_UPDATED=1 python s.py --crack --out out 2>&1 | tee -a "$RUNNER_TEMP/run.log"
+          STORY_UPDATED=1 python s.py --${MODE:-mini} --out out 2>&1 | tee -a "$RUNNER_TEMP/run.log"
       - name: Save work so a rerun continues
         if: always()
         uses: actions/cache/save@v4
@@ -77,6 +82,10 @@ jobs:
             out/episodes/crack01/SMALL_CRACK.mp4
             out/episodes/crack01/quality_report.txt
             out/episodes/crack01/portraits
+            out/episodes/mini01/THE_YAK_BELL.mp4
+            out/episodes/mini01/quality_report.txt
+            out/episodes/mini01/portraits
+            out/episodes/mini01/shots
           if-no-files-found: warn
       - name: Publish a cleaned log
         if: always()

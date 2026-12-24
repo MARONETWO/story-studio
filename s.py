@@ -3438,8 +3438,207 @@ def crack(args):
         qr.write(f"final film: {duration(final):.1f} s, average loudness {ck_loud(final):.1f} dB (voices should sit around -18 to -26)\n")
     sys.exit(f"FINISHED: {final} ({duration(final) / 60:.1f} min)\nIn Files: Internal storage, Download, AutoStory25, episodes, crack01. Also the 8 parts are in crack01/parts (seg1.mp4 to seg8.mp4).\nSpent today: ${spend_today():.2f}")
 
+
+# ---------- "The Yak Bell": a 60-second story, one place, two people, every shot continues from the last frame of the one before ----------
+MINI_STYLE = "Documentary photograph, natural muted colours, soft morning daylight, a high Himalayan village in Nepal. "
+MINI_CHARS = {
+    "pema": ("Pema", "girl", "en-IN-NeerjaNeural", "+25Hz",
+             "11-year-old Sherpa girl from a Nepali mountain village, round sun-weathered cheeks with a little redness, two long black braids, dark eyes. Red hand-woven woollen jacket, a dark grey wool skirt, a striped Tibetan-style apron, sturdy old leather shoes."),
+    "tenzin": ("Grandfather Tenzin", "man", "en-IN-PrabhatNeural", "-12Hz",
+               "72-year-old Sherpa grandfather, deeply wrinkled weathered face, thin white moustache, kind tired eyes. Maroon wool cap with ear flaps, a heavy brown wrap-around wool robe (chuba) tied with a faded green sash, a wooden walking stick."),
+}
+MINI_TRAITS = {
+    "pema": "a girl with two long black braids, red woollen jacket, striped apron, grey skirt",
+    "tenzin": "an old man, thin white moustache, maroon wool cap with ear flaps, brown wool robe with a green sash, wooden walking stick",
+}
+MINI_PLACE = ("A narrow stone-paved footpath climbing a terraced barley hillside in a Nepali mountain village in the early morning, dry-stone walls, strings of coloured prayer flags "
+              "on a wooden pole, snow peaks far behind in soft haze, a few stone houses with slate roofs high up, no people.")
+MINI_LOOK = "Real documentary footage, natural muted colours, steady camera, soft morning light, no text or subtitles. "
+MINI_NO = " Only the named people are in the picture; nobody else walks in or out. The brass bell, the red jacket and the walking stick look the same in every moment."
+# (kind r2v/i2v, speaker, line, what happens, extra refs)
+MINI_SHOTS = [
+ ("r2v", "", "", "Very wide establishing shot of the stone footpath on the terraced hillside with prayer flags fluttering. Small in the frame, Pema walks slowly up the path carrying a woven basket on her back. The camera stays still.", ["place", "pema"]),
+ ("i2v", "", "", "Medium shot. Pema stops walking, something small shines on the stones ahead of her. She looks down, then crouches slowly toward it.", []),
+ ("i2v", "", "", "Close medium shot. Still crouching, Pema picks up a small brass bell with a leather strap, turns it in her hand, then stands up and looks up the path.", []),
+ ("r2v", "pema", "Grandfather, is this your bell?", "Pema walks up the path and meets Grandfather Tenzin, who stands on the path leaning on his walking stick. She holds out the brass bell toward him and speaks to him.", ["pema", "tenzin"]),
+ ("r2v", "tenzin", "My bell! I searched since sunrise.", "Grandfather Tenzin looks at the bell, his eyes widen, he takes it from her hand with a happy face and speaks to her.", ["tenzin", "pema"]),
+ ("i2v", "", "", "Grandfather Tenzin ties the bell strap onto the top of his walking stick and shakes the stick once, the bell rings. Pema smiles beside him.", []),
+ ("i2v", "", "", "Grandfather Tenzin gently puts his hand on Pema's head, then both turn to face up the path and take their first steps uphill together.", []),
+ ("r2v", "tenzin", "Whoever looks closely finds what the eyes miss.", "Walking slowly uphill beside Pema, Grandfather Tenzin speaks to her with a warm smile. Pema nods.", ["tenzin", "pema"]),
+ ("i2v", "", "", "From behind, the camera follows Pema and Grandfather Tenzin as they keep walking slowly up the stone path, the bell ringing softly with each step.", []),
+ ("i2v", "", "", "The camera slowly pulls back and rises into a very wide shot: two small figures keep walking up the terraced hillside among prayer flags in the morning light.", []),
+]
+
+def ck_last_frame(raw, out):
+    if done(out):
+        return
+    tmp = out.with_name("tmp_" + out.name)
+    ff("-sseof", "-0.12", "-i", raw, "-frames:v", 1, "-q:v", 2, "-f", "image2", tmp)
+    publish(tmp, out)
+
+def w3_i2v(image_path, prompt, secs, res, out, seed=7):
+    """Wan 3.0 image-to-video: the clip STARTS exactly on the given picture (the last frame of the shot before)."""
+    est = secs * W3_RATE[res]
+    if TEST and not os.environ.get("W3_FAKE_HTTP"):
+        tmp = out.with_name("tmp_" + out.name)
+        ff("-f", "lavfi", "-i", f"testsrc2=s=832x480:d={secs}:r=24", "-pix_fmt", "yuv420p", tmp)
+        publish(tmp, out)
+        return 0.0
+    if spend_today() + est > DAYCAP[0]:
+        raise CapReached(f"daily limit of ${DAYCAP[0]:.2f} reached")
+    key = need("WAVESPEED_API_KEY")
+    head = {"Authorization": "Bearer " + key}
+    jobf = out.with_suffix(".wsjob")
+    if jobf.exists() and jobf.read_text().strip():
+        rid = jobf.read_text().strip()
+        log(f"Resuming the earlier WaveSpeed job {rid} (no new charge)")
+    else:
+        try:
+            req = {"prompt": prompt, "image": ws_upload(image_path, head), "resolution": res, "aspect_ratio": "16:9", "duration": secs,
+                   "generate_audio": False, "enable_prompt_expansion": False, "seed": seed}
+            raw, _ = http(WS + "alibaba/wan-3.0/image-to-video", json.dumps(req).encode(), {**head, "Content-Type": "application/json"}, tries=1)
+        except NoCredit:
+            raise NoCredit("WaveSpeed says your credit is finished.")
+        rid = (json.loads(raw).get("data") or {}).get("id")
+        if not rid:
+            raise RuntimeError("WaveSpeed gave no job id: " + str(raw)[:300])
+        jobf.write_text(rid)
+        log(f"WaveSpeed job started: {rid}")
+    last = ""
+    for i in range(360):
+        raw, _ = http(WS + f"predictions/{rid}/result", None, head, tries=3)
+        d = json.loads(raw).get("data") or {}
+        st = d.get("status")
+        if st != last or i % 12 == 0:
+            last = st
+            log(f"WaveSpeed status: {st} ({i * 5 // 60} min waited)")
+        if st == "completed":
+            break
+        if st in ("failed", "cancelled", "timeout", "deleted"):
+            jobf.unlink(missing_ok=True)
+            raise ClipFailed("WaveSpeed: " + str(d.get("error") or st)[:300])
+        time.sleep(5)
+    else:
+        raise RuntimeError("The clip is not ready after 30 minutes. Run again: it resumes the same job.")
+    pf = out.with_suffix(".paid")
+    if not pf.exists():
+        add_spend(est)
+        pf.write_text("1")
+    outs = d.get("outputs") or []
+    if not outs:
+        jobf.unlink(missing_ok=True)
+        raise ClipFailed("WaveSpeed gave no video: " + str(d)[:300])
+    data, _ = http(outs[0], None, None, tries=5)
+    tmp = out.with_name("tmp_" + out.name)
+    tmp.write_bytes(data)
+    publish(tmp, out)
+    jobf.unlink(missing_ok=True)
+    pf.unlink(missing_ok=True)
+    return est
+
+def mini(args):
+    import hashlib
+    DOC[0] = True
+    global MUSIC_HINT
+    MUSIC_HINT = "bansuri-like bamboo flute, a soft sarangi, quiet Himalayan village feeling; place: Nepal mountains"
+    root = Path(args.out).expanduser() / "episodes" / "mini01"
+    for d in ("img", "audio", "clips", "music", "shots", "portraits", "parts"):
+        (root / d).mkdir(parents=True, exist_ok=True)
+    log("The Yak Bell: making the two faces and the place")
+    seed = 800
+    for k, (cid, c) in enumerate(MINI_CHARS.items()):
+        ck_good_image(MINI_STYLE + "Front-facing portrait, plain background, soft shade, true skin tone. " + SKIN + c[4] + " " + MINI_TRAITS[cid] + ".",
+                      root / "img" / f"p_{cid}.jpg", c[4] + " " + MINI_TRAITS[cid], True, 448, 448, seed + k)
+    ck_good_image(MINI_STYLE + MINI_PLACE + " Single photograph, not a collage.", root / "img" / "loc_place.jpg", MINI_PLACE, False, 1024, 576, seed + 40)
+    for f in (root / "img").glob("*.jpg"):
+        shutil.copy(f, root / "portraits" / f.name)
+    durs = []
+    for i, (kind, spk, line, what, extra) in enumerate(MINI_SHOTS):
+        ap = None
+        if spk:
+            c = MINI_CHARS[spk]
+            ap = root / "audio" / f"{i:02}_{spk}_{hashlib.md5(line.encode()).hexdigest()[:6]}_m1.mp3"
+            TTS_PACE[0] = ", at a normal natural conversational pace"
+            ck_speak(line, {"gem": None, "voice": c[2], "pitch": c[3]}, ap, "")
+            if not ap.with_suffix(".ok").exists():
+                r = ck_audio_check(ap, line, c[1])
+                if not r.get("ok", True):
+                    log(f"Voice for line {i + 1} looks wrong ({str(r.get('problem', ''))[:90]}); making it once more")
+                    ap.unlink()
+                    ck_speak(line, {"gem": None, "voice": c[2], "pitch": c[3]}, ap, "")
+                ap.with_suffix(".ok").write_text("1")
+            if duration(ap) > 5.4:
+                log(f"Warning: line {i + 1} is long for a 6 second shot")
+        durs.append(ap)
+    secs = 6
+    est = len(MINI_SHOTS) * secs * W3_RATE["480p"]
+    print(f"\nThe Yak Bell: {len(MINI_SHOTS)} shots of {secs} seconds, one minute of film. Every shot starts from the last frame of the one before.")
+    print(f"The faces and the place are in the portraits folder of the download.")
+    print(f"Price: about ${est:.2f} on your WaveSpeed account (480p). No automatic remakes, so this is also the most it can cost on WaveSpeed.")
+    _cap = os.environ.get("STORY_AUTO_YES_MAX", "").strip()
+    if _cap and not TEST:
+        try:
+            ans = "yes" if est * 1.2 <= float(_cap) else ""
+        except ValueError:
+            ans = ""
+        print(f"Cloud run: spending limit ${_cap}. " + ("Going ahead." if ans == "yes" else "Too low for this film: stopped."))
+    else:
+        ans = "yes" if TEST else (input("Type yes to make the video: ").strip().lower() if sys.stdin.isatty() else "")
+    if ans != "yes":
+        sys.exit("Stopped. Nothing was spent on video.")
+    DAYCAP[0] = max(DAYCAP[0], est * 1.5 + 2.0)
+    prev = None
+    finals = []
+    for i, (kind, spk, line, what, extra) in enumerate(MINI_SHOTS):
+        raw, fin = root / "clips" / f"{i:02}.mp4", root / "clips" / f"{i:02}_n.mp4"
+        lastf = root / "shots" / f"{i:02}_last.jpg"
+        last = i == len(MINI_SHOTS) - 1
+        if not done(fin):
+            log(f"Shot {i + 1} of {len(MINI_SHOTS)} ({kind})")
+            if not done(raw):
+                try:
+                    if kind == "r2v":
+                        rf = ([prev] if prev else []) + [root / "img" / ("loc_place.jpg" if r == "place" else f"p_{r}.jpg") for r in extra]
+                        names = "; ".join(f"{MINI_CHARS[r][0]} is the person in reference picture {rf.index(root / 'img' / f'p_{r}.jpg') + 1}" for r in extra if r in MINI_CHARS)
+                        prompt = (MINI_LOOK + what + (" The first reference picture is the exact moment just before this shot: continue from it with the same place, light, clothes and body position, the same action and the same direction of movement. " if prev else " ")
+                                  + names + ". Every face, hairstyle and piece of clothing looks exactly like the reference pictures." + MINI_NO)
+                        if spk:
+                            prompt += f' {MINI_CHARS[spk][0]} speaks this line, mouth moving exactly to the reference audio: "{line}".'
+                        w3_clip(rf, prompt, secs, "480p", raw, audio=durs[i], seed=7 + i)
+                    else:
+                        prompt = (MINI_LOOK + "The shot continues the action exactly from the first picture, same place, same light, same clothes, same direction of movement, no jump and no change of speed. " + what + MINI_NO)
+                        w3_i2v(prev, prompt, secs, "480p", raw, seed=7 + i)
+                except CapReached as e:
+                    sys.exit("Stopped: " + str(e))
+                except NoCredit:
+                    sys.exit("WaveSpeed credit is finished. Add credit yourself, then run again: finished shots are kept.")
+                except ClipFailed as e:
+                    sys.exit(f"Shot {i + 1} failed at WaveSpeed ({str(e)[:150]}). Run again: finished shots are kept and no shot is paid twice.")
+                except RuntimeError as e:
+                    sys.exit("Stopped: " + str(e)[:200] + "\nRun again: the paid clip is kept.")
+            ck_norm(raw, durs[i], "", fin, end=last, dur=secs)
+        ck_last_frame(raw, lastf)
+        prev = lastf
+        finals.append(fin)
+    lst = root / "parts" / "all.txt"
+    lst.write_text("".join(f"file '{f.resolve().as_posix()}'\n" for f in finals))
+    body = root / "parts" / "body.mp4"
+    if not done(body):
+        ff("-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", root / "parts" / "tmp_body.mp4")
+        publish(root / "parts" / "tmp_body.mp4", body)
+    mp = music_track("calm", root)
+    final = root / "THE_YAK_BELL.mp4"
+    tmpf = root / "tmp_final.mp4"
+    ff("-i", body, "-stream_loop", -1, "-i", mp, "-f", "lavfi", "-i", "anoisesrc=color=brown:amplitude=0.03:r=48000",
+       "-filter_complex", "[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.15[m];[2:a]aformat=channel_layouts=stereo,lowpass=f=900,volume=0.5[n];"
+       "[0:a][m][n]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", tmpf)
+    publish(tmpf, final)
+    with open(root / "quality_report.txt", "a", encoding="utf-8") as qr:
+        qr.write(f"final film: {duration(final):.1f} s, average loudness {ck_loud(final):.1f} dB\n")
+    sys.exit(f"FINISHED: {final} ({duration(final):.0f} s)\nSpent today: ${spend_today():.2f}")
+
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "62"
+VERSION = "63"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
@@ -3485,6 +3684,7 @@ def main():
     a.add_argument("--clips", type=int, default=5, help="how many talking clips the --acttest makes (each about 50 cents)")
     a.add_argument("--clip-test", action="store_true", help="make ONE paid test clip (about 30 cents) from your newest picture")
     a.add_argument("--reef", action="store_true", help="make the approved episode The Quiet Reef")
+    a.add_argument("--mini", action="store_true", help="make the 60-second story The Yak Bell (about $2.70)")
     a.add_argument("--crack", action="store_true", help="make the 3-minute short The Small Crack (real video, about $8, asks yes first)")
     a.add_argument("--w3test", action="store_true", help="test Wan 3.0 reference-to-video on four Reef shots (about $2.2, asks yes first)")
     a.add_argument("--test", action="store_true", help="offline self-test, no keys")
@@ -3519,6 +3719,8 @@ def main():
         sys.exit(f"Test clip saved: {outp}   Cost: about ${c:.2f}   Spent today: ${spend_today():.2f}")
     if args.w3test:
         w3test(args)
+    if args.mini:
+        mini(args)
     if args.crack:
         crack(args)
     if args.harvest:
