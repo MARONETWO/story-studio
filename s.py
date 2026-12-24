@@ -3451,6 +3451,14 @@ MINI_TRAITS = {
     "pema": "a girl with two long black braids, red woollen jacket, striped apron, grey skirt",
     "tenzin": "an old man, thin white moustache, maroon wool cap with ear flaps, brown wool robe with a green sash, wooden walking stick",
 }
+MINI_FACEHINT = {
+    "pema": "Her two long black braids hang in front of her shoulders, the red woollen jacket and the striped apron top are visible.",
+    "tenzin": "He wears a maroon wool cap whose two fur-lined ear flaps hang down beside his cheeks, a thin white moustache, and the brown wool robe collar is visible.",
+}
+MINI_VISIBLE = {
+    "pema": "11-year-old Sherpa girl, round weathered cheeks, two long black braids, red woollen jacket, striped apron",
+    "tenzin": "72-year-old Sherpa grandfather, wrinkled weathered face, thin white moustache, maroon wool cap with ear flaps, brown wool robe",
+}
 MINI_PLACE = ("A narrow stone-paved footpath climbing a terraced barley hillside in a Nepali mountain village in the early morning, dry-stone walls, strings of coloured prayer flags "
               "on a wooden pole, snow peaks far behind in soft haze, a few stone houses with slate roofs high up, no people.")
 MINI_LOOK = "Real documentary footage, natural muted colours, steady camera, soft morning light, no text or subtitles. "
@@ -3573,7 +3581,8 @@ def mini_img_critic(path, what, portrait, temp):
     if TEST:
         return {"ok": True, "problem": "", "fix": ""}
     rule = ("Exactly one person, front-facing, plain background, a real unretouched local face with natural skin texture (no smooth or beauty-filter look), "
-            "the age, hair, facial hair and clothes exactly as described, colour clothes exactly as described." if portrait else
+            "the age, hair, facial hair, headwear and the clothes that are VISIBLE in the frame as described. Judge ONLY what is visible: a sash, stick, basket or shoes that are out of frame must NOT be penalised. "
+            "A softly blurred plain or simple background is fine, small natural background details are fine." if portrait else
             "No people at all. A narrow stone-paved footpath climbing a terraced barley hillside, a dry-stone wall on the LEFT side of the path, a pole with coloured prayer flags beside the path, snow peaks far behind, "
             "natural early-morning light, muted real colours, nothing floating.")
     q = (f"You are a strict picture checker. Description it must match: {what}. Rules: {rule} One single photograph, not a collage or split panels, no text, no extra fingers or limbs. "
@@ -3653,8 +3662,8 @@ def mini(args):
     log("The Yak Bell: making the two faces and the place (each picture must pass the critic twice)")
     seed = 800
     for k, (cid, c) in enumerate(MINI_CHARS.items()):
-        mini_good_image(MINI_STYLE + "Front-facing portrait, plain background, soft shade, true skin tone. " + SKIN + c[4] + " " + MINI_TRAITS[cid] + ".",
-                        root / "img" / f"p_{cid}.jpg", c[4] + " " + MINI_TRAITS[cid], True, 448, 448, seed + k)
+        mini_good_image(MINI_STYLE + "Front-facing head-and-shoulders portrait against a plain pale stone wall, soft shade, true skin tone. " + SKIN + c[4] + " " + MINI_TRAITS[cid] + ". " + MINI_FACEHINT[cid],
+                        root / "img" / f"p_{cid}.jpg", MINI_VISIBLE[cid], True, 448, 448, seed + k)
     mini_good_image(MINI_STYLE + MINI_PLACE + " Single photograph, not a collage.", root / "img" / "loc_place.jpg", MINI_PLACE, False, 1024, 576, seed + 40)
     for f in (root / "img").glob("*.jpg"):
         shutil.copy(f, root / "portraits" / f.name)
@@ -3785,7 +3794,7 @@ def mini(args):
     sys.exit(f"FINISHED: {final} ({duration(final):.0f} s)\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "66"
+VERSION = "67"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
