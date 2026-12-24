@@ -1355,7 +1355,14 @@ def spend_today():
     except (OSError, ValueError):
         return 0.0
 
+import threading as _th
+_SPEND_LOCK = _th.Lock()
+
 def add_spend(x):
+    with _SPEND_LOCK:
+        return _add_spend(x)
+
+def _add_spend(x):
     try:
         d = json.loads(SPEND.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -3302,7 +3309,23 @@ def crack(args):
         publish(root / "parts" / "tmp_intro.mp4", intro)
     # clips
     shot_files = []
-    for i, (seg, spk, line, vi, pic, refs, mood) in enumerate(SHOTS):
+    from concurrent.futures import ThreadPoolExecutor
+    _pool = ThreadPoolExecutor(max_workers=int(os.environ.get("STORY_PARALLEL", "5")))
+    _futs = {}
+    for _phase in (0, 1):
+      if _phase == 1:
+        # wait for all the parallel clips; stop at once on money problems
+        for _i, _f in _futs.items():
+            try:
+                _f.result()
+            except CapReached as e:
+                sys.exit("Stopped: " + str(e) + ". Run the same command again to continue; finished shots are kept.")
+            except NoCredit:
+                sys.exit("WaveSpeed credit is finished. Add credit on wavespeed.ai yourself, then run the same command again: finished shots are kept.")
+            except Exception as e:
+                log(f"Shot {_i + 1} parallel try did not finish ({str(e)[:100]}); the normal pass will handle it")
+      shot_files = []
+      for i, (seg, spk, line, vi, pic, refs, mood) in enumerate(SHOTS):
         ap, dsec = durs[i]
         raw, fin = root / "clips" / f"{i:02}.mp4", root / "clips" / f"{i:02}_n.mp4"
         last = i == len(SHOTS) - 1
@@ -3322,6 +3345,14 @@ def crack(args):
                 prompt += " Everything moves slowly and gently, in time with a slow chant."
             if ap is not None and spk != "narrator":
                 prompt += f' The person speaks this line, mouth moving exactly to the reference audio: "{line}".'
+            if _phase == 0:
+                _skip0 = done(raw) and raw.with_suffix(".ok").exists()
+                if not done(raw) and not _skip0:
+                    _fx0 = raw.with_suffix(".fix")
+                    _p0 = prompt + (_fx0.read_text() if _fx0.exists() else "")
+                    _fut = _pool.submit(w3_clip, rf, _p0, dsec, "480p", raw, (ap if (ap is not None and spk != "narrator") else None), 7 + 11 * (1 if _fx0.exists() else 0))
+                    _futs[i] = _fut
+                continue
             log(f"Shot {i + 1} of {len(SHOTS)}, segment {seg}")
             if who:
                 prompt += " Required in every frame: " + "; ".join(f"{CK_CHARS[r][0]} has {CK_TRAITS.get(r, '')}" for r in who) + "."
@@ -3408,7 +3439,7 @@ def crack(args):
     sys.exit(f"FINISHED: {final} ({duration(final) / 60:.1f} min)\nIn Files: Internal storage, Download, AutoStory25, episodes, crack01. Also the 8 parts are in crack01/parts (seg1.mp4 to seg8.mp4).\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "60"
+VERSION = "61"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
