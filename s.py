@@ -3445,7 +3445,7 @@ def crack(args):
 # ---------- one-minute stories: one place, few people, every shot continues from the last frame of the one before ----------
 # (kind r2v/i2v, speaker, line, what happens, extra refs)
 STORY = {
- "folder": "pehle_aap", "title": "Pehle Aap", "file": "THE_PEHLE_AAP.mp4", "aspect": "9:16", "size": (720, 1280), "take": "t1",
+ "folder": "pehle_aap", "place_ver": "b", "title": "Pehle Aap", "file": "THE_PEHLE_AAP.mp4", "aspect": "9:16", "size": (720, 1280), "take": "t1",
  "style": "Documentary photograph, natural muted colours, soft early-morning daylight, the old city of Lucknow, India. ",
  "music": "soft sarangi and tabla, gentle playful Lucknow old-city feeling; place: Lucknow, India",
  "look": "Real documentary footage, vertical phone video, natural muted colours, steady camera, soft sunrise light, no text or subtitles on screen. ",
@@ -3693,7 +3693,7 @@ def mini(args):
     for k, (cid, c) in enumerate(STORY["chars"].items()):
         mini_good_image(STORY["style"] + "Front-facing head-and-shoulders portrait against a plain pale stone wall, soft shade, true skin tone. " + SKIN + c[4] + " " + STORY["facehint"][cid],
                         root / "img" / f"p_{cid}.jpg", STORY["visible"][cid], True, 448, 448, seed + k)
-    mini_good_image(STORY["style"] + STORY["place"] + " Single photograph, not a collage.", root / "img" / "loc_place.jpg", STORY["place"], False, 576, 1024, seed + 40)
+    mini_good_image(STORY["style"] + STORY["place"] + " Single photograph, not a collage.", root / "img" / f"loc_place_{STORY['place_ver']}.jpg", STORY["place"], False, 576, 1024, seed + 40)
     for f in (root / "img").glob("*.jpg"):
         shutil.copy(f, root / "portraits" / f.name)
     durs = []
@@ -3761,7 +3761,7 @@ def mini(args):
                 try:
                     if not done(raw):
                         if kind == "r2v":
-                            rf = ([prev] if prev else []) + [root / "img" / ("loc_place.jpg" if r == "place" else f"p_{r}.jpg") for r in extra]
+                            rf = ([prev] if prev else []) + [root / "img" / (f"loc_place_{STORY['place_ver']}.jpg" if r == "place" else f"p_{r}.jpg") for r in extra]
                             names = "; ".join(f"{STORY["chars"][r][0]} is the person in reference picture {rf.index(root / 'img' / f'p_{r}.jpg') + 1}" for r in extra if r in STORY["chars"])
                             prompt = (STORY["look"] + what + (" The first reference picture is the exact moment just before this shot: continue from it with the same place, light, clothes and body position, the same action and the same direction of movement. " if prev else " ")
                                       + memtxt + names + ". Every face, hairstyle and piece of clothing looks exactly like the reference pictures." + mini_no(i))
