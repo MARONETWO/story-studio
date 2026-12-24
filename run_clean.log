@@ -1,0 +1,117 @@
+CHECK GEMINI_API_KEY: length 53, looks like a key, has_space_or_newline=False
+CHECK CF_API_TOKEN: length 53, looks like a key, has_space_or_newline=False
+CHECK WAVESPEED_API_KEY: length 52, looks like a key, has_space_or_newline=False
+CHECK Gemini key test: HTTP 200 (200 = the key works; 400 = Google rejects this key)
+[11:34:46] Pehle Aap: making the two faces and the place (each picture must pass the critic twice)
+
+Pehle Aap: 10 shots of 6 seconds, one minute of film. Every shot starts from the last frame of the one before.
+The faces and the place passed the critic twice. They are in the portraits folder of the download.
+Price: about $2.70 on your WaveSpeed account (480p). A shot the critic rejects is made again ONCE, so the worst case is about $5.40.
+Cloud run: spending limit $5. Going ahead.
+[11:34:46] Shot 2 of 10 (i2v)
+[11:34:51] Shot 2 of 10 (i2v) - remake
+[11:34:51] WaveSpeed job started: 0114b323e83a42aebc1674707dd9c353
+[11:34:51] WaveSpeed status: created (0 min waited)
+[11:34:56] WaveSpeed status: processing (0 min waited)
+[11:35:53] WaveSpeed status: processing (1 min waited)
+[11:35:58] WaveSpeed status: completed (1 min waited)
+[11:36:05] Shot 3 of 10 (r2v)
+[11:36:05] WaveSpeed job started: ea41107ba79448e6a24a1aed57caabc3
+[11:36:05] WaveSpeed status: created (0 min waited)
+[11:36:10] WaveSpeed status: processing (0 min waited)
+[11:37:07] WaveSpeed status: processing (1 min waited)
+[11:37:27] WaveSpeed status: completed (1 min waited)
+[11:37:33] Shot 3 of 10 (r2v) - remake
+[11:37:33] WaveSpeed job started: b7d6a4d3a7274615b2ccac703b55835b
+[11:37:33] WaveSpeed status: created (0 min waited)
+[11:37:43] WaveSpeed status: processing (0 min waited)
+[11:38:35] WaveSpeed status: processing (1 min waited)
+[11:39:16] WaveSpeed status: completed (1 min waited)
+[11:39:22] Shot 4 of 10 (r2v)
+[11:39:23] WaveSpeed job started: 4ba5bb0a2f34408b9db0f7ec1a08b8c7
+[11:39:23] WaveSpeed status: created (0 min waited)
+[11:39:28] WaveSpeed status: processing (0 min waited)
+[11:40:25] WaveSpeed status: processing (1 min waited)
+[11:41:26] WaveSpeed status: completed (2 min waited)
+[11:41:33] Shot 4 of 10 (r2v) - remake
+[11:41:34] WaveSpeed job started: 36e25f5cb1e444c89465ef98dcda5b9c
+[11:41:34] WaveSpeed status: created (0 min waited)
+[11:41:39] WaveSpeed status: processing (0 min waited)
+[11:42:36] WaveSpeed status: processing (1 min waited)
+[11:43:17] WaveSpeed status: completed (1 min waited)
+[11:43:22] Shot 5 of 10 (r2v)
+[11:43:23] WaveSpeed job started: da617facbaa14288ad2e7672bb91c3fd
+[11:43:23] WaveSpeed status: created (0 min waited)
+[11:43:28] WaveSpeed status: processing (0 min waited)
+[11:44:25] WaveSpeed status: processing (1 min waited)
+[11:45:22] WaveSpeed status: completed (1 min waited)
+[11:45:27] Shot 5 of 10 (r2v) - remake
+[11:45:27] WaveSpeed job started: 209e0e2e27a941ac845c67b65eafbd38
+[11:45:28] WaveSpeed status: created (0 min waited)
+[11:45:33] WaveSpeed status: processing (0 min waited)
+[11:46:29] WaveSpeed status: processing (1 min waited)
+[11:47:31] WaveSpeed status: completed (2 min waited)
+[11:47:38] Shot 6 of 10 (i2v)
+[11:47:38] WaveSpeed job started: 041bef0e4d1b4c5b815d408271eea041
+[11:47:38] WaveSpeed status: created (0 min waited)
+[11:47:43] WaveSpeed status: processing (0 min waited)
+[11:48:39] WaveSpeed status: processing (1 min waited)
+[11:49:31] WaveSpeed status: completed (1 min waited)
+[11:49:35] Shot 6 of 10 (i2v) - remake
+[11:49:35] WaveSpeed job started: 62b07ebe3ad44c31af37f0a15ff012b7
+[11:49:35] WaveSpeed status: created (0 min waited)
+[11:49:41] WaveSpeed status: processing (0 min waited)
+[11:50:37] WaveSpeed status: processing (1 min waited)
+[11:51:08] WaveSpeed status: completed (1 min waited)
+[11:51:14] Shot 7 of 10 (r2v)
+[11:51:15] WaveSpeed job started: d219aa8a4f324d1e9b17a7851388b217
+[11:51:15] WaveSpeed status: created (0 min waited)
+[11:51:25] WaveSpeed status: processing (0 min waited)
+[11:52:16] WaveSpeed status: processing (1 min waited)
+[11:53:18] WaveSpeed status: completed (2 min waited)
+[11:53:27] Shot 7 of 10 (r2v) - remake
+[11:53:28] WaveSpeed job started: 4f06ba4cc27241eca95848f37cafe0e1
+[11:53:28] WaveSpeed status: created (0 min waited)
+[11:53:33] WaveSpeed status: processing (0 min waited)
+[11:54:30] WaveSpeed status: processing (1 min waited)
+[11:55:26] WaveSpeed status: completed (1 min waited)
+[11:55:32] Shot 8 of 10 (r2v)
+[11:55:33] WaveSpeed job started: bf25459445f94feb833fe6ee3d4d6fba
+[11:55:33] WaveSpeed status: created (0 min waited)
+[11:55:38] WaveSpeed status: processing (0 min waited)
+[11:56:34] WaveSpeed status: processing (1 min waited)
+[11:57:10] WaveSpeed status: completed (1 min waited)
+[11:57:17] Shot 8 of 10 (r2v) - remake
+[11:57:18] WaveSpeed job started: 239de041a1464f79bc8540558b3c8fe5
+[11:57:18] WaveSpeed status: created (0 min waited)
+[11:57:23] WaveSpeed status: processing (0 min waited)
+[11:58:20] WaveSpeed status: processing (1 min waited)
+[11:59:16] WaveSpeed status: completed (1 min waited)
+[11:59:23] Shot 9 of 10 (i2v)
+[11:59:23] WaveSpeed job started: 8cf461e8036e43b998a7192263058fec
+[11:59:23] WaveSpeed status: created (0 min waited)
+[11:59:28] WaveSpeed status: processing (0 min waited)
+[12:00:25] WaveSpeed status: processing (1 min waited)
+[12:00:35] WaveSpeed status: completed (1 min waited)
+[12:00:39] Shot 9 of 10 (i2v) - remake
+[12:00:40] WaveSpeed job started: ad8170d7009b4bf296772a2431e84473
+[12:00:40] WaveSpeed status: created (0 min waited)
+[12:00:45] WaveSpeed status: processing (0 min waited)
+[12:01:41] WaveSpeed status: processing (1 min waited)
+[12:02:02] WaveSpeed status: completed (1 min waited)
+[12:02:07] Shot 10 of 10 (r2v)
+[12:02:09] WaveSpeed job started: 32f4ad667b9b4261ac9e7a92adf0d3ad
+[12:02:09] WaveSpeed status: created (0 min waited)
+[12:02:14] WaveSpeed status: processing (0 min waited)
+[12:03:10] WaveSpeed status: processing (1 min waited)
+[12:04:12] WaveSpeed status: processing (2 min waited)
+[12:04:17] WaveSpeed status: completed (2 min waited)
+[12:04:22] Shot 10 of 10 (r2v) - remake
+[12:04:23] WaveSpeed job started: 9cae9bbb757f424a9a25786193ab0e20
+[12:04:23] WaveSpeed status: created (0 min waited)
+[12:04:28] WaveSpeed status: processing (0 min waited)
+[12:05:25] WaveSpeed status: processing (1 min waited)
+[12:06:26] WaveSpeed status: completed (2 min waited)
+[12:07:05] Composed calm music (lyria-3-pro-preview)
+FINISHED: out/episodes/pehle_aap/THE_PEHLE_AAP.mp4 (60 s)
+Spent today: $4.59
