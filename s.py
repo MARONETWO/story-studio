@@ -3523,6 +3523,17 @@ def mini_no(i):
     return t
 
 
+def ck_join_score(prev_frame, raw):
+    """Free check: how much does the first picture of this clip look like the last picture of the shot before? 1.0 = same, below about 0.55 = a visible jump."""
+    try:
+        r = subprocess.run(["ffmpeg", "-v", "info", "-i", str(raw), "-i", str(prev_frame), "-lavfi",
+                            "[0:v]select=eq(n\\,0),scale=480:832,format=yuv420p[a];[1:v]scale=480:832,format=yuv420p[b];[a][b]ssim", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        m = re.search(r"All:([\d.]+)", r.stderr)
+        return float(m.group(1)) if m else -1.0
+    except Exception:
+        return -1.0
+
 def ck_last_frame(raw, out):
     if done(out):
         return
@@ -3823,7 +3834,7 @@ def mini(args):
     sys.exit(f"FINISHED: {final} ({duration(final):.0f} s)\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "72"
+VERSION = "73"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
