@@ -45,7 +45,7 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
         run: |
-          python - <<'PY'
+          python - <<'PY' | tee -a "$RUNNER_TEMP/run.log"
           import os
           for k in ("GEMINI_API_KEY", "CF_API_TOKEN", "WAVESPEED_API_KEY"):
               v = os.environ.get(k, "")
@@ -61,7 +61,7 @@ jobs:
           STORY_AUTO_YES_MAX: ${{ github.event.inputs.max_dollars || '0' }}
         run: |
           set -o pipefail
-          STORY_UPDATED=1 python s.py --crack --out out 2>&1 | tee "$RUNNER_TEMP/run.log"
+          STORY_UPDATED=1 python s.py --crack --out out 2>&1 | tee -a "$RUNNER_TEMP/run.log"
       - name: Save work so a rerun continues
         if: always()
         uses: actions/cache/save@v4
