@@ -10,7 +10,7 @@ on:
       max_dollars:
         description: "Spending limit in dollars. 0 = only make faces and voices, spend nothing on video"
         required: true
-        default: "4"
+        default: "5"
       mode:
         description: "mini = The Yak Bell (1 minute, about $2.70). crack = The Small Crack (3-4 minutes, about $10)"
         required: true
@@ -56,6 +56,8 @@ jobs:
               kind = "same as its own name" if v.strip() in (k, "CF_ACCOUNT_ID") else ("empty" if not v.strip() else "looks like a key")
               print(f"CHECK {k}: length {len(v)}, {kind}, has_space_or_newline={v != v.strip()}")
           PY
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "x-goog-api-key: $GEMINI_API_KEY" "https://generativelanguage.googleapis.com/v1beta/models") || true
+          echo "CHECK Gemini key test: HTTP $code (200 = the key works; 400 = Google rejects this key)" | tee -a "$RUNNER_TEMP/run.log"
       - name: Make The Small Crack
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

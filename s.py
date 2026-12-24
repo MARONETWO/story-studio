@@ -3554,6 +3554,84 @@ def w3_i2v(image_path, prompt, secs, res, out, seed=7):
     pf.unlink(missing_ok=True)
     return est
 
+class CriticDown(RuntimeError):
+    pass
+
+def _strict(q, imgs, temp):
+    """Critic call that NEVER passes silently: if the critic cannot run, the film stops before more money or work is used."""
+    try:
+        r = llm(q, imgs, cheap=True, temp=temp)
+    except NoCredit:
+        raise
+    except (RuntimeError, ValueError, KeyError, QuotaDone, BadKey) as e:
+        raise CriticDown(str(e)[:200])
+    if not isinstance(r, dict):
+        raise CriticDown("the critic gave no clear answer")
+    return r
+
+def mini_img_critic(path, what, portrait, temp):
+    if TEST:
+        return {"ok": True, "problem": "", "fix": ""}
+    rule = ("Exactly one person, front-facing, plain background, a real unretouched local face with natural skin texture (no smooth or beauty-filter look), "
+            "the age, hair, facial hair and clothes exactly as described, colour clothes exactly as described." if portrait else
+            "No people at all. A narrow stone-paved footpath climbing a terraced barley hillside, a dry-stone wall on the LEFT side of the path, a pole with coloured prayer flags beside the path, snow peaks far behind, "
+            "natural early-morning light, muted real colours, nothing floating.")
+    q = (f"You are a strict picture checker. Description it must match: {what}. Rules: {rule} One single photograph, not a collage or split panels, no text, no extra fingers or limbs. "
+         'Reply JSON only: {"ok": true/false, "problem": "one short sentence", "fix": "one short instruction to add to the picture prompt"}')
+    return _strict(q, [("image/jpeg", path.read_bytes())], temp)
+
+def mini_good_image(prompt, out, what, portrait, w, h, seed):
+    """Draw, then TWO independent critic passes must both agree; up to 3 redraws; otherwise the whole run stops (nothing goes on to video)."""
+    ok = out.with_suffix(".ok2")
+    image(prompt, out, w=w, h=h, seed=seed)
+    ck_jpeg(out)
+    if ok.exists():
+        return
+    for attempt in range(4):
+        r1 = mini_img_critic(out, what, portrait, 0.1)
+        r2 = mini_img_critic(out, what, portrait, 0.5)
+        if r1.get("ok", False) and r2.get("ok", False):
+            ok.write_text("1")
+            log(f"Picture {out.stem} approved by the critic twice")
+            return
+        prob = " / ".join(str(r.get("problem", "")) for r in (r1, r2) if not r.get("ok", False))[:200]
+        log(f"Picture {out.stem} rejected: {prob}")
+        if attempt == 3:
+            break
+        fix = " Fix: " + " ".join(str(r.get("fix", "")) for r in (r1, r2) if not r.get("ok", False))[:260]
+        out.unlink()
+        image(prompt + fix, out, w=w, h=h, seed=seed + 97 * (attempt + 1))
+        ck_jpeg(out)
+    shutil.copy(out, out.with_name("REJECTED_" + out.name))
+    sys.exit(f"STOPPED: the critic did not approve picture {out.stem} after 4 tries. Nothing was spent on video. Tell Claude.")
+
+def mini_audio_critic(ap, line, kind, temp):
+    if TEST:
+        return {"ok": True, "problem": ""}
+    if ck_loud(ap) < -30:
+        return {"ok": False, "problem": "too quiet"}
+    want = {"girl": "a girl or young female voice", "boy": "a boy or young male voice", "woman": "a female voice", "man": "an older male voice"}.get(kind, "a clear voice")
+    q = (f'Listen to this audio. The expected words are: "{line}". The speaker must be {want}. Check: the words are spoken correctly and completely, nothing is repeated, '
+         "the language is English (a light accent is fine and must NOT be penalised), clear and at normal volume (not a whisper), no strange noises or music, normal conversational pace. "
+         'Reply JSON only: {"ok": true/false, "heard": "words you heard", "problem": "one short sentence"}')
+    return _strict(q, [("audio/mp3", ap.read_bytes())], temp)
+
+def mini_clip_critic(raw, prev, who_paths, who_names, memory, temp):
+    """One clip: identity against the portraits, continuity against the last picture of the shot before and the written memory. Also describes the last moment for the next shot."""
+    if TEST:
+        return {"ok": True, "problem": "", "fix": "", "state": "test"}
+    imgs = ([("image/jpeg", prev.read_bytes())] if prev else []) + [("image/jpeg", p.read_bytes()) for p in who_paths] + ck_frames(raw)
+    order = (("Image 1 is the LAST PICTURE OF THE SHOT BEFORE. " if prev else "") +
+             "".join(f"The next image is the reference portrait of {n}. " for n in who_names) + "The last 3 images are frames (early, middle, late) from ONE new video clip. ")
+    q = ("You are a strict film continuity critic. " + order + f"Story memory so far: {memory or 'nothing yet, this is the first shot'}. "
+         "Check ALL of these: 1) every person who appears closely is the same person as in their portrait (face, age, hair, facial hair, clothes and colours); "
+         "2) the clip begins consistent with the last picture of the shot before (same place, same light, same colours, same clothes, same position and the same direction and speed of movement, no jump); "
+         "3) the place stays the same: stone footpath uphill toward the right of the screen, dry-stone wall on the left, prayer flags, terraced barley, snow peaks; "
+         "4) nobody appears or disappears who should not; 5) no text, no collage, no duplicated people, no extra fingers or limbs, nothing floating; natural muted colours and the same soft morning light. "
+         'Reply JSON only: {"ok": true/false, "problem": "one short sentence", "fix": "one short instruction to add to the video prompt", '
+         '"state": "one sentence: where each person is, what they are doing, direction of movement and what they hold, in the LAST frame"}')
+    return _strict(q, imgs, temp)
+
 def mini(args):
     import hashlib
     DOC[0] = True
@@ -3562,12 +3640,22 @@ def mini(args):
     root = Path(args.out).expanduser() / "episodes" / "mini01"
     for d in ("img", "audio", "clips", "music", "shots", "portraits", "parts"):
         (root / d).mkdir(parents=True, exist_ok=True)
-    log("The Yak Bell: making the two faces and the place")
+    report = root / "quality_report.txt"
+    def note(t):
+        with open(report, "a", encoding="utf-8") as qr:
+            qr.write(t + "\n")
+    # the critics must be working before anything is made
+    if not TEST:
+        try:
+            _strict('Reply with JSON only: {"ok": true}', None, 0.0)
+        except CriticDown as e:
+            sys.exit("STOPPED BEFORE ANYTHING WAS MADE: the critic (Gemini) is not working, so nothing may go on to video. Reason: " + str(e) + "\nFix the GEMINI_API_KEY secret, then run again. Nothing was spent.")
+    log("The Yak Bell: making the two faces and the place (each picture must pass the critic twice)")
     seed = 800
     for k, (cid, c) in enumerate(MINI_CHARS.items()):
-        ck_good_image(MINI_STYLE + "Front-facing portrait, plain background, soft shade, true skin tone. " + SKIN + c[4] + " " + MINI_TRAITS[cid] + ".",
-                      root / "img" / f"p_{cid}.jpg", c[4] + " " + MINI_TRAITS[cid], True, 448, 448, seed + k)
-    ck_good_image(MINI_STYLE + MINI_PLACE + " Single photograph, not a collage.", root / "img" / "loc_place.jpg", MINI_PLACE, False, 1024, 576, seed + 40)
+        mini_good_image(MINI_STYLE + "Front-facing portrait, plain background, soft shade, true skin tone. " + SKIN + c[4] + " " + MINI_TRAITS[cid] + ".",
+                        root / "img" / f"p_{cid}.jpg", c[4] + " " + MINI_TRAITS[cid], True, 448, 448, seed + k)
+    mini_good_image(MINI_STYLE + MINI_PLACE + " Single photograph, not a collage.", root / "img" / "loc_place.jpg", MINI_PLACE, False, 1024, 576, seed + 40)
     for f in (root / "img").glob("*.jpg"):
         shutil.copy(f, root / "portraits" / f.name)
     durs = []
@@ -3575,24 +3663,29 @@ def mini(args):
         ap = None
         if spk:
             c = MINI_CHARS[spk]
-            ap = root / "audio" / f"{i:02}_{spk}_{hashlib.md5(line.encode()).hexdigest()[:6]}_m1.mp3"
+            ap = root / "audio" / f"{i:02}_{spk}_{hashlib.md5(line.encode()).hexdigest()[:6]}_m2.mp3"
             TTS_PACE[0] = ", at a normal natural conversational pace"
-            ck_speak(line, {"gem": None, "voice": c[2], "pitch": c[3]}, ap, "")
-            if not ap.with_suffix(".ok").exists():
-                r = ck_audio_check(ap, line, c[1])
-                if not r.get("ok", True):
-                    log(f"Voice for line {i + 1} looks wrong ({str(r.get('problem', ''))[:90]}); making it once more")
-                    ap.unlink()
-                    ck_speak(line, {"gem": None, "voice": c[2], "pitch": c[3]}, ap, "")
-                ap.with_suffix(".ok").write_text("1")
+            for attempt in range(3):
+                ck_speak(line, {"gem": None, "voice": c[2], "pitch": c[3]}, ap, "")
+                if ap.with_suffix(".ok").exists():
+                    break
+                r1, r2 = mini_audio_critic(ap, line, c[1], 0.1), mini_audio_critic(ap, line, c[1], 0.5)
+                if r1.get("ok", False) and r2.get("ok", False):
+                    ap.with_suffix(".ok").write_text("1")
+                    log(f"Voice for line {i + 1} approved by the critic twice")
+                    break
+                log(f"Voice for line {i + 1} rejected: {str(r1.get('problem') or r2.get('problem'))[:90]}")
+                ap.unlink()
+                if attempt == 2:
+                    sys.exit(f"STOPPED: the critic did not approve the voice for line {i + 1} after 3 tries. Nothing was spent on video.")
             if duration(ap) > 5.4:
                 log(f"Warning: line {i + 1} is long for a 6 second shot")
         durs.append(ap)
     secs = 6
     est = len(MINI_SHOTS) * secs * W3_RATE["480p"]
     print(f"\nThe Yak Bell: {len(MINI_SHOTS)} shots of {secs} seconds, one minute of film. Every shot starts from the last frame of the one before.")
-    print(f"The faces and the place are in the portraits folder of the download.")
-    print(f"Price: about ${est:.2f} on your WaveSpeed account (480p). No automatic remakes, so this is also the most it can cost on WaveSpeed.")
+    print("The faces and the place passed the critic twice. They are in the portraits folder of the download.")
+    print(f"Price: about ${est:.2f} on your WaveSpeed account (480p). A shot the critic rejects is made again ONCE, so the worst case is about ${est * 2:.2f}.")
     _cap = os.environ.get("STORY_AUTO_YES_MAX", "").strip()
     if _cap and not TEST:
         try:
@@ -3604,28 +3697,42 @@ def mini(args):
         ans = "yes" if TEST else (input("Type yes to make the video: ").strip().lower() if sys.stdin.isatty() else "")
     if ans != "yes":
         sys.exit("Stopped. Nothing was spent on video.")
-    DAYCAP[0] = max(DAYCAP[0], est * 1.5 + 2.0)
+    try:
+        run_cap = float(_cap) if _cap else est * 2
+    except ValueError:
+        run_cap = est * 2
+    start_spend = spend_today()
+    DAYCAP[0] = max(DAYCAP[0], run_cap + 1.0)
     prev = None
+    memory = ""
     finals = []
     for i, (kind, spk, line, what, extra) in enumerate(MINI_SHOTS):
         raw, fin = root / "clips" / f"{i:02}.mp4", root / "clips" / f"{i:02}_n.mp4"
         lastf = root / "shots" / f"{i:02}_last.jpg"
+        memf = root / "shots" / f"{i:02}.memory"
         last = i == len(MINI_SHOTS) - 1
         if not done(fin):
-            log(f"Shot {i + 1} of {len(MINI_SHOTS)} ({kind})")
-            if not done(raw):
+            who = [r for r in extra if r in MINI_CHARS] or [r for r in MINI_CHARS if r in what.lower()]
+            who_paths = [root / "img" / f"p_{r}.jpg" for r in who]
+            who_names = [MINI_CHARS[r][0] for r in who]
+            fix = ""
+            status = "approved by the critic twice"
+            for attempt in range(2):
+                log(f"Shot {i + 1} of {len(MINI_SHOTS)} ({kind}){' - remake' if attempt else ''}")
+                memtxt = ("Where the story is now: " + memory + " ") if memory else ""
                 try:
-                    if kind == "r2v":
-                        rf = ([prev] if prev else []) + [root / "img" / ("loc_place.jpg" if r == "place" else f"p_{r}.jpg") for r in extra]
-                        names = "; ".join(f"{MINI_CHARS[r][0]} is the person in reference picture {rf.index(root / 'img' / f'p_{r}.jpg') + 1}" for r in extra if r in MINI_CHARS)
-                        prompt = (MINI_LOOK + what + (" The first reference picture is the exact moment just before this shot: continue from it with the same place, light, clothes and body position, the same action and the same direction of movement. " if prev else " ")
-                                  + names + ". Every face, hairstyle and piece of clothing looks exactly like the reference pictures." + MINI_NO)
-                        if spk:
-                            prompt += f' {MINI_CHARS[spk][0]} speaks this line, mouth moving exactly to the reference audio: "{line}".'
-                        w3_clip(rf, prompt, secs, "480p", raw, audio=durs[i], seed=7 + i)
-                    else:
-                        prompt = (MINI_LOOK + "The shot continues the action exactly from the first picture, same place, same light, same clothes, same direction of movement, no jump and no change of speed. " + what + MINI_NO)
-                        w3_i2v(prev, prompt, secs, "480p", raw, seed=7 + i)
+                    if not done(raw):
+                        if kind == "r2v":
+                            rf = ([prev] if prev else []) + [root / "img" / ("loc_place.jpg" if r == "place" else f"p_{r}.jpg") for r in extra]
+                            names = "; ".join(f"{MINI_CHARS[r][0]} is the person in reference picture {rf.index(root / 'img' / f'p_{r}.jpg') + 1}" for r in extra if r in MINI_CHARS)
+                            prompt = (MINI_LOOK + what + (" The first reference picture is the exact moment just before this shot: continue from it with the same place, light, clothes and body position, the same action and the same direction of movement. " if prev else " ")
+                                      + memtxt + names + ". Every face, hairstyle and piece of clothing looks exactly like the reference pictures." + MINI_NO)
+                            if spk:
+                                prompt += f' {MINI_CHARS[spk][0]} speaks this line, mouth moving exactly to the reference audio: "{line}".'
+                            w3_clip(rf, prompt + fix, secs, "480p", raw, audio=durs[i], seed=7 + i + 31 * attempt)
+                        else:
+                            prompt = (MINI_LOOK + "The shot continues the action exactly from the first picture, same place, same light, same clothes, same direction of movement, no jump and no change of speed. " + what + " " + memtxt + MINI_NO)
+                            w3_i2v(prev, prompt + fix, secs, "480p", raw, seed=7 + i + 31 * attempt)
                 except CapReached as e:
                     sys.exit("Stopped: " + str(e))
                 except NoCredit:
@@ -3634,13 +3741,31 @@ def mini(args):
                     sys.exit(f"Shot {i + 1} failed at WaveSpeed ({str(e)[:150]}). Run again: finished shots are kept and no shot is paid twice.")
                 except RuntimeError as e:
                     sys.exit("Stopped: " + str(e)[:200] + "\nRun again: the paid clip is kept.")
-            if prev and not TEST:
-                sc = ck_join_score(prev, raw)
-                with open(root / "quality_report.txt", "a", encoding="utf-8") as qr:
-                    qr.write(f"join {i} to {i + 1}: similarity {sc:.2f}" + (" (VISIBLE JUMP)" if 0 <= sc < 0.55 else "") + "\n")
-                log(f"Join between shot {i} and {i + 1}: similarity {sc:.2f}")
+                try:
+                    c1 = mini_clip_critic(raw, prev, who_paths, who_names, memory, 0.1)
+                    c2 = mini_clip_critic(raw, prev, who_paths, who_names, memory, 0.5)
+                except CriticDown as e:
+                    sys.exit(f"STOPPED: the critic stopped working at shot {i + 1} ({str(e)[:120]}). Finished shots are kept. Fix the Gemini key and run again.")
+                join = ck_join_score(prev, raw) if (prev and not TEST) else 1.0
+                bad = [x for x in (c1, c2) if not x.get("ok", False)]
+                note(f"shot {i + 1} try {attempt + 1}: critic1={c1.get('ok')} critic2={c2.get('ok')} join similarity {join:.2f}" + (" | " + " / ".join(str(x.get('problem', '')) for x in bad)[:200] if bad else ""))
+                if not bad and (join < 0 or join >= 0.45):
+                    memory = str(c2.get("state", ""))[:300]
+                    break
+                if attempt == 0 and spend_today() - start_spend + secs * W3_RATE["480p"] <= run_cap:
+                    fix = " Fix: " + " ".join(str(x.get("fix", "")) for x in bad)[:260] + (" The start must match the last picture of the shot before exactly." if join < 0.45 else "")
+                    raw.unlink(missing_ok=True)
+                    continue
+                status = "KEPT WITH A PROBLEM: " + (" / ".join(str(x.get('problem', '')) for x in bad) or f"visible jump at the join (similarity {join:.2f})")[:160]
+                memory = str(c2.get("state", memory))[:300]
+                break
+            note(f"shot {i + 1}: {status}")
             ck_norm(raw, durs[i], "", fin, end=last, dur=secs)
         ck_last_frame(raw, lastf)
+        if memf.exists():
+            memory = memf.read_text()
+        elif memory:
+            memf.write_text(memory)
         prev = lastf
         finals.append(fin)
     lst = root / "parts" / "all.txt"
@@ -3656,12 +3781,11 @@ def mini(args):
        "-filter_complex", "[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.15[m];[2:a]aformat=channel_layouts=stereo,lowpass=f=900,volume=0.5[n];"
        "[0:a][m][n]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", tmpf)
     publish(tmpf, final)
-    with open(root / "quality_report.txt", "a", encoding="utf-8") as qr:
-        qr.write(f"final film: {duration(final):.1f} s, average loudness {ck_loud(final):.1f} dB\n")
+    note(f"final film: {duration(final):.1f} s, average loudness {ck_loud(final):.1f} dB")
     sys.exit(f"FINISHED: {final} ({duration(final):.0f} s)\nSpent today: ${spend_today():.2f}")
 
 UPDATE_URL = "https://raw.githubusercontent.com/MARONETWO/story-studio/main/s.py"
-VERSION = "65"
+VERSION = "66"
 
 def selfupdate():
     """At every start: fetch the newest program from the owner's own repository, keep a backup, restart on the new one."""
