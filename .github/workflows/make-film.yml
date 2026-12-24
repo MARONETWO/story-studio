@@ -18,6 +18,7 @@ on:
   push:
     paths:
       - ".github/test-run.txt"
+      - ".github/go.txt"
 
 permissions:
   contents: write
@@ -29,6 +30,8 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -58,6 +61,14 @@ jobs:
           PY
           code=$(curl -s -o /dev/null -w "%{http_code}" -H "x-goog-api-key: $GEMINI_API_KEY" "https://generativelanguage.googleapis.com/v1beta/models") || true
           echo "CHECK Gemini key test: HTTP $code (200 = the key works; 400 = Google rejects this key)" | tee -a "$RUNNER_TEMP/run.log"
+      - name: Decide spending limit
+        run: |
+          L="${{ github.event.inputs.max_dollars }}"
+          if [ -z "$L" ]; then
+            if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^.github/go.txt$'; then L=5; else L=0; fi
+          fi
+          echo "LIMIT=$L" >> "$GITHUB_ENV"
+          echo "Spending limit for this run: $L dollars"
       - name: Make The Small Crack
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -65,7 +76,7 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
           MODE: ${{ github.event.inputs.mode || 'mini' }}
-          STORY_AUTO_YES_MAX: ${{ github.event.inputs.max_dollars || '0' }}
+          STORY_AUTO_YES_MAX: ${{ env.LIMIT }}
         run: |
           set -o pipefail
           STORY_UPDATED=1 python s.py --${MODE:-mini} --out out 2>&1 | tee -a "$RUNNER_TEMP/run.log"
@@ -89,6 +100,22 @@ jobs:
             out/episodes/mini01/portraits
             out/episodes/mini01/shots
           if-no-files-found: warn
+      - name: Publish the film to the films branch
+        if: always()
+        run: |
+          f=out/episodes/mini01/THE_YAK_BELL.mp4
+          [ -f "$f" ] || exit 0
+          d=$(mktemp -d)
+          cp "$f" out/episodes/mini01/quality_report.txt "$d"/ 2>/dev/null || true
+          cp -r out/episodes/mini01/portraits "$d"/ 2>/dev/null || true
+          cd "$d"
+          git init -q
+          git checkout -q -b films
+          git config user.email "bot@example.com"
+          git config user.name "film bot"
+          git add -A
+          git commit -qm "film"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" films
       - name: Publish a cleaned log
         if: always()
         env:
