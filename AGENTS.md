@@ -52,3 +52,6 @@ Plain, direct, numbered lists, no jargon. Honest results, even bad ones. Say mon
 - Keep animals and birds to the MINIMUM (they cause many problems). Use them only when the story needs them, and then with their own frozen reference pictures.
 - MOOD TRACK: write one line per beat: emotion, light, colour palette, music (one or two local instruments), location. Light, colour, music and background must all match that beat's mood and move the story forward. A shot that does not push the story ahead is cut.
 - The model accepts only a few reference images per call, so each shot card must pick the 2-4 most important references for that shot, not all of them.
+
+## Update 25 Dec 11:21 IST
+Mohammed chose the direction: test Veo 3.1 (Gemini) AND keep Wan 3.0 in the same test; Gemini (via Gemini CLI GitHub Action, existing GEMINI_API_KEY) becomes main builder/orchestrator. See GEMINI.md for the first job. Veo facts: reference images, first/last frame and extension exist in the Gemini API but need the PAID tier; clips are 8 s with native audio; one developer report says reference images returned 'not supported' in some regions; voice consistency per character across clips is unproven.
