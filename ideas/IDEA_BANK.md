@@ -10,3 +10,6 @@ Rules
 | # | Title | Source | Place | Problem | Insight | Found by | Scores (C/X/G) | Status |
 |---|-------|--------|-------|---------|---------|----------|----------------|--------|
 | 1 | Pehle Aap | original | Old lane, India | Two neighbours who hate each other meet over one samosa | Politeness can break a feud | Claude | - | in progress |
+
+
+## Added 25 Dec: scoring now also includes 'real-media fit' (how well free-licence real footage/photos/sounds can support it) and 'channel' (which channel identity it belongs to). Sources: public and open only; rewrite as original fiction.

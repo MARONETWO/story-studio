@@ -55,3 +55,13 @@ Plain, direct, numbered lists, no jargon. Honest results, even bad ones. Say mon
 
 ## Update 25 Dec 11:21 IST
 Mohammed chose the direction: test Veo 3.1 (Gemini) AND keep Wan 3.0 in the same test; Gemini (via Gemini CLI GitHub Action, existing GEMINI_API_KEY) becomes main builder/orchestrator. See GEMINI.md for the first job. Veo facts: reference images, first/last frame and extension exist in the Gemini API but need the PAID tier; clips are 8 s with native audio; one developer report says reference images returned 'not supported' in some regions; voice consistency per character across clips is unproven.
+
+## Update 25 Dec 11:55 IST — Business mode + real-media bank + idea scraping
+Mohammed's goal: an enterprise making many videos for social media as his livelihood (own channels, mixed content, worldwide English). First formats: 15 s, 30 s, 1 min vertical. Make the 1-min film first and cut the 15 s and 30 s versions from the same shots (each cut gets its own hook and ending). Monthly spend ceiling: not yet stated by him — NEVER spend without his explicit yes naming action and amount. "Free-first" is dropped: pick the best tool per job on quality per dollar.
+YouTube (July 2026) demonetises channels that look mass-produced/repetitive, off-putting, or use AI personas on sensitive topics. So: several channels, each with its own characters, place and theme; every video has its own story and insight; no template look.
+
+### Real-media bank (Mohammed chose: real FREE-LICENCE media mixed with AI shots)
+Use real photos, footage and sounds ONLY from sources whose licence allows reuse: Wikimedia Commons, Pexels, Pixabay, Internet Archive public-domain items, NASA, Freesound (CC0 only unless credit is given in the description). For every item saved, record in media_bank/INDEX.csv: file, source URL, licence name, licence page URL, date, author. Re-read the licence page when downloading; terms change. No identifiable real people, brands, logos or news footage. Never rip clips or audio from other people's videos, TV, or paid sites. Gemini critic checks every real item fits the shot (place, light, season, culture) before use.
+
+### Idea scraping and bank (all agents)
+Agents search public, open sources (public web pages, open datasets, public-domain stories, trend lists) for story ideas, then REWRITE as new original fiction. No real people, victims, politicians, parties or brands. Add each idea to ideas/IDEA_BANK.md with scores 1-10 (relatable, uplifting, fresh, believable, doable in 15/30/60 s vertical, real-media fit). Highest total builds next; ties go to Mohammed. Critic (Gemini) reviews the story BEFORE anything is made.
