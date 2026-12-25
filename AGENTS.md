@@ -65,3 +65,6 @@ Use real photos, footage and sounds ONLY from sources whose licence allows reuse
 
 ### Idea scraping and bank (all agents)
 Agents search public, open sources (public web pages, open datasets, public-domain stories, trend lists) for story ideas, then REWRITE as new original fiction. No real people, victims, politicians, parties or brands. Add each idea to ideas/IDEA_BANK.md with scores 1-10 (relatable, uplifting, fresh, believable, doable in 15/30/60 s vertical, real-media fit). Highest total builds next; ties go to Mohammed. Critic (Gemini) reviews the story BEFORE anything is made.
+
+## Spending rule (Mohammed, 25 Dec 11:55 IST) — applies to ALL agents
+No monthly ceiling. Flow per video: idea chosen -> Gemini critiques -> Mohammed reads and okays the script -> agent sends ONE short message naming the exact action, tool and amount -> Mohammed answers yes -> only then paid steps run. If a run would exceed the approved amount it stops and asks again. YouTube/social upload is a separate explicit yes (tick the altered/synthetic box). Auto-pay stays OFF; keys only in GitHub secrets; Mohammed pays on provider pages himself.
