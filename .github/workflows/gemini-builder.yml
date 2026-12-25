@@ -1,0 +1,31 @@
+name: gemini-builder
+# Mohammed comments "@gemini ..." on any issue in this repo; Gemini reads GEMINI.md + AGENTS.md and does the work.
+# Only the repo OWNER can trigger it (the repo is public; strangers must never be able to).
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "What Gemini should do"
+        required: true
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+jobs:
+  gemini:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.comment.author_association == 'OWNER' && contains(github.event.comment.body, '@gemini'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/run-gemini-cli@v0.1.22
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: |
+            Read GEMINI.md and AGENTS.md in this repo first and obey every rule in them.
+            Never spend money or upload anything: those need Mohammed's explicit yes naming the action and amount.
+            Request: ${{ github.event.inputs.request || github.event.comment.body }}
