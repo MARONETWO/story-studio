@@ -4,6 +4,8 @@ name: gemini-builder
 on:
   issue_comment:
     types: [created]
+  push:
+    paths: [".github/gemini-request.txt"]
   workflow_dispatch:
     inputs:
       request:
@@ -16,16 +18,25 @@ permissions:
 jobs:
   gemini:
     if: >
-      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'workflow_dispatch' || github.event_name == 'push' ||
       (github.event.comment.author_association == 'OWNER' && contains(github.event.comment.body, '@gemini'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Read request
+        id: req
+        env:
+          IN: ${{ github.event.inputs.request }}
+          CM: ${{ github.event.comment.body }}
+        run: |
+          if [ -n "$IN" ]; then R="$IN"; elif [ -n "$CM" ]; then R="$CM"; else R="$(cat .github/gemini-request.txt)"; fi
+          { echo "text<<EOF_REQ"; echo "$R"; echo "EOF_REQ"; } >> "$GITHUB_OUTPUT"
       - uses: google-github-actions/run-gemini-cli@v0.1.22
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: gemini-helium
           prompt: |
             Read GEMINI.md and AGENTS.md in this repo first and obey every rule in them.
             Never spend money or upload anything: those need Mohammed's explicit yes naming the action and amount.
-            Request: ${{ github.event.inputs.request || github.event.comment.body }}
+            Request: ${{ steps.req.outputs.text }}
