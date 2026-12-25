@@ -1,0 +1,22 @@
+name: gemini-diag
+on:
+  push:
+    paths: [".github/gemini-diag.txt"]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Gemini key and models (free calls, prints status only)
+        env:
+          K: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for M in gemini-helium gemini-2.5-flash; do
+            CODE=$(curl -s -o r.json -w "%{http_code}" -H "x-goog-api-key: $K" -H "Content-Type: application/json" \
+              -d '{"contents":[{"parts":[{"text":"Say hello in 3 words"}]}]}' \
+              "https://generativelanguage.googleapis.com/v1beta/models/$M:generateContent")
+            MSG=$(python3 -c "import json;d=json.load(open('r.json'));print((d.get('error',{}).get('message') or d['candidates'][0]['content']['parts'][0]['text'])[:300].replace('\n',' '))" 2>&1)
+            echo "::notice title=model $M::HTTP $CODE | $MSG"
+          done
+          [ -n "$K" ] && echo "::notice title=secret::GEMINI_API_KEY is set, length ${#K}" || echo "::error title=secret::GEMINI_API_KEY is EMPTY"
