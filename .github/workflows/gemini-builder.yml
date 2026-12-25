@@ -1,6 +1,5 @@
 name: gemini-builder
-# Mohammed comments "@gemini ..." on any issue in this repo; Gemini reads GEMINI.md + AGENTS.md and does the work.
-# Only the repo OWNER can trigger it (the repo is public; strangers must never be able to).
+# Mohammed: Actions > gemini-builder > Run workflow > type the request.  Or comment "@gemini ..." on an issue (owner only).
 on:
   issue_comment:
     types: [created]
@@ -14,29 +13,28 @@ on:
 permissions:
   contents: write
   issues: write
-  pull-requests: write
 jobs:
   gemini:
     if: >
       github.event_name == 'workflow_dispatch' || github.event_name == 'push' ||
       (github.event.comment.author_association == 'OWNER' && contains(github.event.comment.body, '@gemini'))
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Read request
-        id: req
+      - name: Run Gemini
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IN: ${{ github.event.inputs.request }}
           CM: ${{ github.event.comment.body }}
+          MODEL: gemini-helium
         run: |
           if [ -n "$IN" ]; then R="$IN"; elif [ -n "$CM" ]; then R="$CM"; else R="$(cat .github/gemini-request.txt)"; fi
-          { echo "text<<EOF_REQ"; echo "$R"; echo "EOF_REQ"; } >> "$GITHUB_OUTPUT"
-      - uses: google-github-actions/run-gemini-cli@v0.1.22
-        with:
-          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-          gemini_model: gemini-helium
-          prompt: |
-            Read GEMINI.md and AGENTS.md in this repo first and obey every rule in them.
-            Never spend money or upload anything: those need Mohammed's explicit yes naming the action and amount.
-            Request: ${{ steps.req.outputs.text }}
+          python3 scripts/gemini_agent.py "$R"
+      - name: Save Gemini output
+        run: |
+          git config user.name "gemini-builder"; git config user.email "gemini-builder@users.noreply.github.com"
+          git add -A gemini_replies $(git ls-files --others --modified --exclude-standard | grep -v '^.github/' || true) 2>/dev/null || true
+          git commit -m "Gemini builder output" || echo "nothing to commit"
+          git pull -q --rebase origin main || true
+          git push || true
