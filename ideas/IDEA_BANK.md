@@ -20,3 +20,12 @@ Rules
 3. The Spilled Chai Interview — candidate spills chai on the interviewer's file; the interviewer laughs and tells how she once did the same. 8/9/7/8/9/6 = 47.
 
 COMEDY RULE (Mohammed, 26 Dec): a story that does not make people laugh is rejected. Critic must list at least 5 laugh moments (visual gag, rule-of-three, callback, reversal, kicker). Dadi's Password rewritten as v2 after 'bland' feedback.
+
+## REJECTED by Mohammed 26 Dec: "Dadi's Password" (v1 and v2) — not funny enough. Removed.
+
+## NEW METHOD (Mohammed, 26 Dec): mine PUBLIC-DOMAIN folk comedy (Nasreddin Hodja, Birbal, Tenali Raman, Till Eulenspiegel, Goldoni/commedia farce) and classic comic structures, then TRANSPLANT the situation to a different part of the world with new characters, new dialogue, modern setting. Take only the premise and the structure, never the text of a modern retelling (e.g. D. L. Ashliman's retellings are copyrighted; the tales are not). Never copy jokes, scenes or clips from reels, TV, films or in-copyright books. No logged-in/ToS-restricted scraping.
+Comedy batch 2 (Claude, 26 Dec), scored relatable/uplifting/fresh/believable/doable/laugh-power:
+1. THE NEIGHBOUR'S RICE COOKER (Seoul) — from the Hodja "pot that gave birth / died" tale (type 1592B). Borrowed rice cooker returns with a mini cooker: "it had a baby". Next loan: "it passed away." 8/7/8/9/10/10 = 52. 2 characters, 1 hallway. RECOMMENDED for the 60 s.
+2. THE WEDDING DRESS CODE (Lagos) — from Hodja "Eat, my coat, eat". Turned away from a wedding for the wrong fabric, he returns in the right one and feeds the rice to his sleeve. 8/9/7/8/8/9 = 49.
+3. THE TWO-ORDER RIDER (Manila) — from Goldoni's Servant of Two Masters. A delivery rider with two rival orders for the same floor. 8/7/7/8/8/8 = 46.
+4. THE LAMPPOST SEARCH (Mexico City) — Hodja's lost key searched under the streetlight "because the light is better here". 7/7/6/9/9/8 = 46.
