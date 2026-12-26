@@ -13,3 +13,8 @@ Rules
 
 
 ## Added 25 Dec: scoring now also includes 'real-media fit' (how well free-licence real footage/photos/sounds can support it) and 'channel' (which channel identity it belongs to). Sources: public and open only; rewrite as original fiction.
+
+## Comedy batch 26 Dec 2026 (Claude). Scores 1-10: relatable / uplifting / fresh / believable / doable at 15-30-60 s / real-media fit
+1. Dadi's Password — grandma's router, password only for those who sit and talk. 9/9/7/9/9/7 = 50. Script: stories/dadis_password.md (awaiting Mohammed's okay)
+2. The Umbrella Queue — three strangers at a rainy bus stop, one umbrella, each tries to slip away, they end up sharing it. 9/8/6/9/8/8 = 48.
+3. The Spilled Chai Interview — candidate spills chai on the interviewer's file; the interviewer laughs and tells how she once did the same. 8/9/7/8/9/6 = 47.
