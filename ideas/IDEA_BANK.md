@@ -18,3 +18,5 @@ Rules
 1. Dadi's Password — grandma's router, password only for those who sit and talk. 9/9/7/9/9/7 = 50. Script: stories/dadis_password.md (awaiting Mohammed's okay)
 2. The Umbrella Queue — three strangers at a rainy bus stop, one umbrella, each tries to slip away, they end up sharing it. 9/8/6/9/8/8 = 48.
 3. The Spilled Chai Interview — candidate spills chai on the interviewer's file; the interviewer laughs and tells how she once did the same. 8/9/7/8/9/6 = 47.
+
+COMEDY RULE (Mohammed, 26 Dec): a story that does not make people laugh is rejected. Critic must list at least 5 laugh moments (visual gag, rule-of-three, callback, reversal, kicker). Dadi's Password rewritten as v2 after 'bland' feedback.
