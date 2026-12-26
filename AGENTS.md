@@ -68,3 +68,7 @@ Agents search public, open sources (public web pages, open datasets, public-doma
 
 ## Spending rule (Mohammed, 25 Dec 11:55 IST) — applies to ALL agents
 No monthly ceiling. Flow per video: idea chosen -> Gemini critiques -> Mohammed reads and okays the script -> agent sends ONE short message naming the exact action, tool and amount -> Mohammed answers yes -> only then paid steps run. If a run would exceed the approved amount it stops and asks again. YouTube/social upload is a separate explicit yes (tick the altered/synthetic box). Auto-pay stays OFF; keys only in GitHub secrets; Mohammed pays on provider pages himself.
+
+## ORIGINAL COMEDY ONLY (Mohammed, 26 Dec 22:24 IST)
+Do NOT adapt folk tales, reels, TV, films or books. Write our OWN comedies around ONE constant signature character (see series/RUBBER_BAND_RAGHU.md): same look, same catchphrases, same cast, new problem each episode. Rejected: Dadi's Password, the transplanted folk tales. Every comedy needs at least 5 real laughs listed by the critic. Cheapest production first (one location, 3 characters, one action per shot).
+Publishing: see docs/PUBLISHING.md. NEVER upload without Mohammed's explicit yes naming the video and platform; always declare altered/synthetic content.

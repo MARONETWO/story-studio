@@ -1,0 +1,38 @@
+name: publish-youtube
+# Mohammed: Actions > publish-youtube > Run workflow. Type YES in "approve". Uploads PRIVATE with the AI-content declaration. UNTESTED.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Video file on the films branch, e.g. RUBBER_BAND_RAGHU_EP1.mp4"
+        required: true
+      title:
+        description: "YouTube title"
+        required: true
+      description:
+        description: "YouTube description (say it is AI-made)"
+        required: true
+      approve:
+        description: "Type YES to upload this video to YouTube (private)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  upload:
+    if: github.event.inputs.approve == 'YES'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: films
+          path: films
+      - name: Upload (private, AI-declared)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          F: ${{ github.event.inputs.file }}
+          T: ${{ github.event.inputs.title }}
+          D: ${{ github.event.inputs.description }}
+        run: python3 scripts/youtube_upload.py "films/$F" "$T" "$D" private
