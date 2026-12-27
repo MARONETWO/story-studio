@@ -23,3 +23,11 @@ Harbor Hollow cast and voices as in series/HARBOR_HOLLOW.md (Safia soft high Bri
 
 ## 8. How decisions are made
 The council (Gemini and ChatGPT) plans each shot's first and last picture from the whole story and the timeline; both critics check every picture and every clip as PASS/FAIL with fixes; evidence decides if they disagree; up to 3 tries, then the best try is kept and flagged. Fully automatic; Mohammed sees the story and the final audio-video. Money: a hard ceiling per run; no paid run without his typed ceiling; no auto-reload.
+
+## 9. Added Dec 27 (after Mohammed watched the 5-shot cut)
+- BODY LAW: when anyone moves, turns, points or reacts, the WHOLE body moves with the head (shoulders, chest, hips, feet). Never a head turned alone or backwards.
+- NARRATOR POINT OF VIEW: every shot is seen through the Keeper's eye, an unseen observer following the children a few steps behind. Characters look and point at what that view can show. Narration describes what he sees.
+- SOUND ORDER in a shot: the narrator speaks first, ambience (sea, wind) is already there from second 0 and never starts suddenly, and the characters speak only after the narrator has finished. Clip sounds fade 0.2 s in and out at every cut; a soft sea bed runs under the whole episode.
+- ONE LOOK: late blue-hour dusk, cold muted blue-grey, same brightness and colour in every shot. A free automatic look check compares every clip to shot 1 and fails daylight, pale or golden shots before any critic is paid.
+- COLOUR LOCK: Safia honey-gold hair, mustard-yellow raincoat, red boots; Rashad auburn hair, brass goggles, green scarf, brown satchel; Sana strawberry-blonde ponytail, brown jacket, blue dress, silver lunchbox; Barnaby white beard, blue cap, navy coat. Never changes.
+- CHECKS: both critics check every START and END picture, and every clip (start picture, end picture, six frames, the video itself). The finished episode is watched once more as a whole.

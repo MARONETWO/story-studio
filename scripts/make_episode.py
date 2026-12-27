@@ -73,6 +73,13 @@ def video(n,ep,cast,s,brief,carry):
                 if c.get("type")=="video": data=c.get("data")
         if not data: res.append("attempt %d: no video returned"%attempt); continue
         mp4="%s/shot%d.mp4"%(st,n); open(mp4,"wb").write(base64.b64decode(data)); ms.last_frame(mp4,"%s/shot%d_last.png"%(st,n))
+        import grade_check as gc
+        gok,gst,gmsg=True,{},""
+        if n!=1 and os.path.exists("store/shot1.mp4"):
+            gok,gst,gmsg=gc.check(mp4,gc.stats("store/shot1.mp4")); kf.note("Shot %d look check (free)"%n,("PASS " if gok else "FAIL ")+str(gst)+" "+gmsg)
+        if not gok:
+            txt="VERDICT: FAIL (free look check) "+gmsg+" FIX: late blue-hour dusk, cold muted blue-grey, same brightness and colour as shot 1, no daylight, no golden cast."
+            open("%s/shot%d_critic.txt"%(st,n),"w").write(txt); res.append("attempt %d: %s"%(attempt,txt)); fix=" PROBLEMS FOUND IN THE LAST TRY, FIX THEM: "+txt; continue
         try:
             kf.charge(0.08,"video critics"); okc,txt=ms.critic2(mp4,sp,epg,s)
         except SystemExit: okc,txt=False,"critic failed VERDICT: FAIL"
@@ -150,6 +157,16 @@ def main():
     if len(done)>=2 or (len(done)==1 and a==b):
         import subprocess; subprocess.run([sys.executable,"scripts/join_episode.py"])
         if os.path.exists("store/episode1_raw.mp4"): subprocess.run([sys.executable,"scripts/finish_episode.py"])
+    fin="store/episode1_final.mp4"
+    if os.path.exists(fin) and kf.spent+0.12<=ceiling:
+        try:
+            kf.charge(0.10,"whole-episode check")
+            q=("You are the strict critic of a children's animated series. Watch AND listen to this whole episode. Answer PASS or FAIL with one short reason for each: 1 same dusk look and colours in every shot; 2 characters keep identical faces and outfit colours; "
+               "3 sound order: narrator first, then sea ambience, then actors; no sudden sound starts or silent gaps; 4 bodies move as a whole, nothing upside down or turned backwards; 5 everything seen from one consistent observer view; 6 the last shot shows the story's cliffhanger. Then list the shot numbers to redo.")
+            parts=[{"text":q},{"inline_data":{"mime_type":"video/mp4","data":base64.b64encode(open(fin,"rb").read()).decode()}}]
+            d=ms.call("%s/models/%s:generateContent"%(ms.B,os.environ.get("VIDEO_CRITIC_MODEL","gemini-pro-latest")),{"contents":[{"parts":parts}]},timeout=300)
+            t="".join(p.get("text","") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought")); open("store/FINAL_CHECK.txt","w").write(t); kf.note("Whole-episode check",t[:1200])
+        except BaseException as e: print("whole-episode check skipped:",repr(e)[:200])
     kf.note("EPISODE RUN FINISHED","shots made: %s; all passed: %s; spent about %.2f USD of %.2f. Report in store/REPORT.md"%(done,ok_all,kf.spent,ceiling))
 if __name__=="__main__":
     try: main()

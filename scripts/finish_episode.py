@@ -41,7 +41,8 @@ def main(src="store/episode1_raw.mp4",dst="store/episode1_final.mp4",only=None):
     fc="".join("[%d:a]adelay=%d|%d[k%d];"%(i+1,delays[i],delays[i],i) for i in range(len(inputs)))
     fc+="".join("[k%d]"%i for i in range(len(inputs)))+"amix=inputs=%d:normalize=0,apad=whole_dur=%.2f,asplit=2[k1][k2];"%(len(inputs),T)
     fc+="[0:a]loudnorm=I=-17:TP=-1.5:LRA=11,apad=whole_dur=%.2f[va];"%T
-    fc+="[va][k1]sidechaincompress=threshold=0.04:ratio=5:attack=20:release=400[duck];[duck][k2]amix=inputs=2:duration=first:normalize=0:weights=1 1[a];"
+    fc+="[va][k1]sidechaincompress=threshold=0.04:ratio=5:attack=20:release=400[duck];[duck][k2]amix=inputs=2:duration=first:normalize=0:weights=1 1[mx];"
+    fc+="anoisesrc=d=%.2f:c=brown:r=48000:a=0.5,lowpass=f=500,volume=0.07,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=1.5[bed];[mx][bed]amix=inputs=2:duration=first:normalize=0:weights=1 1[a];"%(T,T-1.5)
     fc+="[0:v]tpad=stop_mode=clone:stop_duration=%.2f[v]"%extra
     cmd+=["-filter_complex",fc,"-map","[v]","-map","[a]","-t","%.2f"%(vd+extra),"-c:v","libx264","-preset","veryfast","-crf","20","-c:a","aac",dst]
     subprocess.run(cmd,check=True)

@@ -15,15 +15,22 @@ def call(url,body=None,raw=False,timeout=900):
     try:
         x=urllib.request.urlopen(r,timeout=timeout); return x.read() if raw else json.load(x)
     except urllib.error.HTTPError as e: err("API HTTP %s"%e.code,e.read().decode()[:900])
+def sound_order(s):
+    kw=len((s.get("keeper") or "").split())
+    if not kw: return "SOUND ORDER: soft ambience of the place under everything; characters speak only their written lines, in turn, never over each other."
+    ks=min(s["seconds"]-1.5,kw/2.5+0.7)
+    if '"' not in s["action"]: return "SOUND ORDER: only soft ambience (sea, wind); NO character speaks in this clip, the narrator speaks on a separate track."
+    return ("SOUND ORDER: for the first %.1f seconds only soft ambience (sea, wind) is heard and NO character speaks, because the narrator is speaking on a separate track; the characters stand still, listening, lips closed. "
+            "Then, from %.1f seconds, the characters speak their lines in turn. Sound never starts suddenly: ambience is already there at second 0 and fades smoothly.")%(ks,ks)
 def build_prompt(ep,cast,n):
     s=ep["shots"][n-1]; c=cast["common"]
     chars=" ".join(cast["cast"][k]+"." for k in s["characters"])
     prev=ep["shots"][n-2]["summary"] if n>1 else "This is the first shot of the episode."
     return ("%s %s\nSHOT %d. Previous moment: %s\nPlace and light: %s.\nCharacters: %s\n"
       "STORY BEAT: %s. MOOD TRACK: %s.\nPoint of view: %s. Shot size: %s. Camera: %s.\nEMOTION OF THIS SHOT: %s. Everything in the frame, the light, the colour and every sound serves this one feeling.\n"
-      "Action and dialogue (speak each line in the voice given): %s\nVoices: %s\nFace acting: %s\nSound: %s.\n%s The clip is exactly %d seconds.") % (
+      "Action and dialogue (speak each line in the voice given): %s\nVoices: %s\nFace acting: %s\nSound: %s.\n%s %s The clip is exactly %d seconds.") % (
       c["style"],c["world"],n,prev,s["place"],chars,s["beat"],s["mood_track"],s["pov"],s["shot_size"],s["camera"],s["emotion"],s["action"],
-      "; ".join("%s speaks %s"%(k,cast["voices"][k]) for k in s["characters"]),s["faces"],s["sound"],c["always"],s["seconds"])
+      "; ".join("%s speaks %s"%(k,cast["voices"][k]) for k in s["characters"]),s["faces"],s["sound"],sound_order(s),c["always"],s["seconds"])
 def last_frame(mp4,png):
     subprocess.run(["ffmpeg","-v","error","-sseof","-0.15","-i",mp4,"-frames:v","1","-y",png],check=True)
 def critic(mp4,prev_png,s):
