@@ -1,5 +1,5 @@
 # HANDOVER: ChatGPT (Codex) is now the HEAD of Story Studio (Dec 27 2026, 18:55 IST)
-READ ALSO: docs/PROJECT_MEMORY.md (everything decided in the whole chat and memory) and docs/LAWS.md.
+READ ALSO: docs/ALL_VIDEO_PROJECTS.md (every video project and shared know-how), docs/PROJECT_MEMORY.md (everything decided in the whole chat and memory) and docs/LAWS.md.
 Roles: ChatGPT = head/builder; Claude = story council (scraping stories, writing scripts with Gemini) and critic; Gemini = council and critic.
 Owner: Mohammed (non-technical, phone only, India). He decided: ChatGPT is the head/builder. Claude and Gemini are the CRITICS (they review plans and results and send fixes back). Claude no longer leads.
 
