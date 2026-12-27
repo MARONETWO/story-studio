@@ -1,0 +1,16 @@
+name: chatgpt-check
+# Free check (no OpenAI call): is the OPENAI_API_KEY secret present? Push to .github/chatgpt-check.txt to run.
+on:
+  push:
+    paths: [".github/chatgpt-check.txt"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Is the key there
+        env:
+          K: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$K" ]; then echo "::notice title=OpenAI key::MISSING (secret OPENAI_API_KEY not set)"; else echo "::notice title=OpenAI key::PRESENT, length ${#K}, starts with ${K:0:3}"; fi
