@@ -42,3 +42,5 @@ Veo test 1 correction: no music was heard, only natural background sounds (waves
 Name update: Pip is now SANA, Safia's elder sister (12). Third girl name: Sana.
 
 ## VEO TEST 2 (27 Dec 12:29): Rashad's voice was COMPLETELY MISSING (actions fine, Safia's voice present?). Also the wrong start picture was used (lamp-post version, not lantern-on-pier). Lessons: (1) speech from Veo can drop a speaker, so the clip critic must check EVERY character's voice is audible and remake if not; (2) the start still must be checked by a critic before animation; (3) prompt each speaker separately with timing ("Safia speaks first; after a short pause Rashad speaks, his voice clearly heard, mouth moving"). Rashad's hair changed to neat and combed, so a new start still is needed (edit the approved lantern still).
+
+VEO TEST 3 (27 Dec 12:37): Rashad voice present, hair neat, Safia soft and British. Problem: boy and girl voices too similar. Next: raise contrast (Safia high, light, slow; Rashad lower, husky, brisk). If still similar after one more try, use Plan B (fixed text-to-speech voice per character).

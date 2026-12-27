@@ -10,8 +10,8 @@ MR. CRISPIN VANE, about 50: the town's polished collector. Silver hair, long thi
 Setting: Harbor Hollow, a foggy seaside harbour town with a tall striped lighthouse, a clock tower, a market, a cliff library and Vane's hilltop mansion.
 Rules: good wins over evil; every episode has one real "bulb moment" (a true everyday idea), a comedy twist and a cliffhanger; at least 5 laughs; kid-safe, no danger copied by kids, no medical/legal/money advice; made for kids = yes; AI/synthetic declaration = yes.
 ## VOICE CARD (Mohammed, 27 Dec 12:24; frozen text pasted into EVERY Veo prompt)
-SAFIA: very soft, gentle, sweet, higher-pitched girl of 10, classic old-fashioned British (storybook) accent, calm, never harsh or loud.
-RASHAD: boy of 10, quick, clear, slightly lower than Safia, classic old-fashioned British (storybook) accent.
+SAFIA: very soft, gentle, sweet, light, high-pitched, slow, breathy-soft girl of 10, classic old-fashioned British (storybook) accent, calm, never harsh or loud.
+RASHAD: boy of 10, clearly LOWER and deeper than Safia, slightly husky, brisk, precise, confident, a bit pedantic, classic old-fashioned British (storybook) accent. (Test 3: voices were too similar, so contrast raised.)
 SANA: girl of 12, warm, lively, a little lower than Safia, classic old-fashioned British (storybook) accent.
 THE KEEPER (narrator): warm deep older man, calm British storyteller voice.
 Others (Barnaby, Vane, Mei Lin, Amara, Neel, Tala): decided when they join, each clearly different from the others.
