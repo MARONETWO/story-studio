@@ -64,3 +64,8 @@ API test 2 result: Safia soft and clear, Rashad clear, waves present, foghorn fa
 2. Face and body size stay in the same proportion to the scene in every shot of a scene. We fix a shot size per scene (for example medium-wide: whole body visible, about one third of frame height). No sudden big faces.
 3. If the size must change, the camera movement must be written and visible (slow push-in, pull-back), never a jump. Default: camera still.
 4. Critics check scale, point of view and camera movement on each start still and clip.
+
+## API test 3 (27 Dec 14:05): staging and scale fixed; Mohammed's notes
+Good: both voices clear, waves all through, lip sync good, boat with lantern believable, scale steady, still camera, faces match.
+Fix list (now in prompts/ep1_shot1_test.txt): (1) children talk TO EACH OTHER: Safia turns to Rashad while pointing at the boat, Rashad answers looking at her; (2) lighthouse lamp stays completely dark all clip; (3) much thicker fog; (4) the boat very far away, tiny, as in the story; (5) lighthouse keeps its red-and-white stripes (test 3 turned black and white). Foghorn level not commented on.
+Total spent on API tests: 3 x 0.56 USD = about 1.68 USD. Balance about 8.32 USD.
