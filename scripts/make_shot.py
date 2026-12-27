@@ -36,7 +36,7 @@ def critic(mp4,prev_png,s):
     parts.append({"text":("You are the strict critic of a children's animated series. Watch AND listen to the video. Intended shot: emotion=%s; action=%s; sound=%s. "
       "Answer with a numbered list, each line PASS or FAIL plus one short reason: 1 faces/hair/clothes match the previous frame; 2 each speaker's voice is clear and different from the others; 3 the lines are spoken in the right order and match the lips; "
       "4 eye-lines and pointing are believable and the geography makes sense; 5 face and body size in proportion to the scene; 6 faces show the right emotion; 7 every element and every sound serves the emotion of the shot; "
-      "8 no fire, smoke, floating lights or unexplained objects; 9 required sounds present at a good level; 10 anything else wrong. End with VERDICT: PASS or FAIL.")%(s["emotion"],s["action"],s["sound"])})
+      "8 no fire, smoke, floating lights or unexplained objects; 9 required sounds present at a good level; 10 light, colour grade and time of day match the previous shot (cold blue-grey dusk, no daylight); 11 anything else wrong. End with VERDICT: PASS or FAIL.")%(s["emotion"],s["action"],s["sound"])})
     d=call("%s/models/%s:generateContent"%(B,CRITIC),{"contents":[{"parts":parts}]},timeout=300)
     try: return "".join(p.get("text","") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought"))
     except Exception: return "critic gave no text: "+json.dumps(d)[:400]

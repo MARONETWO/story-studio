@@ -114,6 +114,14 @@ def main():
     if os.environ.get("DRY_RUN")=="1": return
     kf.approved=ceiling; os.makedirs("store",exist_ok=True)
     lp="store/ledger.json"; ledger=json.load(open(lp)) if os.path.exists(lp) else {}
+    import glob
+    for x in [int(v) for v in os.environ.get("REDO","").split(",") if v.strip()]:
+        for f in glob.glob("store/shot%d.*"%x)+glob.glob("store/shot%d_*"%x): os.remove(f)
+        ledger.pop("shot%d"%x,None); kf.note("Redo","shot %d cleared, will be remade"%x)
+    for x in [int(v) for v in os.environ.get("REDO_VIDEO","").split(",") if v.strip()]:
+        for f in ("store/shot%d.mp4"%x,"store/shot%d_critic.txt"%x,"store/shot%d_last.png"%x):
+            if os.path.exists(f): os.remove(f)
+        kf.note("Redo video","shot %d clip cleared, pictures kept, video will be remade"%x)
     report=[]; carry=""; ok_all=True
     try:
         for n in range(a,b+1):

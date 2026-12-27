@@ -42,6 +42,8 @@ jobs:
         run: |
           if [ -n "$I_CEIL" ]; then C="$I_CEIL"; D="$I_DRY"; F="$I_FIRST"; L="$I_LAST";
           else C=$(grep '^ceiling=' .github/make-episode-request.txt | cut -d= -f2); D=$(grep '^dry_run=' .github/make-episode-request.txt | cut -d= -f2); F=$(grep '^first=' .github/make-episode-request.txt | cut -d= -f2); L=$(grep '^last=' .github/make-episode-request.txt | cut -d= -f2); fi
+          R=$(grep '^redo=' .github/make-episode-request.txt | cut -d= -f2); RV=$(grep '^redo_video=' .github/make-episode-request.txt | cut -d= -f2)
+          echo "REDO=$R" >> $GITHUB_ENV; echo "REDO_VIDEO=$RV" >> $GITHUB_ENV
           D=$(echo "$D" | tr 'A-Z' 'a-z')
           echo "CEILING_USD=$C" >> $GITHUB_ENV; echo "FIRST=${F:-1}" >> $GITHUB_ENV; echo "LAST=${L:-10}" >> $GITHUB_ENV
           if [ "$D" = "yes" ]; then echo "DRY_RUN=1" >> $GITHUB_ENV; else echo "DRY_RUN=0" >> $GITHUB_ENV; fi

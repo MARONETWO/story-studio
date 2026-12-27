@@ -68,7 +68,7 @@
   {
    "n": 4,
    "seconds": 8,
-   "chain": false,
+   "chain": true,
    "pov": "quiet observer a few steps behind the children",
    "shot_size": "medium-wide, whole bodies visible, children about 45 percent of the frame height, same as before",
    "camera": "completely still",
@@ -90,7 +90,7 @@
   {
    "n": 5,
    "seconds": 5,
-   "chain": false,
+   "chain": true,
    "pov": "quiet observer on the pier looking along the pier posts",
    "shot_size": "medium shot of the three children and three pier posts, same size as before",
    "camera": "completely still",
@@ -134,7 +134,7 @@
   {
    "n": 7,
    "seconds": 8,
-   "chain": false,
+   "chain": true,
    "pov": "quiet observer on the pier looking at the steps and the water",
    "shot_size": "medium-wide, whole bodies visible",
    "camera": "completely still",
@@ -201,7 +201,7 @@
   {
    "n": 10,
    "seconds": 5,
-   "chain": false,
+   "chain": true,
    "pov": "quiet observer inside the lamp room, looking at Safia and out of the window",
    "shot_size": "medium-wide, same size as shot 9",
    "camera": "completely still",

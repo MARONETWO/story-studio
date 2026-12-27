@@ -34,7 +34,7 @@ def gen_image(prompt,refs,out):
     err("No image returned",json.dumps(d)[:600])
 CHECK=("You are a strict critic of a children's animated series (premium 3D family-film look). Look at the image(s). First image(s) are reference pictures of the characters, the last image is the one to check. "
  "Intended picture: %s. Emotion: %s. Staging: %s. Answer a numbered list of PASS/FAIL with one short reason: 1 each character's face, hair, clothes match the references exactly; 2 faces show the intended emotion; "
- "3 point of view, eye-lines and pointing are believable, geography makes sense; 4 body and face size in proportion to the scene; 5 every light has a visible source, no floating objects, no fire or smoke; 6 mood, colour and every element serve the emotion; 7 no collage, no extra characters, no text. "
+ "3 point of view, eye-lines and pointing are believable, geography makes sense; 4 body and face size in proportion to the scene; 5 every light has a visible source, no floating objects, no fire or smoke; 6 mood, colour and every element serve the emotion; 7 no collage, no extra characters, no text; 8 colour grade and time of day are cold blue-grey dusk like the references and the previous shot, never daylight. "
  "End with VERDICT: PASS or FAIL, then FIX: one or two plain sentences telling the image maker exactly what to change.")
 def critics(img,refs,what,emotion,staging):
     q=CHECK%(what,emotion,staging); out=[]
