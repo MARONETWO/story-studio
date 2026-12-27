@@ -1,7 +1,10 @@
 name: make-episode
-# ONE trigger makes the whole episode with no human steps: council plans, pictures, critics, video, join.
-# ceiling_usd is a hard money limit for the whole run. dry_run=yes is free and only prints the plan.
+# ONE trigger makes the whole episode with no human steps: council plans, pictures, critics, video, join, narrator.
+# Start by Run workflow (phone) or by a push to .github/make-episode-request.txt (lines: ceiling=6.50 / dry_run=no / first=1 / last=10).
+# ceiling is a hard money limit for the whole run.
 on:
+  push:
+    paths: [".github/make-episode-request.txt"]
   workflow_dispatch:
     inputs:
       ceiling_usd:
@@ -25,11 +28,23 @@ permissions:
 jobs:
   episode:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Read settings
+        env:
+          I_CEIL: ${{ github.event.inputs.ceiling_usd }}
+          I_DRY: ${{ github.event.inputs.dry_run }}
+          I_FIRST: ${{ github.event.inputs.first_shot }}
+          I_LAST: ${{ github.event.inputs.last_shot }}
+        run: |
+          if [ -n "$I_CEIL" ]; then C="$I_CEIL"; D="$I_DRY"; F="$I_FIRST"; L="$I_LAST";
+          else C=$(grep '^ceiling=' .github/make-episode-request.txt | cut -d= -f2); D=$(grep '^dry_run=' .github/make-episode-request.txt | cut -d= -f2); F=$(grep '^first=' .github/make-episode-request.txt | cut -d= -f2); L=$(grep '^last=' .github/make-episode-request.txt | cut -d= -f2); fi
+          D=$(echo "$D" | tr 'A-Z' 'a-z')
+          echo "CEILING_USD=$C" >> $GITHUB_ENV; echo "FIRST=${F:-1}" >> $GITHUB_ENV; echo "LAST=${L:-10}" >> $GITHUB_ENV
+          if [ "$D" = "yes" ]; then echo "DRY_RUN=1" >> $GITHUB_ENV; else echo "DRY_RUN=0" >> $GITHUB_ENV; fi
       - name: Fetch stored files
         run: |
           git fetch origin ep1-clips:ep1-clips 2>/dev/null && git worktree add store ep1-clips || mkdir store
@@ -37,13 +52,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          CEILING_USD: ${{ github.event.inputs.ceiling_usd }}
-          FIRST: ${{ github.event.inputs.first_shot }}
-          LAST: ${{ github.event.inputs.last_shot }}
-          DRY_RUN: ${{ github.event.inputs.dry_run == 'yes' && '1' || '0' }}
         run: python3 scripts/make_episode.py
       - name: Save to branch ep1-clips
-        if: ${{ always() && github.event.inputs.dry_run != 'yes' }}
+        if: ${{ always() && env.DRY_RUN == '0' }}
         run: |
           git config user.name "story-studio-bot"; git config user.email "bot@users.noreply.github.com"
           mkdir -p /tmp/keep && cp -r store/. /tmp/keep/ && rm -rf /tmp/keep/.git
