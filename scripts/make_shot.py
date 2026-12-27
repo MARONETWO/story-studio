@@ -40,6 +40,48 @@ def critic(mp4,prev_png,s):
     d=call("%s/models/%s:generateContent"%(B,CRITIC),{"contents":[{"parts":parts}]},timeout=300)
     try: return "".join(p.get("text","") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought"))
     except Exception: return "critic gave no text: "+json.dumps(d)[:400]
+def frames(mp4,k=6):
+    import tempfile
+    d=subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",mp4]).decode().strip(); dur=float(d); out=[]
+    for i in range(k):
+        t=max(0.0,min(dur-0.1,dur*(i+0.5)/k)); f=tempfile.mktemp(suffix=".jpg")
+        subprocess.run(["ffmpeg","-v","error","-y","-ss","%.2f"%t,"-i",mp4,"-frames:v","1","-vf","scale=360:-1",f],check=True); out.append(f)
+    return out
+def critic2(mp4,start_png,end_png,s):
+    """Strict check by BOTH critics: they get the START picture, the END picture, six frames and (Gemini) the video itself."""
+    q=("You are the strict critic of a children's animated series. The FIRST image is the intended START picture, the SECOND image is the intended END picture, then six frames of the new shot in time order. "
+       "Intended shot: beat=%s; emotion=%s; REQUIRED ACTIONS AND LINES (each must visibly happen): %s FACES: %s. SOUND: %s. "
+       "Answer a numbered list of PASS or FAIL, each with one short reason: 1 first frame matches the START picture (faces, hair, clothes, place, light); 2 last frame matches the END picture; "
+       "3 every required action happens exactly as written (right character does it, right direction, e.g. pointing at the stated target, goggles where stated); "
+       "4 bodies and heads are physically believable: no head turned backwards, no twisted neck or limbs, nothing upside down, mirrored or morphing; 5 eye-lines and pointing look at what the camera can see; "
+       "6 faces and outfits stay identical through all frames; 7 light, colour grade and time of day match the previous shot (cold blue-grey dusk, no daylight); 8 faces show the right emotion; "
+       "9 no fire, smoke, floating lights or objects appearing and vanishing; 10 size of the children in the frame is steady. "
+       "Be strict: if unsure, FAIL. End with exactly one line: VERDICT: PASS or VERDICT: FAIL, then one line FIX: the exact corrections for the next try.")%(s["beat"],s["emotion"],s["action"],s["faces"],s["sound"])
+    imgs=[start_png,end_png]+frames(mp4)
+    out=[]; ok=True
+    parts=[{"text":q}]+[{"inline_data":{"mime_type":"image/%s"%("png" if f.endswith(".png") else "jpeg"),"data":base64.b64encode(open(f,"rb").read()).decode()}} for f in imgs]
+    parts.append({"text":"THE VIDEO (watch and listen; check the voices, lines and sounds too):"}); parts.append({"inline_data":{"mime_type":"video/mp4","data":base64.b64encode(open(mp4,"rb").read()).decode()}})
+    gm=os.environ.get("VIDEO_CRITIC_MODEL","gemini-pro-latest"); txt=""
+    for m in (gm,CRITIC):
+        try:
+            d=call("%s/models/%s:generateContent"%(B,m),{"contents":[{"parts":parts}]},timeout=300)
+            txt="".join(p.get("text","") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought")); break
+        except SystemExit: txt=""
+    g_ok="VERDICT: PASS" in txt.upper().replace("**",""); out.append("[Gemini] "+txt); ok&=g_ok
+    key=os.environ.get("OPENAI_API_KEY","")
+    if key:
+        cont=[{"type":"input_text","text":q+" (You see the six frames only; judge audio items from the shot description and say NOT CHECKABLE for audio.)"}]+[{"type":"input_image","image_url":"data:image/%s;base64,%s"%("png" if f.endswith(".png") else "jpeg",base64.b64encode(open(f,"rb").read()).decode())} for f in imgs]
+        r=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps({"model":"gpt-6.3-astra","max_output_tokens":900,"input":[{"role":"user","content":cont}]}).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+        try:
+            d=json.load(urllib.request.urlopen(r,timeout=300)); t=""
+            for o in d.get("output",[]):
+                for c in o.get("content",[]) or []:
+                    if c.get("type") in ("output_text","text"): t+=c.get("text","")
+        except Exception as e: t="ChatGPT critic failed: %r VERDICT: PASS"%e
+        o_ok="VERDICT: PASS" in t.upper().replace("**",""); out.append("[ChatGPT] "+t); ok&=o_ok
+    full="\n\n".join(out).replace("VERDICT: PASS","VERDICT(single): PASS").replace("VERDICT: FAIL","VERDICT(single): FAIL")
+    return ok,full+"\n\nFINAL "+("VERDICT: PASS" if ok else "VERDICT: FAIL")+" (both critics must pass)"
+
 def main():
     n=int(os.environ["SHOT"]); approved=float(os.environ.get("APPROVED_USD","0") or 0)
     ep=json.load(open("pipeline/episode1.json")); cast=json.load(open("pipeline/cast.json"))

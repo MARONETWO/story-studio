@@ -29,16 +29,19 @@ def main(src="store/episode1_raw.mp4",dst="store/episode1_final.mp4",only=None):
         d=dur(mp)
         if s.get("keeper") and (only is None or s["n"] in only):
             w="store/keeper%d.wav"%s["n"]
-            tts(s["keeper"],w); inputs.append(w); delays.append(int((t+0.3)*1000)); note("Keeper line %d"%s["n"],"%.1f s of speech at %.1f s"%(dur(w),t+0.3))
+            if not os.path.exists(w): tts(s["keeper"],w)
+            inputs.append(w); delays.append(int((t+0.3)*1000)); note("Keeper line %d"%s["n"],"%.1f s of speech at %.1f s"%(dur(w),t+0.3))
         t+=d
     if not inputs: note("Finish","no keeper lines found"); return
     vd=dur(src); narr_end=max(delays[i]/1000+dur(inputs[i]) for i in range(len(inputs)))
     extra=max(0.0,narr_end+0.6-vd)
     cmd=["ffmpeg","-v","error","-y","-i",src]
     for w in inputs: cmd+=["-i",w]
+    T=vd+extra
     fc="".join("[%d:a]adelay=%d|%d[k%d];"%(i+1,delays[i],delays[i],i) for i in range(len(inputs)))
-    fc+="".join("[k%d]"%i for i in range(len(inputs)))+"amix=inputs=%d:normalize=0[keeper];"%len(inputs)
-    fc+="[keeper]asplit=2[k1][k2];[0:a]apad[va];[va][k1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=500[duck];[duck][k2]amix=inputs=2:duration=longest:normalize=0:weights=1 1.5[a];"
+    fc+="".join("[k%d]"%i for i in range(len(inputs)))+"amix=inputs=%d:normalize=0,apad=whole_dur=%.2f,asplit=2[k1][k2];"%(len(inputs),T)
+    fc+="[0:a]loudnorm=I=-17:TP=-1.5:LRA=11,apad=whole_dur=%.2f[va];"%T
+    fc+="[va][k1]sidechaincompress=threshold=0.04:ratio=5:attack=20:release=400[duck];[duck][k2]amix=inputs=2:duration=first:normalize=0:weights=1 1[a];"
     fc+="[0:v]tpad=stop_mode=clone:stop_duration=%.2f[v]"%extra
     cmd+=["-filter_complex",fc,"-map","[v]","-map","[a]","-t","%.2f"%(vd+extra),"-c:v","libx264","-preset","veryfast","-crf","20","-c:a","aac",dst]
     subprocess.run(cmd,check=True)

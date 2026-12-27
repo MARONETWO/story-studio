@@ -73,12 +73,13 @@ def video(n,ep,cast,s,brief,carry):
                 if c.get("type")=="video": data=c.get("data")
         if not data: res.append("attempt %d: no video returned"%attempt); continue
         mp4="%s/shot%d.mp4"%(st,n); open(mp4,"wb").write(base64.b64decode(data)); ms.last_frame(mp4,"%s/shot%d_last.png"%(st,n))
-        try: kf.charge(0.02,"video critic"); txt=ms.critic(mp4,sp,s)
-        except SystemExit: txt="critic failed"
+        try:
+            kf.charge(0.08,"video critics"); okc,txt=ms.critic2(mp4,sp,epg,s)
+        except SystemExit: okc,txt=False,"critic failed VERDICT: FAIL"
         open("%s/shot%d_critic.txt"%(st,n),"w").write(txt); res.append("attempt %d: %s"%(attempt,txt[-600:]))
         kf.note("Shot %d video try %d"%(n,attempt),txt[-900:])
-        if "VERDICT: PASS" in txt.upper().replace("**",""): return True,res
-        fix=" PROBLEMS FOUND IN THE LAST TRY, FIX THEM: "+txt[:700]
+        if okc: return True,res
+        fix=" PROBLEMS FOUND IN THE LAST TRY, FIX THEM: "+txt[:900]
     return False,res
 
 def preflight():
@@ -135,7 +136,7 @@ def main():
             if os.path.exists(mp4):
                 if not os.path.exists("store/shot%d_last.png"%n): ms.last_frame(mp4,"store/shot%d_last.png"%n)
                 if not os.path.exists(cf):
-                    kf.charge(0.02,"critic of existing clip"); open(cf,"w").write(ms.critic(mp4,sp_,s))
+                    kf.charge(0.08,"critic of existing clip"); open(cf,"w").write(ms.critic2(mp4,sp_,ep_,s)[1])
                 t=open(cf).read(); ok="VERDICT: PASS" in t.upper().replace("**","")
                 res=["existing clip kept, critic: "+t[-500:]]
                 kf.note("Shot %d existing clip"%n,t[-700:])
