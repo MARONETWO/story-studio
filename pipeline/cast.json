@@ -1,0 +1,19 @@
+{
+ "cast": {
+  "SAFIA": "SAFIA, 10, honey-gold hair in a loose side braid, big sky-blue eyes, fair skin, slim straight nose, mustard-yellow raincoat with a big collar, red boots",
+  "RASHAD": "RASHAD, 10, neatly combed tidy auburn hair with a clean side parting, green eyes, brass goggles on his forehead, green scarf, brown satchel of gadgets",
+  "SANA": "SANA, 12, Safia's elder sister, strawberry-blonde high ponytail, huge hazel eyes, brown jacket and blue dress, hugging a silver lunchbox",
+  "BARNABY": "CAPTAIN BARNABY, about 65, big white beard, blue knit cap, weathered kind face, navy sailor coat"
+ },
+ "voices": {
+  "SAFIA": "in a very soft, light, high-pitched, breathy-gentle little girl's voice with a classic old-fashioned British storybook accent",
+  "RASHAD": "briskly and precisely, with his mouth visibly moving, in a clearly lower, deeper, slightly husky, confident boy's voice, noticeably different from Safia's, with the same classic old-fashioned British storybook accent",
+  "SANA": "in a warm, lively, slightly playful older-girl's voice with a classic old-fashioned British accent, clearly different from Safia's",
+  "BARNABY": "in a loud, gruff, warm, forgetful old sailor's voice with a British seaside accent"
+ },
+ "common": {
+  "style": "Premium 3D animated family-film look, soft natural muted colours, vertical 9:16, expressive faces like a high-end animated feature.",
+  "world": "Harbor Hollow: a small foggy seaside town with wooden piers, a tall lighthouse with bright red and white stripes, brass lamp room, old brick and weathered timber.",
+  "always": "No fire, no flames, no smoke, no sparks. No music. No narrator voice in the clip (the narrator is added separately). Faces, hair, clothes and props must stay exactly identical to the previous shot. Both or all voices clearly heard and clearly different from each other. Face and body size stays in proportion to the scene; the camera is still unless a camera move is written."
+ }
+}

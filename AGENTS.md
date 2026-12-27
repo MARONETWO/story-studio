@@ -82,3 +82,6 @@ Publishing: see docs/PUBLISHING.md. NEVER upload without Mohammed's explicit yes
 ## Critics (27 Dec 10:55): writer = Claude (now) / Gemini (when builder works); critics = Gemini AND ChatGPT GPT-6.3 Astra (both see and hear). Claude Code removed as critic. Evidence decides disagreements.
 
 ## Writers' room (27 Dec 11:00): ideas and scripts come from Claude + Gemini + ChatGPT debating (max 3 rounds, rubric decides), then Mohammed approves. See docs/CONTINUITY.md step 0.
+
+## PIPELINE (27 Dec 2026, built after API tests)
+Video model: gemini-omni-1.2-flash via Interactions API (Veo is gone from the API). About 0.07 USD per second at 720p. Shot sheets: pipeline/episode1.json, cast and frozen voice text: pipeline/cast.json. Workflow make-shot (one shot per run, needs approved_usd >= estimate, dry_run=yes is free), critic = Gemini (gemini-3.8-flash) automatically, ChatGPT video critic still to build. Clips saved on branch ep1-clips. join-episode workflow joins them (free). Narrator (TTS model gemini-3.8-flash-tts) and one music track are the next to build. Laws in docs/CONTINUITY.md: staging, point of view and scale, emotion, one feeling per shot, same faces and voices. No paid run without Mohammed's yes naming the amount.

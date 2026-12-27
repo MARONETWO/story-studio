@@ -1,0 +1,19 @@
+name: join-episode
+# Free. Joins all stored Episode 1 shots into one raw video (no narrator or music yet) on branch ep1-clips.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch origin ep1-clips:ep1-clips && git worktree add store ep1-clips
+      - run: python3 scripts/join_episode.py
+      - run: |
+          git config user.name "story-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          mkdir -p /tmp/keep && cp -r store/. /tmp/keep/ && rm -rf /tmp/keep/.git
+          git worktree remove --force store
+          git checkout --orphan ep1-clips-new && git rm -rf . -q && cp -r /tmp/keep/. . && git add -A && git commit -qm "Joined raw episode" && git push -f origin ep1-clips-new:ep1-clips

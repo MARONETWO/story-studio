@@ -1,0 +1,204 @@
+{
+ "title": "The Night the Light Went Out",
+ "episode": 1,
+ "shots": [
+  {
+   "n": 1,
+   "seconds": 8,
+   "chain": false,
+   "pov": "quiet observer a few steps behind the children, seeing what they see",
+   "shot_size": "medium-wide, whole bodies visible, children fill about one third of the frame height",
+   "camera": "completely still",
+   "emotion": "calm evening with a gentle tease of fun",
+   "place": "wooden pier at blue-hour dusk, the red-and-white lighthouse on the left with its beam sweeping slowly through light mist, calm sea ahead",
+   "characters": [
+    "SANA",
+    "RASHAD"
+   ],
+   "action": "Sana, hugging her silver lunchbox, looks up at the lighthouse and says warmly: \"Is it food?\" Pause. Rashad, beside her, says: \"It's a lighthouse, Sana.\" Pause. Sana, hungry and unembarrassed, says: \"...Then I'm hungry.\"",
+   "faces": "Sana: innocent, hopeful, hungry, then cheerfully unashamed. Rashad: patient, amused, slightly exasperated, a small smile.",
+   "sound": "gentle waves lapping the pier, soft wind, faint distant foghorn, creaking boards, medium-loud natural level under the voices",
+   "summary": "Dusk at the harbour. Sana asked if the lighthouse is food; Rashad told her it is a lighthouse; she said then she is hungry.",
+   "keeper": "In the town of Harbor Hollow, one light kept every boat safe."
+  },
+  {
+   "n": 2,
+   "seconds": 4,
+   "chain": true,
+   "pov": "quiet observer, same position as shot 1",
+   "shot_size": "medium-wide, same size as shot 1",
+   "camera": "completely still",
+   "emotion": "sudden unease",
+   "place": "same pier and lighthouse; the sweeping beam flickers twice and dies, the lamp goes completely dark",
+   "characters": [
+    "SANA",
+    "RASHAD"
+   ],
+   "action": "The lighthouse beam flickers and goes out. Sana and Rashad both turn their heads sharply toward the lighthouse. Nobody speaks.",
+   "faces": "Sana: eyes wide, mouth open in shock. Rashad: eyebrows raised, alarmed.",
+   "sound": "the low foghorn moans once, waves, wind rising slightly, a tense creak",
+   "summary": "The lighthouse beam flickered and died; the children stared up, alarmed.",
+   "keeper": "Then, one foggy night, the light went out."
+  },
+  {
+   "n": 3,
+   "seconds": 8,
+   "chain": false,
+   "pov": "quiet observer a few steps behind the children, seeing exactly what they see: the open sea ahead",
+   "shot_size": "medium-wide, whole bodies visible, children fill about one third of the frame height",
+   "camera": "completely still",
+   "emotion": "anxious worry with a spark of hope",
+   "place": "same pier at deep blue dusk, very thick heavy fog hides the far water, the lighthouse on the left completely dark with no light at all; very far out, almost lost in the fog and tiny, a small dark wooden fishing boat rocks with a glowing lantern hanging from a hook on its bow",
+   "characters": [
+    "SAFIA",
+    "RASHAD"
+   ],
+   "action": "Safia first glances at the far boat, then turns her face to Rashad, points toward the boat and says, looking at Rashad: \"He's lost in the fog!\" Pause. Rashad looks at the boat, then turns to Safia and answers her, looking at her: \"Then we need a light he can see.\"",
+   "faces": "Safia: frightened and worried for the lost sailor, wide shining eyes, raised worried eyebrows, trembling lip. Rashad: alarmed then determined, eyebrows pulled together, tense jaw, a sharp thinking look as an idea forms. Expressions change visibly line to line.",
+   "sound": "ocean waves lapping the pier all the way through, one loud deep long foghorn at the start and another at the end, lonely wind, tense creaking, a faint far shout \"Ahoy!\" from the boat",
+   "summary": "Fog thick, lighthouse dark. Safia pointed out a tiny lantern far out at sea: a boat lost in the fog. Rashad said they need a light he can see.",
+   "keeper": ""
+  },
+  {
+   "n": 4,
+   "seconds": 8,
+   "chain": false,
+   "pov": "quiet observer a few steps behind the children",
+   "shot_size": "medium-wide, whole bodies visible, same size as before",
+   "camera": "completely still",
+   "emotion": "tense hope: an idea is born",
+   "place": "same pier, same thick fog, same dark lighthouse, far tiny lantern still glimmering out at sea",
+   "characters": [
+    "RASHAD",
+    "SANA",
+    "SAFIA"
+   ],
+   "action": "Rashad pulls his goggles down over his eyes and says briskly: \"A lantern alone is useless, the fog scatters it. Technically, we need to bounce it.\" Sana lifts the lid of her silver lunchbox and its shiny inside catches the light. Sana says: \"Is it a mirror?\" Rashad says, delighted: \"Sana. That's genius.\"",
+   "faces": "Rashad: excited, focused, eyes bright behind the goggles. Sana: curious then proud. Safia: hopeful, watching them.",
+   "sound": "waves, foghorn far away, wind, a small bright metallic clink as the lunchbox lid opens",
+   "summary": "Rashad pulled his goggles down and said the lantern light must be bounced; Sana's shiny lunchbox lid became the idea; Rashad called Sana a genius.",
+   "keeper": ""
+  },
+  {
+   "n": 5,
+   "seconds": 5,
+   "chain": false,
+   "pov": "quiet observer on the pier looking along the pier posts",
+   "shot_size": "medium shot of the three children and three pier posts, same face size as before",
+   "camera": "completely still",
+   "emotion": "determined hope",
+   "place": "same pier in the fog; a small hand mirror, Rashad's goggles and Sana's lunchbox lid are tied one on each of three pier posts, angled toward the sea",
+   "characters": [
+    "SAFIA",
+    "RASHAD",
+    "SANA"
+   ],
+   "action": "Safia lights the lantern in her hands and holds it up toward the first mirror. She says firmly: \"Let's light it up.\"",
+   "faces": "Safia: brave, set jaw, eyes shining. Rashad and Sana: tense, watching with hope.",
+   "sound": "waves, wind, the soft scratch of a match, a warm glow starting",
+   "summary": "Three mirrors tied to pier posts; Safia lit the lantern and said let's light it up.",
+   "keeper": ""
+  },
+  {
+   "n": 6,
+   "seconds": 5,
+   "chain": true,
+   "pov": "quiet observer, same view",
+   "shot_size": "wide shot along the pier toward the sea",
+   "camera": "completely still",
+   "emotion": "wonder and relief",
+   "place": "the lantern light bounces from mirror to mirror along the posts, making one bright golden path of light across the thick fog toward the far boat",
+   "characters": [
+    "SAFIA",
+    "RASHAD",
+    "SANA"
+   ],
+   "action": "A bright path of light travels from mirror to mirror across the fog. The three children stare at it, amazed. Nobody speaks.",
+   "faces": "All three: mouths open, eyes wide and glowing with wonder, then a smile.",
+   "sound": "a rising shimmering chime of light only as a natural sound, waves, soft wind, a gentle sigh from the children",
+   "summary": "The light bounced mirror to mirror across the fog and made a bright path.",
+   "keeper": "Remember this: shiny things bounce light, and a line of mirrors can carry it round corners."
+  },
+  {
+   "n": 7,
+   "seconds": 8,
+   "chain": false,
+   "pov": "quiet observer on the pier looking at the steps and the water",
+   "shot_size": "medium-wide, whole bodies visible",
+   "camera": "completely still",
+   "emotion": "warm relief turning to laughter",
+   "place": "the same pier; the small fishing boat has come close along the light path and bumps the pier; the fog is thinner now",
+   "characters": [
+    "BARNABY",
+    "SANA",
+    "SAFIA",
+    "RASHAD"
+   ],
+   "action": "Captain Barnaby climbs from the boat onto the pier and says loudly: \"Lost? Never. I was only looking for my hat.\" Sana points at his head and says: \"It's on your head.\" Barnaby feels his cap and says: \"...Found it!\"",
+   "faces": "Barnaby: proud, bluster, then comically surprised. Sana: dry and amused. Safia and Rashad: relieved smiles.",
+   "sound": "waves, wood bump of the boat on the pier, relaxed wind, a warm foghorn",
+   "summary": "Captain Barnaby arrived safely and said he was only looking for his hat; Sana said it was on his head.",
+   "keeper": ""
+  },
+  {
+   "n": 8,
+   "seconds": 4,
+   "chain": false,
+   "pov": "quiet observer at the bottom of a spiral stair looking up",
+   "shot_size": "medium-wide, children small in the frame",
+   "camera": "completely still",
+   "emotion": "urgent suspense",
+   "place": "inside the lighthouse tower, a long spiral stair of old iron and brick, dim blue light",
+   "characters": [
+    "SAFIA",
+    "RASHAD",
+    "SANA"
+   ],
+   "action": "The three children race up the spiral stairs one behind another, out of breath. Nobody speaks.",
+   "faces": "Safia: fierce and focused. Rashad: puffing, worried. Sana: determined with her lunchbox bouncing.",
+   "sound": "fast echoing footsteps on iron stairs, heavy breathing, a hollow draught",
+   "summary": "The children raced up the lighthouse stairs.",
+   "keeper": ""
+  },
+  {
+   "n": 9,
+   "seconds": 5,
+   "chain": false,
+   "pov": "quiet observer inside the lamp room",
+   "shot_size": "medium-wide, whole bodies visible",
+   "camera": "completely still",
+   "emotion": "shock and mystery, then a funny release",
+   "place": "the lamp room at the top: an empty brass frame where the giant glass lens should be, cold blue light through the windows, no fire, no smoke",
+   "characters": [
+    "SANA",
+    "SAFIA",
+    "RASHAD"
+   ],
+   "action": "The giant lens is gone, only an empty brass frame. Sana finds a small silver button on the floor and bites it. She winces and says: \"Ow. Not food.\"",
+   "faces": "Safia and Rashad: stunned, staring. Sana: curious, then comic pain.",
+   "sound": "echoing empty room, wind through a gap, a small tiny clink of the button",
+   "summary": "The lens was stolen from the lamp room; Sana found a silver button and bit it.",
+   "keeper": ""
+  },
+  {
+   "n": 10,
+   "seconds": 5,
+   "chain": false,
+   "pov": "quiet observer inside the lamp room, looking at Safia and out of the window",
+   "shot_size": "medium-wide, same size as shot 9",
+   "camera": "completely still",
+   "emotion": "quiet determination, a mystery ahead",
+   "place": "same lamp room; Safia holds the small silver button engraved with the letter V; through the window far below, two car headlights glide away into the fog",
+   "characters": [
+    "SAFIA",
+    "RASHAD",
+    "SANA"
+   ],
+   "action": "Safia reads the engraved V on the button and looks up. Far below through the window, headlights glide away into the fog. Safia says quietly: \"V.\"",
+   "faces": "Safia: serious, brave, narrowed eyes. Rashad and Sana: worried but resolved.",
+   "sound": "faint car engine far below, wind, a low hollow hum",
+   "summary": "The button has a V on it; headlights drove away into the fog.",
+   "keeper": "Someone had taken Harbor Hollow's light. And the children meant to get it back. Come back tomorrow, Harbor Hollow is waiting."
+  }
+ ]
+}
