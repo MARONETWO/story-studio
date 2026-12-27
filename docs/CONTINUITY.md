@@ -72,3 +72,6 @@ Total spent on API tests: 3 x 0.56 USD = about 1.68 USD. Balance about 8.32 USD.
 
 ## EMOTION LAW (Mohammed 27 Dec 14:06: "faces are emotionless")
 Every shot sheet carries an EMOTION line per character (what they feel, how the eyebrows, eyes, mouth and voice show it) and an expression change from line to line. Calm faces are allowed only when the scene is calm. Critics check: "does each face show the feeling the moment needs?" Test 3 faces were too neutral for a tense moment; fixed in the shot 1 prompt (Safia frightened and worried, Rashad alarmed then determined).
+
+## ONE-FEELING-PER-SHOT LAW (Mohammed 27 Dec 14:06)
+Every shot sheet names ONE emotion of the shot (for example: anxious worry with a spark of hope). Everything must serve it: faces, body language, every prop and background object, any animal, weather, fog, colour grade, light, camera speed, music, foley, ambience, voice tone, even the pauses. Nothing may pull against it (no cheerful colours or sounds in a tense shot). Critics check: "does every element and every sound serve the emotion of this shot?" and flag anything that contradicts it.
