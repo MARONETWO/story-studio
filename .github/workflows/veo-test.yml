@@ -1,0 +1,27 @@
+name: veo-test
+# Manual only. ONE Veo clip (8 s, 720p, about $0.40). Run with check_only=yes first for a free model check.
+on:
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: "yes = free check only, no clip"
+        required: true
+        default: "yes"
+permissions:
+  contents: write
+jobs:
+  veo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Veo test
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CHECK_ONLY: ${{ github.event.inputs.check_only == 'yes' && '1' || '0' }}
+        run: python3 scripts/veo_test.py
+      - name: Save clip to branch veo-tests
+        if: ${{ github.event.inputs.check_only != 'yes' }}
+        run: |
+          git config user.name "story-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          mkdir /tmp/o && cp out/*.mp4 /tmp/o/ && git checkout --orphan veo-tests && git rm -rf . -q && cp /tmp/o/*.mp4 . && git add *.mp4 && git commit -qm "Veo test clip" && git push -f origin veo-tests
