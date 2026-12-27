@@ -56,3 +56,8 @@ Rules: no stereotypes, no costume clichés, no accents played for laughs; each h
 3. NEEL RAO (joins ep 17, Arc 3): dark wavy hair, warm brown skin, kind eyes, blue ferry-crew jacket. Ferry captain's son, knows tides and knots. Flaw: afraid of deep water. Arc: from fear to the brave rescue in Arc 4. Catchphrase: "Slow tide, steady heart."
 4. TALA RIVERS (joins ep 21, Arc 4): long straight black hair in a single braid, dark eyes, olive-brown skin, forest-green rain jacket. Coast ranger's daughter; reads weather, maps and stars. Flaw: feels like an outsider in town. Arc: finds she belongs, her storm forecast saves the town in Arc 5. Catchphrase: "Watch the sky."
 5. Later (Season 2, after a vote with Mohammed): friends from more places (for example Brazil, Japan, the Middle East, Scandinavia), each introduced the same way.
+
+## FROZEN VOICE PROMPT TEXT (works in Veo 3.1 Lite, test 4, Mohammed 27 Dec 12:41: "voices stand clearly different")
+SAFIA: "says slowly, in a very soft, light, high-pitched, breathy-gentle little girl's voice with a classic old-fashioned British storybook accent"
+RASHAD: "says briskly and precisely, with his mouth visibly moving, in a clearly lower, deeper, slightly husky, confident boy's voice, noticeably different from Safia's, with the same classic old-fashioned British storybook accent"
+Also add every time: "Both voices must be clearly heard and clearly different from each other." Give each speaker their own turn with a short pause. Start still = V2 (neat hair, lantern on pier).
