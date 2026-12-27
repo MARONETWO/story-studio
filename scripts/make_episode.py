@@ -93,6 +93,9 @@ def video(n,ep,cast,s,brief,carry):
 def preflight():
     import shutil
     bad=[]
+    try:
+        import PIL
+    except ImportError: bad.append("missing python package pillow")
     for t in ("ffmpeg","ffprobe"):
         if not shutil.which(t): bad.append("missing tool "+t)
     ep=json.load(open("pipeline/episode1.json")); cast=json.load(open("pipeline/cast.json"))
