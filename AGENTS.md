@@ -74,3 +74,5 @@ Do NOT adapt folk tales, reels, TV, films or books. Write our OWN comedies aroun
 Publishing: see docs/PUBLISHING.md. NEVER upload without Mohammed's explicit yes naming the video and platform; always declare altered/synthetic content.
 
 ## Kids comedy series (Mohammed, 27 Dec 10:37): see series/LITTLE_GROWN_UPS.md. Main tools: Gemini + Veo. Scripts first; no spend without his yes naming the amount.
+
+## Main series now (Mohammed, 27 Dec 10:40): series/HARBOR_HOLLOW.md — The Last Light of Harbor Hollow, 30 daily episodes of 45-60 s, kids about 10, Western look. LITTLE_GROWN_UPS stays as a second, lighter series.
