@@ -4,7 +4,7 @@ Design notes: premium 3D animated family-film look; stylised kids, age-appropria
 ## Cast (frozen references: front, side, full-body, plus expression sheet; identical in every episode)
 SAFIA VALE, 10: honey-gold hair in a loose side braid, big bright sky-blue eyes, fair skin, slim straight nose, always in a mustard-yellow raincoat with a big collar and red boots. The brave leader; catchphrase "Let's light it up."
 RASHAD QUILL, 10: tousled auburn hair, green eyes, brass goggles on his forehead, green scarf, satchel of gadgets. The inventor; over-explains; catchphrase "Technically..."
-SANA VALE, 12, Safia's ELDER sister (renamed from Sana by Mohammed, 27 Dec 12:22): strawberry-blonde hair in a high ponytail, huge hazel eyes, carries a silver lunchbox everywhere, always hungry. The accidental hero and the funny one. Catchphrase "Is it food?" (look and age details are Claude's choice, Mohammed can change them)
+SANA VALE, 12, Safia's ELDER sister (renamed from Pip by Mohammed, 27 Dec 12:22): strawberry-blonde hair in a high ponytail, huge hazel eyes, carries a silver lunchbox everywhere, always hungry. The accidental hero and the funny one. Catchphrase "Is it food?" (look and age details are Claude's choice, Mohammed can change them)
 CAPTAIN BARNABY, about 65: big white beard, blue knit cap, forgetful and loud, loves his lost hat (it is always on his head).
 MR. CRISPIN VANE, about 50: the town's polished collector. Silver hair, long thin nose, long plum coat, silver-topped cane, silky voice. Wants the lighthouse lens for his private museum. Never violent; schemes and sulks. A silver button engraved with a V is his mark.
 Setting: Harbor Hollow, a foggy seaside harbour town with a tall striped lighthouse, a clock tower, a market, a cliff library and Vane's hilltop mansion.
@@ -22,7 +22,7 @@ Production note: record the narrator as ONE separate voice track (same voice eve
 Series promise line (end of every episode, narrator): "Come back tomorrow, Harbor Hollow is waiting."
 
 ## FASTER CAST ENTRY (replaces the later schedule below)
-Ep 1 Safia, Rashad, Sana, Captain Barnaby. Ep 2 Mr. Vane's shadow and the V button. Ep 3 MEI LIN joins. Ep 5 Vane on screen. Ep 6 AMARA joins. Ep 9 NEEL joins. Ep 12 TALA joins. By Ep 12 the full team of six is together, each with their own arc running through the next 18 episodes.
+Ep 1 Safia, Rashad, Sana, Captain Barnaby. Ep 2 Mr. Vane's shadow and the V button. Ep 3 MEI LIN joins. Ep 5 Vane on screen. Ep 6 AMARA joins. Ep 9 NEEL joins. Ep 12 TALA joins. By Ep 12 the full team of seven is together, each with their own arc running through the next 18 episodes.
 
 ## EPISODE 1 — "THE NIGHT THE LIGHT WENT OUT" (about 55 s, 10 shots x about 5.5 s, one action each; sharp version)
 Bulb moment: a shiny surface bounces light; a line of mirrors can carry light around fog and corners.
