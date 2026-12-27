@@ -48,13 +48,14 @@ def keyframes(n,ep,cast,s,brief):
         if not os.path.exists(p):
             kf.gen_image("Character reference sheet for an animated family film: %s. Show the same character three times side by side on a plain light grey background: front view, three-quarter view, side view, full body, neutral friendly expression, premium 3D animated feature-film look, soft natural muted colours."%cast["cast"][k],[],p)
     refs=[("REFERENCE of %s:"%k,"%s/refs/%s.png"%(st,k)) for k in s["characters"]]
-    stag="POV: %s. Size: %s. Camera: %s."%(s["pov"],s["shot_size"],s["camera"])
+    stag="POV: %s. Start framing: %s. End framing: %s. Camera: %s."%(s["pov"],s.get("cam_start",s["shot_size"]),s.get("cam_end",s["shot_size"]),s["camera"])
+    s=dict(s); s["shot_size_end"]=s.get("cam_end",s["shot_size"]); s["shot_size"]=s.get("cam_start",s["shot_size"])
     base=("%s %s Vertical 9:16 single frame, one picture only (not a collage, no panels, no text). Place and light: %s. Characters, exactly as in the reference pictures: %s. Point of view: %s. Shot size: %s. Story beat: %s. Mood track: %s. Emotion of the picture: %s; every element, colour and light serves that one feeling. Face acting: %s. No fire, no flames, no smoke.")%(
         c["style"],c["world"],s["place"]," ".join(cast["cast"][k]+"." for k in s["characters"]),s["pov"],s["shot_size"],s["beat"],s["mood_track"],s["emotion"],s["faces"])
     sp="%s/shot%d_start.png"%(st,n); prev="%s/shot%d_end.png"%(st,n-1)
     if s["chain"] and n>1 and os.path.exists(prev): open(sp,"wb").write(open(prev,"rb").read())
     else: kf.make("Shot %d START"%n,base+" This is the FIRST instant of the action, before anyone speaks. COUNCIL PLAN FOR THE START PICTURE: "+(brief.split("START_STATE")[1].split("END_STATE")[0][:700] if "START_STATE" in brief else ""),refs,sp,"start of shot %d: %s"%(n,s["action"]),s["emotion"],stag)
-    e=("%s Edit the first picture into the LAST instant of the same shot: same place, same camera, same size, same characters; only pose, gaze, faces and light change as the council plan says. COUNCIL PLAN FOR THE END PICTURE: %s")%(base,brief)
+    e=("%s Edit the first picture into the LAST instant of the same shot: same place, same characters; but the CAMERA HAS MOVED: the end picture is framed as: %s (camera move: %s). Light state: %s Distances: %s Pose, gaze and faces change as the council plan says; every face shows strong emotion. COUNCIL PLAN FOR THE END PICTURE: %s")%(base,s["shot_size_end"],s["camera"],s.get("light_state",""),s.get("distance",""),brief)
     kf.make("Shot %d END"%n,e,[("START PICTURE (keep everything the same except what the plan changes):",sp)]+refs,"%s/shot%d_end.png"%(st,n),"end of shot %d: %s"%(n,s["action"]),s["emotion"],stag)
 def video(n,ep,cast,s,brief,carry):
     st="store"; sp="%s/shot%d_start.png"%(st,n); epg="%s/shot%d_end.png"%(st,n); prevlast="%s/shot%d_last.png"%(st,n-1)

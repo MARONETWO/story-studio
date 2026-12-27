@@ -22,15 +22,21 @@ def sound_order(s):
     if '"' not in s["action"]: return "SOUND ORDER: only soft ambience (sea, wind); NO character speaks in this clip, the narrator speaks on a separate track."
     return ("SOUND ORDER: for the first %.1f seconds only soft ambience (sea, wind) is heard and NO character speaks, because the narrator is speaking on a separate track; the characters stand still, listening, lips closed. "
             "Then, from %.1f seconds, the characters speak their lines in turn. Sound never starts suddenly: ambience is already there at second 0 and fades smoothly.")%(ks,ks)
+def move_text(s):
+    if not s.get("cam_start"): return ""
+    return ("CAMERA MOVES (this is essential, the camera must visibly travel the whole shot): it starts framed as: %s. It ends framed as: %s. The move: %s. Waves, fog and background keep moving. DISTANCE: %s LIGHTHOUSE: %s "
+      "NARRATOR'S EYE: the picture shows literally what the narrator is saying or thinking: %s "
+      "FACE LAW: every face shows a strong clear emotion in EVERY frame, also while silent and after a line ends; the feeling stays on the face (fear, joy, worry, hope, sweat, a trembling lip, a smile); no face is ever neutral.")%(
+      s["cam_start"],s["cam_end"],s["cam_move"],s.get("distance") or "keep every distance true to the story.",s.get("light_state",""),s.get("keeper") or s["summary"])
 def build_prompt(ep,cast,n):
     s=ep["shots"][n-1]; c=cast["common"]
     chars=" ".join(cast["cast"][k]+"." for k in s["characters"])
     prev=ep["shots"][n-2]["summary"] if n>1 else "This is the first shot of the episode."
     return ("%s %s\nSHOT %d. Previous moment: %s\nPlace and light: %s.\nCharacters: %s\n"
       "STORY BEAT: %s. MOOD TRACK: %s.\nPoint of view: %s. Shot size: %s. Camera: %s.\nEMOTION OF THIS SHOT: %s. Everything in the frame, the light, the colour and every sound serves this one feeling.\n"
-      "Action and dialogue (speak each line in the voice given): %s\nVoices: %s\nFace acting: %s\nSound: %s.\n%s %s The clip is exactly %d seconds.") % (
+      "Action and dialogue (speak each line in the voice given): %s\nVoices: %s\nFace acting: %s\nSound: %s.\n%s %s %s The clip is exactly %d seconds.") % (
       c["style"],c["world"],n,prev,s["place"],chars,s["beat"],s["mood_track"],s["pov"],s["shot_size"],s["camera"],s["emotion"],s["action"],
-      "; ".join("%s speaks %s"%(k,cast["voices"][k]) for k in s["characters"]),s["faces"],s["sound"],sound_order(s),c["always"],s["seconds"])
+      "; ".join("%s speaks %s"%(k,cast["voices"][k]) for k in s["characters"]),s["faces"],s["sound"],sound_order(s),c["always"],move_text(s)+" ",s["seconds"])
 def last_frame(mp4,png):
     subprocess.run(["ffmpeg","-v","error","-sseof","-0.15","-i",mp4,"-frames:v","1","-y",png],check=True)
 def critic(mp4,prev_png,s):
@@ -62,7 +68,7 @@ def critic2(mp4,start_png,end_png,s):
        "3 every required action happens exactly as written (right character does it, right direction, e.g. pointing at the stated target, goggles where stated); "
        "4 bodies and heads are physically believable: no head turned backwards, no twisted neck or limbs, nothing upside down, mirrored or morphing; 5 eye-lines and pointing look at what the camera can see; "
        "6 faces and outfits stay identical through all frames; 7 light, colour grade and time of day match the previous shot (cold blue-grey dusk, no daylight); 8 faces show the right emotion; "
-       "9 no fire, smoke, floating lights or objects appearing and vanishing; 10 size of the children in the frame is steady. "
+       "9 no fire, smoke, floating lights or objects appearing and vanishing; 10 the CAMERA visibly moves from the START framing to the END framing as written, with no cut; 11 distances are true (the far boat stays tiny and far) and the lighthouse is dark exactly when it should be; 12 every face shows a clear emotion in every frame, also when silent, never neutral. "
        "Be strict: if unsure, FAIL. End with exactly one line: VERDICT: PASS or VERDICT: FAIL, then one line FIX: the exact corrections for the next try.")%(s["beat"],s["emotion"],s["action"],s["faces"],s["sound"])
     imgs=[start_png,end_png]+frames(mp4)
     out=[]; ok=True
