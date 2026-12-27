@@ -69,3 +69,6 @@ API test 2 result: Safia soft and clear, Rashad clear, waves present, foghorn fa
 Good: both voices clear, waves all through, lip sync good, boat with lantern believable, scale steady, still camera, faces match.
 Fix list (now in prompts/ep1_shot1_test.txt): (1) children talk TO EACH OTHER: Safia turns to Rashad while pointing at the boat, Rashad answers looking at her; (2) lighthouse lamp stays completely dark all clip; (3) much thicker fog; (4) the boat very far away, tiny, as in the story; (5) lighthouse keeps its red-and-white stripes (test 3 turned black and white). Foghorn level not commented on.
 Total spent on API tests: 3 x 0.56 USD = about 1.68 USD. Balance about 8.32 USD.
+
+## EMOTION LAW (Mohammed 27 Dec 14:06: "faces are emotionless")
+Every shot sheet carries an EMOTION line per character (what they feel, how the eyebrows, eyes, mouth and voice show it) and an expression change from line to line. Calm faces are allowed only when the scene is calm. Critics check: "does each face show the feeling the moment needs?" Test 3 faces were too neutral for a tense moment; fixed in the shot 1 prompt (Safia frightened and worried, Rashad alarmed then determined).
