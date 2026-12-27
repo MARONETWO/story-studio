@@ -9,6 +9,13 @@ CAPTAIN BARNABY, about 65: big white beard, blue knit cap, forgetful and loud, l
 MR. CRISPIN VANE, about 50: the town's polished collector. Silver hair, long thin nose, long plum coat, silver-topped cane, silky voice. Wants the lighthouse lens for his private museum. Never violent; schemes and sulks. A silver button engraved with a V is his mark.
 Setting: Harbor Hollow, a foggy seaside harbour town with a tall striped lighthouse, a clock tower, a market, a cliff library and Vane's hilltop mansion.
 Rules: good wins over evil; every episode has one real "bulb moment" (a true everyday idea), a comedy twist and a cliffhanger; at least 5 laughs; kid-safe, no danger copied by kids, no medical/legal/money advice; made for kids = yes; AI/synthetic declaration = yes.
+## VOICE CARD (Mohammed, 27 Dec 12:24; frozen text pasted into EVERY Veo prompt)
+SAFIA: very soft, gentle, sweet, higher-pitched girl of 10, classic old-fashioned British (storybook) accent, calm, never harsh or loud.
+RASHAD: boy of 10, quick, clear, slightly lower than Safia, classic old-fashioned British (storybook) accent.
+SANA: girl of 12, warm, lively, a little lower than Safia, classic old-fashioned British (storybook) accent.
+THE KEEPER (narrator): warm deep older man, calm British storyteller voice.
+Others (Barnaby, Vane, Mei Lin, Amara, Neel, Tala): decided when they join, each clearly different from the others.
+
 ## SEASON 1 OUTLINE (30 episodes, five arcs)
 ARC 1 — WHO TOOK THE LIGHT? (1-6)
 1 The Night the Light Went Out (mirror relay brings Captain Barnaby home; the lens is gone). 2 The Button Clue (the V button leads to the tailor shop; a tape-measure chase). 3 The Collector's Party (the kids sneak into Vane's mansion in a catering cart; Sana eats the museum cake). 4 What Was Under the Cake (a map piece; Rashad's gadget goes wrong). 5 The Library Ladder Chase (a rolling-ladder escape; a hidden note). 6 Three Pieces (the lens was split in three, hidden around town; Vane's laugh is heard).
