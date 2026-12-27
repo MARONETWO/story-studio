@@ -31,6 +31,9 @@ jobs:
           python3 - <<'PY'
           import sys; sys.path.insert(0,"scripts")
           import finish_episode as f
+          for m in ("say","plain","quote"):
+              f.tts("In the town of Harbor Hollow, one light kept every boat safe.","store/t_%s.wav"%m,mode=m)
+              print("::notice title=TTS mode %s::%.1f seconds for a 12-word line"%(m,f.dur("store/t_%s.wav"%m)))
           f.main(src="store/episode1_raw.mp4",dst="store/test_final.mp4",only=[1])
           import subprocess
           print("::notice title=ffprobe::"+subprocess.check_output(["ffprobe","-v","error","-show_entries","stream=codec_type,duration","-of","csv=p=0","store/test_final.mp4"]).decode().replace("\n"," | "))
