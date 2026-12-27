@@ -1,12 +1,12 @@
 name: veo-test
-# Manual only. ONE Veo clip (8 s, 720p, about $0.40). Run with check_only=yes first for a free model check.
+# Manual only. ONE Veo clip (8 s, 720p, about $0.40). Default no = make the one clip (the script stops before spending if the model is missing).
 on:
   workflow_dispatch:
     inputs:
       check_only:
         description: "yes = free check only, no clip"
         required: true
-        default: "yes"
+        default: "no"
 permissions:
   contents: write
 jobs:
