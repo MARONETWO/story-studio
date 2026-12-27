@@ -1,5 +1,4 @@
-ceiling=5.50
+ceiling=4.50
 dry_run=no
 first=1
 last=10
-redo=1,2,3,4,5,6,7,8,9,10
