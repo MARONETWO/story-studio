@@ -58,3 +58,9 @@ Next: test 2 with Safia speaking, louder named ambience ("clearly audible"), the
 ## STAGING LAW (Mohammed 27 Dec 13:57, after API test 2)
 Every shot must have ONE clear camera position and a believable geography. Characters look and point toward what the camera can see in that direction; they never point behind themselves while facing the lens unless the shot is meant as a direct address. Every light has a visible source (boat bow, pole, hook, hand, window); no floating lights. Write the shot as: where the camera stands, what is left/right/ahead, where each prop is. Critics check this at the script stage and on every start still and clip: "eye-lines, light sources and geography physically believable?"
 API test 2 result: Safia soft and clear, Rashad clear, waves present, foghorn faint; faults were my staging (lantern floating in air, kids pointing backwards while facing camera).
+
+## POINT OF VIEW AND SCALE LAW (Mohammed 27 Dec 13:59)
+1. Every shot is told from one stated point of view: either the Keeper/quiet observer standing in the scene, or a named character's eyes. The shot sheet says whose view it is; the viewer sees and hears what that person would.
+2. Face and body size stay in the same proportion to the scene in every shot of a scene. We fix a shot size per scene (for example medium-wide: whole body visible, about one third of frame height). No sudden big faces.
+3. If the size must change, the camera movement must be written and visible (slow push-in, pull-back), never a jump. Default: camera still.
+4. Critics check scale, point of view and camera movement on each start still and clip.
