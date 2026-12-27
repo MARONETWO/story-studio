@@ -20,9 +20,9 @@ def build_prompt(ep,cast,n):
     chars=" ".join(cast["cast"][k]+"." for k in s["characters"])
     prev=ep["shots"][n-2]["summary"] if n>1 else "This is the first shot of the episode."
     return ("%s %s\nSHOT %d. Previous moment: %s\nPlace and light: %s.\nCharacters: %s\n"
-      "Point of view: %s. Shot size: %s. Camera: %s.\nEMOTION OF THIS SHOT: %s. Everything in the frame, the light, the colour and every sound serves this one feeling.\n"
+      "STORY BEAT: %s. MOOD TRACK: %s.\nPoint of view: %s. Shot size: %s. Camera: %s.\nEMOTION OF THIS SHOT: %s. Everything in the frame, the light, the colour and every sound serves this one feeling.\n"
       "Action and dialogue (speak each line in the voice given): %s\nVoices: %s\nFace acting: %s\nSound: %s.\n%s The clip is exactly %d seconds.") % (
-      c["style"],c["world"],n,prev,s["place"],chars,s["pov"],s["shot_size"],s["camera"],s["emotion"],s["action"],
+      c["style"],c["world"],n,prev,s["place"],chars,s["beat"],s["mood_track"],s["pov"],s["shot_size"],s["camera"],s["emotion"],s["action"],
       "; ".join("%s speaks %s"%(k,cast["voices"][k]) for k in s["characters"]),s["faces"],s["sound"],c["always"],s["seconds"])
 def last_frame(mp4,png):
     subprocess.run(["ffmpeg","-v","error","-sseof","-0.15","-i",mp4,"-frames:v","1","-y",png],check=True)

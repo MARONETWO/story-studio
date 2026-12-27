@@ -92,8 +92,8 @@ def main():
         note("Reference sheet",k+" made")
     refs=[("REFERENCE of %s:"%k,"%s/refs/%s.png"%(st,k)) for k in s["characters"]]
     stag="POV: %s. Size: %s. Camera: %s."%(s["pov"],s["shot_size"],s["camera"])
-    base=("%s %s Vertical 9:16 single frame, one picture only (not a collage, no panels, no text). Place and light: %s. Characters, exactly as in the reference pictures: %s. Point of view: %s. Shot size: %s. Emotion of the picture: %s; every element, colour and light serves that one feeling. Face acting: %s. No fire, no flames, no smoke.")%(
-        c["style"],c["world"],s["place"]," ".join(cast["cast"][k]+"." for k in s["characters"]),s["pov"],s["shot_size"],s["emotion"],s["faces"])
+    base=("%s %s Vertical 9:16 single frame, one picture only (not a collage, no panels, no text). Place and light: %s. Characters, exactly as in the reference pictures: %s. Point of view: %s. Shot size: %s. Story beat: %s. Mood track: %s. Emotion of the picture: %s; every element, colour and light serves that one feeling. Face acting: %s. No fire, no flames, no smoke.")%(
+        c["style"],c["world"],s["place"]," ".join(cast["cast"][k]+"." for k in s["characters"]),s["pov"],s["shot_size"],s["beat"],s["mood_track"],s["emotion"],s["faces"])
     sp="%s/shot%d_start.png"%(st,n)
     if chained:
         open(sp,"wb").write(open(prev_end,"rb").read()); note("Start picture","copied from the end of shot %d"%(n-1))

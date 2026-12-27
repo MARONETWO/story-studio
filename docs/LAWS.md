@@ -1,0 +1,25 @@
+# LAWS OF STORY STUDIO (all of Mohammed's standing rules, condensed; the council and every critic read ALL of this)
+
+## 1. Continuity (nothing may break)
+Same faces, hair, clothes, props, place, geography, light, colour, time of day, music, speech and voice for every character, story thread and idea, shot to shot. Each shot starts from the previous shot's end picture and carries a short summary of the previous scene. Frozen character reference sheets are attached to every picture. Props keep the same size, shape, colour and place in every shot (nothing appears, vanishes or floats). Same voices, same look "no matter what".
+
+## 2. Staging and point of view
+One clear camera position per shot and a believable geography. Every shot is told from ONE stated point of view (the Keeper/quiet observer or a named character's eyes): we see and hear what that person would. Characters look and point toward what the camera can see; they talk TO each other. Every light has a visible source. Face and body size stay in proportion to the scene across the shots of a scene; a size change needs a written, visible camera move; default camera still.
+
+## 3. Beats (story structure)
+The story is built from beats and each shot is one beat. Order: ordinary life/hook, the wrong, challenge, bigger challenge, twists, win or false victory, all is lost, help, climax, happy ending. The MOOD CHANGES at every beat (calm, tense, wonder, funny, urgent) and light, colour palette, music and sound change with it. Each shot has a mood-track line: emotion, light, colour palette, music (one or two instruments), location. A shot that does not push the story forward is cut. Every episode: a hook in the first 3 seconds, one central question posed early and a turn that moves it, one real laugh release after tension, a BULB MOMENT (a useful insight that enriches the viewer), and a mini-cliffhanger at the end with the promise line. Stakes are relatable to ordinary people (home, friends, light, work, a promise). Good beats evil; uplifting; the feeling is carried from beat to beat and sewn together.
+
+## 4. Emotion
+Faces always show real emotion that fits the moment and change from line to line. ONE feeling per shot, named in the shot sheet; everything serves it: faces, body language, props, background, any animal, weather, fog, colour grade, light, camera speed, music, foley, ambience, voice tone, pauses. Nothing may pull against it. The emotion at the end of a shot flows into the next shot.
+
+## 5. Realism and look
+Premium 3D animated family-film look, natural muted believable colours (never a golden or orange glow), expressive real faces. Everything true to scale and to its place; nothing out of geography. Animals and birds kept to the minimum, only if the story needs them, each with its own frozen reference. No collage, no panels, no text in pictures. No fire, flames, smoke or sparks unless the story needs it and it is shown with its sound.
+
+## 6. Sound
+Each character has a distinct voice (male voices on male faces, female on female), every speaker clearly audible and clearly different, speaking in turn with short pauses, lips matching. Natural foley and ambience at a clear medium level (waves, foghorn, wind, creaks), no hiss or strange noises. Music is one or two instruments, very low under dialogue, rising slightly in gaps and between shots, one continuous track for the episode. The Keeper narrator is a separate voice track laid over the clips (warm deep British storyteller), never inside the clips.
+
+## 7. Series rules
+Harbor Hollow cast and voices as in series/HARBOR_HOLLOW.md (Safia soft high British, Rashad lower husky British, Sana warm lively British, Keeper warm deep). Characters of all races join one by one with their own arcs. Original characters only; never copy an existing character or name a studio. No real people or brands. No medical, legal or financial advice from characters. Kids content. One story at a time. Altered/synthetic box ticked on every upload; the Keeper recap line from Episode 2 and the promise line "Come back tomorrow, Harbor Hollow is waiting." at the end.
+
+## 8. How decisions are made
+The council (Gemini and ChatGPT) plans each shot's first and last picture from the whole story and the timeline; both critics check every picture and every clip as PASS/FAIL with fixes; evidence decides if they disagree; up to 3 tries, then the best try is kept and flagged. Fully automatic; Mohammed sees the story and the final audio-video. Money: a hard ceiling per run; no paid run without his typed ceiling; no auto-reload.

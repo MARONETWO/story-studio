@@ -29,11 +29,11 @@ def council(n,ep,cast,ledger):
     s=ep["shots"][n-1]; nxt=ep["shots"][n] if n<len(ep["shots"]) else None
     story="\n".join("Shot %d (%d s): %s"%(x["n"],x["seconds"],x["summary"]) for x in ep["shots"])
     ctx=("SERIES BIBLE:\n%s\n\nLAWS:\n%s\n\nWHOLE EPISODE:\n%s\n\nCONTINUITY LEDGER SO FAR:\n%s\n\nCURRENT SHOT %d:\n%s\n\nNEXT SHOT:\n%s\n")%(
-        read("series/HARBOR_HOLLOW.md",7000),read("docs/CONTINUITY.md",9000),story,json.dumps(ledger)[:3000],n,json.dumps(s),json.dumps(nxt) if nxt else "none (last shot)")
+        read("series/HARBOR_HOLLOW.md",7000),read("docs/LAWS.md",12000),story,json.dumps(ledger)[:3000],n,json.dumps(s),json.dumps(nxt) if nxt else "none (last shot)")
     ask=ctx+("\nYou are on the director council of a children's animated serial. Think about the WHOLE shot and the story so far: colour and light, size and framing, point of view, geography, props (what is new, what is gone, where each is), "
       "which characters are present, their faces and emotions, background, sound, music mood and the feeling to carry into the next shot. Plan the LAST INSTANT of the current shot (the END picture). "
       "Also use the TIMELINE: this shot runs from %d s to %d s of the %d s episode, so the mood, light and fog must sit correctly on the story curve. Reply in plain text with these headed lines: START_STATE (only needed if this shot does NOT continue from the previous shot's end picture: 2-4 sentences, exact first instant), END_STATE (2-4 sentences: exact pose, gaze, faces, props, light, fog, background at the last instant), "
-      "PROPS_AND_PLACE (list what exists in the scene now and where), EMOTION_CARRY (the feeling at the end that flows into the next shot), MUSIC_MOOD (one line), RISKS (continuity dangers to avoid).")%(sum(x["seconds"] for x in ep["shots"][:n-1]),sum(x["seconds"] for x in ep["shots"][:n]),sum(x["seconds"] for x in ep["shots"]))
+      "PROPS_AND_PLACE (list what exists in the scene now and where), EMOTION_CARRY (the feeling at the end that flows into the next shot), MUSIC_MOOD (one line, following the beat's mood track), BEAT_CHECK (does this shot do its beat's job and change the mood from the previous beat?), RISKS (continuity dangers to avoid).")%(sum(x["seconds"] for x in ep["shots"][:n-1]),sum(x["seconds"] for x in ep["shots"][:n]),sum(x["seconds"] for x in ep["shots"]))
     a=gtext(ask); b=otext(ask)
     merged=gtext(ctx+"\nTwo council members wrote plans for the END picture.\nPLAN A:\n%s\n\nPLAN B:\n%s\n\nMerge them into ONE final plan with the same headed lines (START_STATE, END_STATE, PROPS_AND_PLACE, EMOTION_CARRY, MUSIC_MOOD, RISKS). Where they disagree choose what protects continuity and the one feeling of the shot."%(a,b))
     vote=otext(ctx+"\nFINAL PLAN:\n%s\n\nReply AGREE if it is right, or OBJECT: followed by the exact corrections."%merged)
@@ -49,8 +49,8 @@ def keyframes(n,ep,cast,s,brief):
             kf.gen_image("Character reference sheet for an animated family film: %s. Show the same character three times side by side on a plain light grey background: front view, three-quarter view, side view, full body, neutral friendly expression, premium 3D animated feature-film look, soft natural muted colours."%cast["cast"][k],[],p)
     refs=[("REFERENCE of %s:"%k,"%s/refs/%s.png"%(st,k)) for k in s["characters"]]
     stag="POV: %s. Size: %s. Camera: %s."%(s["pov"],s["shot_size"],s["camera"])
-    base=("%s %s Vertical 9:16 single frame, one picture only (not a collage, no panels, no text). Place and light: %s. Characters, exactly as in the reference pictures: %s. Point of view: %s. Shot size: %s. Emotion of the picture: %s; every element, colour and light serves that one feeling. Face acting: %s. No fire, no flames, no smoke.")%(
-        c["style"],c["world"],s["place"]," ".join(cast["cast"][k]+"." for k in s["characters"]),s["pov"],s["shot_size"],s["emotion"],s["faces"])
+    base=("%s %s Vertical 9:16 single frame, one picture only (not a collage, no panels, no text). Place and light: %s. Characters, exactly as in the reference pictures: %s. Point of view: %s. Shot size: %s. Story beat: %s. Mood track: %s. Emotion of the picture: %s; every element, colour and light serves that one feeling. Face acting: %s. No fire, no flames, no smoke.")%(
+        c["style"],c["world"],s["place"]," ".join(cast["cast"][k]+"." for k in s["characters"]),s["pov"],s["shot_size"],s["beat"],s["mood_track"],s["emotion"],s["faces"])
     sp="%s/shot%d_start.png"%(st,n); prev="%s/shot%d_end.png"%(st,n-1)
     if s["chain"] and n>1 and os.path.exists(prev): open(sp,"wb").write(open(prev,"rb").read())
     else: kf.make("Shot %d START"%n,base+" This is the FIRST instant of the action, before anyone speaks. COUNCIL PLAN FOR THE START PICTURE: "+(brief.split("START_STATE")[1].split("END_STATE")[0][:700] if "START_STATE" in brief else ""),refs,sp,"start of shot %d: %s"%(n,s["action"]),s["emotion"],stag)

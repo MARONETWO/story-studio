@@ -19,7 +19,9 @@
    "faces": "Sana: innocent, hopeful, hungry, then cheerfully unashamed. Rashad: patient, amused, slightly exasperated, a small smile.",
    "sound": "gentle waves lapping the pier, soft wind, faint distant foghorn, creaking boards, medium-loud natural level under the voices",
    "summary": "Dusk at the harbour. Sana asked if the lighthouse is food; Rashad told her it is a lighthouse; she said then she is hungry.",
-   "keeper": "In the town of Harbor Hollow, one light kept every boat safe."
+   "keeper": "In the town of Harbor Hollow, one light kept every boat safe.",
+   "beat": "ordinary life and hook",
+   "mood_track": "emotion: calm with a gentle tease; light and palette: blue-hour dusk, soft cool light, gentle blue-grey and warm lantern accents; music: soft solo accordion, barely there (mix later); location: wooden pier at blue-hour dusk, the red-and-white lighthouse on the left with its"
   },
   {
    "n": 2,
@@ -38,7 +40,9 @@
    "faces": "Sana: eyes wide, mouth open in shock. Rashad: eyebrows raised, alarmed.",
    "sound": "the low foghorn moans once, waves, wind rising slightly, a tense creak",
    "summary": "The lighthouse beam flickered and died; the children stared up, alarmed.",
-   "keeper": "Then, one foggy night, the light went out."
+   "keeper": "Then, one foggy night, the light went out.",
+   "beat": "the wrong",
+   "mood_track": "emotion: sudden unease; light and palette: cold blue, light draining away; music: music thins to a low sustained note; location: same pier and lighthouse; the sweeping beam flickers twice and dies, the lamp go"
   },
   {
    "n": 3,
@@ -57,7 +61,9 @@
    "faces": "Safia: frightened and worried for the lost sailor, wide shining eyes, raised worried eyebrows, trembling lip. Rashad: alarmed then determined, eyebrows pulled together, tense jaw, a sharp thinking look as an idea forms. Expressions change visibly line to line.",
    "sound": "ocean waves lapping the pier all the way through, one loud deep long foghorn at the start and another at the end, lonely wind, tense creaking, a faint far shout \"Ahoy!\" from the boat",
    "summary": "Fog thick, lighthouse dark. Safia pointed out a tiny lantern far out at sea: a boat lost in the fog. Rashad said they need a light he can see.",
-   "keeper": ""
+   "keeper": "",
+   "beat": "the challenge",
+   "mood_track": "emotion: anxious worry with a spark of hope; light and palette: deep blue-grey, thick fog, one tiny warm lantern; music: low sparse cello, lonely; location: same pier at deep blue dusk, very thick heavy fog hides the far water, the light"
   },
   {
    "n": 4,
@@ -77,7 +83,9 @@
    "faces": "Rashad: excited, focused, eyes bright behind the goggles. Sana: curious then proud. Safia: hopeful, watching them.",
    "sound": "waves, foghorn far away, wind, a small bright metallic clink as the lunchbox lid opens",
    "summary": "Rashad pulled his goggles down and said the lantern light must be bounced; Sana's shiny lunchbox lid became the idea; Rashad called Sana a genius.",
-   "keeper": ""
+   "keeper": "",
+   "beat": "the idea",
+   "mood_track": "emotion: tense hope: an idea is born; light and palette: cool blue with bright metal glints; music: quiet curious plucked strings, rising a little; location: same pier, same thick fog, same dark lighthouse, far tiny lantern still glimmeri"
   },
   {
    "n": 5,
@@ -97,7 +105,9 @@
    "faces": "Safia: brave, set jaw, eyes shining. Rashad and Sana: tense, watching with hope.",
    "sound": "waves, wind, the soft scratch of a match, a warm glow starting",
    "summary": "Three mirrors tied to pier posts; Safia lit the lantern and said let's light it up.",
-   "keeper": ""
+   "keeper": "",
+   "beat": "the plan in action",
+   "mood_track": "emotion: determined hope; light and palette: cool dusk with a warm glow starting; music: plucked strings steadier, slow heartbeat rhythm; location: same pier in the fog; a small hand mirror, Rashad's goggles and Sana's lunchbox "
   },
   {
    "n": 6,
@@ -117,7 +127,9 @@
    "faces": "All three: mouths open, eyes wide and glowing with wonder, then a smile.",
    "sound": "a rising shimmering chime of light only as a natural sound, waves, soft wind, a gentle sigh from the children",
    "summary": "The light bounced mirror to mirror across the fog and made a bright path.",
-   "keeper": "Remember this: shiny things bounce light, and a line of mirrors can carry it round corners."
+   "keeper": "Remember this: shiny things bounce light, and a line of mirrors can carry it round corners.",
+   "beat": "the win and bulb moment",
+   "mood_track": "emotion: wonder and relief; light and palette: golden light path against blue fog; music: soft swelling accordion and strings, warm; location: the lantern light bounces from mirror to mirror along the posts, making one brig"
   },
   {
    "n": 7,
@@ -138,7 +150,9 @@
    "faces": "Barnaby: proud, bluster, then comically surprised. Sana: dry and amused. Safia and Rashad: relieved smiles.",
    "sound": "waves, wood bump of the boat on the pier, relaxed wind, a warm foghorn",
    "summary": "Captain Barnaby arrived safely and said he was only looking for his hat; Sana said it was on his head.",
-   "keeper": ""
+   "keeper": "",
+   "beat": "comic relief",
+   "mood_track": "emotion: warm relief turning to laughter; light and palette: thinner fog, softer warm light; music: light playful accordion; location: the same pier; the small fishing boat has come close along the light path and bu"
   },
   {
    "n": 8,
@@ -158,7 +172,9 @@
    "faces": "Safia: fierce and focused. Rashad: puffing, worried. Sana: determined with her lunchbox bouncing.",
    "sound": "fast echoing footsteps on iron stairs, heavy breathing, a hollow draught",
    "summary": "The children raced up the lighthouse stairs.",
-   "keeper": ""
+   "keeper": "",
+   "beat": "the bigger challenge",
+   "mood_track": "emotion: urgent suspense; light and palette: dim blue stairwell, brick and iron; music: fast low strings, tense; location: inside the lighthouse tower, a long spiral stair of old iron and brick, dim blue"
   },
   {
    "n": 9,
@@ -178,7 +194,9 @@
    "faces": "Safia and Rashad: stunned, staring. Sana: curious, then comic pain.",
    "sound": "echoing empty room, wind through a gap, a small tiny clink of the button",
    "summary": "The lens was stolen from the lamp room; Sana found a silver button and bit it.",
-   "keeper": ""
+   "keeper": "",
+   "beat": "the twist",
+   "mood_track": "emotion: shock and mystery, then a funny release; light and palette: cold blue lamp room, empty brass frame; music: music drops out, one hollow note; location: the lamp room at the top: an empty brass frame where the giant glass lens should"
   },
   {
    "n": 10,
@@ -198,7 +216,9 @@
    "faces": "Safia: serious, brave, narrowed eyes. Rashad and Sana: worried but resolved.",
    "sound": "faint car engine far below, wind, a low hollow hum",
    "summary": "The button has a V on it; headlights drove away into the fog.",
-   "keeper": "Someone had taken Harbor Hollow's light. And the children meant to get it back. Come back tomorrow, Harbor Hollow is waiting."
+   "keeper": "Someone had taken Harbor Hollow's light. And the children meant to get it back. Come back tomorrow, Harbor Hollow is waiting.",
+   "beat": "the mini-cliffhanger and promise",
+   "mood_track": "emotion: quiet determination, a mystery ahead; light and palette: cold blue night with distant car lights; music: low sustained cello, unresolved; location: same lamp room; Safia holds the small silver button engraved with the letter V; "
   }
  ]
 }
