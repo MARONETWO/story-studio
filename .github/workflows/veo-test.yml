@@ -1,5 +1,5 @@
 name: veo-test
-# Manual only. ONE Veo clip (8 s, 720p, about $0.40). Default no = make the one clip (the script stops before spending if the model is missing).
+# Manual only. ONE Omni clip (8 s, 720p, about $0.56). Default no = make the one clip (the script stops before spending if the model is missing).
 on:
   workflow_dispatch:
     inputs:

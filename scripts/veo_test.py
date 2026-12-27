@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""ONE paid Veo test clip. Hard limits: exactly one generation call, 8 s, 720p, 9:16 (about $0.40).
+"""ONE paid Gemini Omni 1.2 Flash test clip (Veo is gone from the API). Exactly one call, 8 s, 720p, 9:16 (about $0.56).
 Step 1 (free): list models, check the Lite model exists. If not, stop BEFORE spending.
 Prints ::notice/::error annotations so Claude can read the result."""
 import base64, json, os, sys, time, traceback, urllib.request, urllib.error
 B="https://generativelanguage.googleapis.com/v1beta"
 K=os.environ["GEMINI_API_KEY"]
-MODEL=os.environ.get("VEO_MODEL","veo-3.1-lite-generate-preview")
+MODEL=os.environ.get("VEO_MODEL","gemini-omni-1.2-flash")
 def call(url,body=None,raw=False,timeout=120):
     h={"x-goog-api-key":K,"Content-Type":"application/json"}
     r=urllib.request.Request(url,data=json.dumps(body).encode() if body is not None else None,headers=h)
@@ -30,34 +30,24 @@ def main():
     if os.environ.get("CHECK_ONLY")=="1":
         note("Check only","model found, no clip made, nothing charged"); return
     prompt=open("prompts/ep1_shot1_test.txt",encoding="utf-8").read().strip()
-    body={"instances":[{"prompt":prompt}],
-          "parameters":{"aspectRatio":"9:16","resolution":"720p","durationSeconds":8}}
-    op=call("%s/models/%s:predictLongRunning"%(B,MODEL),body)
-    name=op["name"]; note("Started (the ONLY paid call)",name)
+    body={"model":MODEL,"input":prompt,"store":False,
+          "response_format":{"type":"video","aspect_ratio":"9:16","resolution":"720p","duration":"8s"}}
     t0=time.time()
-    while True:
-        time.sleep(10)
-        o=call("%s/%s"%(B,name))
-        if o.get("done"): break
-        if time.time()-t0>900:
-            print("::error title=Timeout::still running after 15 min, stopping. Check billing page."); sys.exit(1)
-    if "error" in o:
-        print("::error title=Veo error::"+json.dumps(o["error"])[:600]); sys.exit(1)
-    resp=o.get("response",{})
-    note("Raw response keys",json.dumps(resp)[:500])
-    uri=None
-    try: uri=resp["generateVideoResponse"]["generatedSamples"][0]["video"]["uri"]
-    except Exception: pass
-    if not uri:
-        try: uri=resp["generatedVideos"][0]["video"]["uri"]
-        except Exception: pass
-    if not uri:
-        r=resp.get("generateVideoResponse",{})
-        print("::error title=No video in response::"+json.dumps(r)[:600]); sys.exit(1)
-    data=call(uri,raw=True,timeout=300)
+    note("Sending the ONLY paid call",MODEL+" 8s 720p 9:16")
+    d=call("%s/interactions"%B,body,timeout=900)
+    note("Status",str(d.get("status"))+" in %d s"%(time.time()-t0))
+    data=None; uri=None
+    for st in d.get("steps",[]):
+        for c in st.get("content",[]) or []:
+            if c.get("type")=="video":
+                data=c.get("data"); uri=c.get("uri")
     os.makedirs("out",exist_ok=True)
-    open("out/ep1_shot1_test.mp4","wb").write(data)
-    note("Done","saved out/ep1_shot1_test.mp4, %d bytes, took %d s"%(len(data),time.time()-t0))
+    if data: raw=base64.b64decode(data)
+    elif uri: raw=call(uri,raw=True,timeout=300)
+    else:
+        print("::error title=No video in response::"+json.dumps(d)[:700]); sys.exit(1)
+    open("out/ep1_shot1_test.mp4","wb").write(raw)
+    note("Done","saved out/ep1_shot1_test.mp4, %d bytes, usage=%s"%(len(raw),json.dumps(d.get("usage",{}))[:300]))
 try: main()
 except SystemExit: raise
 except Exception: print("::error title=Script crash::"+traceback.format_exc()[-800:].replace("\n"," | ")); sys.exit(1)
