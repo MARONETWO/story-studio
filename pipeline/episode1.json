@@ -47,7 +47,7 @@
   {
    "n": 3,
    "seconds": 8,
-   "chain": false,
+   "chain": true,
    "pov": "the Keeper's eye: the narrator's own view, a gentle unseen observer a few steps behind the children (inside the lighthouse he follows them up); we see what he sees.  the open sea ahead",
    "shot_size": "medium-wide, whole bodies visible, children fill about 45 percent of the frame height",
    "camera": "completely still",
@@ -146,7 +146,7 @@
     "SAFIA",
     "RASHAD"
    ],
-   "action": "Captain Barnaby climbs from the boat onto the pier and says loudly: \"Lost? Never. I was only looking for my hat.\" Sana points at his head and says: \"It's on your head.\" Barnaby feels his cap and says: \"...Found it!\"",
+   "action": "Captain Barnaby climbs from the boat onto the pier and says loudly: \"Lost? Never. I was only looking for my hat.\" Sana points at his head and says: \"It's on your head.\" Barnaby feels his cap and says: \"...Found it!\" In the last second the three children turn together and run toward the open lighthouse door beside them.",
    "faces": "Barnaby: proud, bluster, then comically surprised. Sana: dry and amused. Safia and Rashad: relieved smiles.",
    "sound": "waves, wood bump of the boat on the pier, relaxed wind, a warm foghorn",
    "summary": "Captain Barnaby arrived safely and said he was only looking for his hat; Sana said it was on his head.",
@@ -157,12 +157,12 @@
   {
    "n": 8,
    "seconds": 4,
-   "chain": false,
+   "chain": true,
    "pov": "the Keeper's eye: the narrator's own view, a gentle unseen observer a few steps behind the children (inside the lighthouse he follows them up); we see what he sees. quiet observer at the bottom of a spiral stair looking up",
    "shot_size": "medium-wide, children small in the frame",
    "camera": "completely still",
    "emotion": "urgent suspense",
-   "place": "inside the lighthouse tower, a long spiral stair of old iron and brick, dim blue light",
+   "place": "starting at the open lighthouse door at the foot of the tower, then up the long spiral stair of old iron and brick, dim blue light; the shot ends at the top step just before the lamp-room doorway",
    "characters": [
     "SAFIA",
     "RASHAD",
@@ -179,12 +179,12 @@
   {
    "n": 9,
    "seconds": 5,
-   "chain": false,
+   "chain": true,
    "pov": "the Keeper's eye: the narrator's own view, a gentle unseen observer a few steps behind the children (inside the lighthouse he follows them up); we see what he sees. quiet observer inside the lamp room",
    "shot_size": "medium-wide, whole bodies visible",
    "camera": "completely still",
    "emotion": "shock and mystery, then a funny release",
-   "place": "the lamp room at the top: an empty brass frame where the giant glass lens should be, cold blue light through the windows, no fire, no smoke",
+   "place": "the lamp room at the top, entered through the doorway from the stair: an empty brass frame where the giant glass lens should be, cold blue light through the windows, no fire, no smoke",
    "characters": [
     "SANA",
     "SAFIA",
