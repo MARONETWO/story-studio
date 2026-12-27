@@ -1,0 +1,23 @@
+name: chatgpt-critic
+# Push to .github/chatgpt-request.txt (or Run workflow) to ask ChatGPT. Text only for now. Cost: cents, capped by the key's $10 limit.
+on:
+  push:
+    paths: [".github/chatgpt-request.txt"]
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "What ChatGPT should check"
+        required: true
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask ChatGPT
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          IN: ${{ github.event.inputs.request }}
+        run: |
+          if [ -n "$IN" ]; then R="$IN"; else R="$(cat .github/chatgpt-request.txt)"; fi
+          python3 scripts/chatgpt_critic.py "$R"
