@@ -3,7 +3,7 @@
 For each shot: (1) COUNCIL (Gemini + ChatGPT) plans the END state of the shot from the whole story: colour, props, characters, geography, light, music mood, emotion carried to the next shot;
 (2) START + END pictures (Nano Banana 3), each checked by both critics and corrected up to 3 tries; (3) video from START to END (Gemini Omni 1.2 Flash), checked by the Gemini critic, up to 3 tries;
 (4) the END picture becomes the next START. Then all shots are joined. Hard money ceiling CEILING_USD: the run stops cleanly when the next step would exceed it. Everything is saved in store/ (branch ep1-clips)."""
-import base64, json, os, sys, time, traceback
+import base64, json, os, sys, time, traceback, urllib.request
 sys.path.insert(0,"scripts")
 import make_keyframes as kf
 import make_shot as ms
@@ -80,12 +80,37 @@ def video(n,ep,cast,s,brief,carry):
         if "VERDICT: PASS" in txt.upper().replace("**",""): return True,res
         fix=" PROBLEMS FOUND IN THE LAST TRY, FIX THEM: "+txt[:700]
     return False,res
+
+def preflight():
+    import shutil
+    bad=[]
+    for t in ("ffmpeg","ffprobe"):
+        if not shutil.which(t): bad.append("missing tool "+t)
+    ep=json.load(open("pipeline/episode1.json")); cast=json.load(open("pipeline/cast.json"))
+    for sh in ep["shots"]:
+        try:
+            ms.build_prompt(ep,cast,sh["n"])
+            for k in sh["characters"]: cast["cast"][k]; cast["voices"][k]
+            for f in ("beat","mood_track","pov","shot_size","emotion","faces","sound","action","place","summary"): sh[f]
+        except Exception as e: bad.append("shot %d sheet: %r"%(sh["n"],e))
+    try:
+        r=urllib.request.Request(kf.B+"/models?pageSize=300",headers={"x-goog-api-key":kf.GK})
+        names=[m["name"].split("/")[-1] for m in json.load(urllib.request.urlopen(r,timeout=60)).get("models",[])]
+        for m in (kf.IMG,kf.GCRIT,ms.MODEL,os.environ.get("TTS_MODEL","gemini-3.8-flash-tts")):
+            if m not in names: bad.append("model not visible: "+m)
+    except Exception as e: bad.append("model list failed: %r"%e)
+    if not kf.OK: bad.append("OPENAI_API_KEY missing")
+    if not os.path.exists("docs/LAWS.md"): bad.append("docs/LAWS.md missing")
+    if bad: kf.err("PREFLIGHT FAILED, nothing was charged"," ; ".join(bad))
+    kf.note("Preflight","all free checks passed: tools, models, keys, all 10 shot sheets")
+
 def main():
     ceiling=float(os.environ.get("CEILING_USD","0") or 0); a=int(os.environ.get("FIRST","1")); b=int(os.environ.get("LAST","10"))
     ep=json.load(open("pipeline/episode1.json")); cast=json.load(open("pipeline/cast.json"))
     shots=ep["shots"][a-1:b]; secs=sum(x["seconds"] for x in shots)
     exp=secs*RATE+len(shots)*0.35
     kf.note("Episode plan","shots %d-%d, %d s of video. Expected about %.2f USD (video %.2f + pictures, critics, council). Ceiling %.2f USD"%(a,b,secs,exp,secs*RATE,ceiling))
+    preflight()
     if os.environ.get("DRY_RUN")=="1": return
     kf.approved=ceiling; os.makedirs("store",exist_ok=True)
     lp="store/ledger.json"; ledger=json.load(open(lp)) if os.path.exists(lp) else {}
@@ -115,6 +140,7 @@ def main():
     done=[x for x in range(a,b+1) if os.path.exists("store/shot%d.mp4"%x)]
     if len(done)>=2 or (len(done)==1 and a==b):
         import subprocess; subprocess.run([sys.executable,"scripts/join_episode.py"])
+        if os.path.exists("store/episode1_raw.mp4"): subprocess.run([sys.executable,"scripts/finish_episode.py"])
     kf.note("EPISODE RUN FINISHED","shots made: %s; all passed: %s; spent about %.2f USD of %.2f. Report in store/REPORT.md"%(done,ok_all,kf.spent,ceiling))
 if __name__=="__main__":
     try: main()

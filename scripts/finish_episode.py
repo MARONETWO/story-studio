@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Keeper narration (Gemini TTS) + mix over the joined episode. Reads keeper lines from pipeline/episode1.json.
+Input: store/shotN.mp4 files. Output: store/episode1_final.mp4. Non-fatal helper: the raw joined episode stays if this fails."""
+import base64, glob, json, os, re, subprocess, sys, urllib.request, urllib.error
+B="https://generativelanguage.googleapis.com/v1beta"; K=os.environ["GEMINI_API_KEY"]
+TTS=os.environ.get("TTS_MODEL","gemini-3.8-flash-tts"); VOICE=os.environ.get("KEEPER_VOICE","Charon")
+def note(t,m): print("::notice title=%s::%s"%(t,str(m).replace("\n"," | ")[:1500]))
+def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]).decode().strip())
+def tts(text,out):
+    body={"contents":[{"parts":[{"text":"Read this in a warm, deep, unhurried older British storyteller's voice, gently and clearly, like a bedtime story narrator: "+text}]}],
+          "generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":VOICE}}}}}
+    r=urllib.request.Request("%s/models/%s:generateContent"%(B,TTS),data=json.dumps(body).encode(),headers={"x-goog-api-key":K,"Content-Type":"application/json"})
+    d=json.load(urllib.request.urlopen(r,timeout=180))
+    for p in d["candidates"][0]["content"]["parts"]:
+        x=p.get("inlineData") or p.get("inline_data")
+        if x:
+            rate=int(re.findall(r"rate=(\d+)",x.get("mimeType","") or x.get("mime_type",""))[0]) if "rate=" in (x.get("mimeType","") or x.get("mime_type","")) else 24000
+            open(out+".pcm","wb").write(base64.b64decode(x["data"]))
+            subprocess.run(["ffmpeg","-v","error","-y","-f","s16le","-ar",str(rate),"-ac","1","-i",out+".pcm","-ar","48000",out],check=True); return
+    raise RuntimeError("no audio in TTS reply: "+json.dumps(d)[:300])
+def main(src="store/episode1_raw.mp4",dst="store/episode1_final.mp4",only=None):
+    ep=json.load(open("pipeline/episode1.json")); t=0.0; inputs=[]; delays=[]
+    for s in ep["shots"]:
+        mp=("store/shot%d.mp4"%s["n"])
+        if not os.path.exists(mp): continue
+        d=dur(mp)
+        if s.get("keeper") and (only is None or s["n"] in only):
+            w="store/keeper%d.wav"%s["n"]
+            tts(s["keeper"],w); inputs.append(w); delays.append(int((t+0.3)*1000)); note("Keeper line %d"%s["n"],"%.1f s of speech at %.1f s"%(dur(w),t+0.3))
+        t+=d
+    if not inputs: note("Finish","no keeper lines found"); return
+    vd=dur(src); narr_end=max(delays[i]/1000+dur(inputs[i]) for i in range(len(inputs)))
+    extra=max(0.0,narr_end+0.6-vd)
+    cmd=["ffmpeg","-v","error","-y","-i",src]
+    for w in inputs: cmd+=["-i",w]
+    fc="".join("[%d:a]adelay=%d|%d[k%d];"%(i+1,delays[i],delays[i],i) for i in range(len(inputs)))
+    fc+="".join("[k%d]"%i for i in range(len(inputs)))+"amix=inputs=%d:normalize=0[keeper];"%len(inputs)
+    fc+="[keeper]asplit=2[k1][k2];[0:a]apad[va];[va][k1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=500[duck];[duck][k2]amix=inputs=2:duration=longest:normalize=0:weights=1 1.5[a];"
+    fc+="[0:v]tpad=stop_mode=clone:stop_duration=%.2f[v]"%extra
+    cmd+=["-filter_complex",fc,"-map","[v]","-map","[a]","-t","%.2f"%(vd+extra),"-c:v","libx264","-preset","veryfast","-crf","20","-c:a","aac",dst]
+    subprocess.run(cmd,check=True)
+    note("Finished episode","%s, %.1f s (video %.1f s + %.1f s hold for the narrator), narrator lines: %d"%(dst,dur(dst),vd,extra,len(inputs)))
+if __name__=="__main__":
+    try: main()
+    except Exception as e: print("::error title=Finish step failed::"+repr(e)[:600]); sys.exit(1)
