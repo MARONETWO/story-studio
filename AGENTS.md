@@ -1,3 +1,5 @@
+> **READ FIRST: docs/HANDOVER_TO_CHATGPT.md** (Dec 27 2026: ChatGPT/Codex is now the head; Claude and Gemini are critics; no spending without Mohammed's typed yes naming the amount).
+
 # AGENTS.md — read this first (handover to Codex, 24 Dec 2026)
 
 Owner: Mohammed (solo, non-technical, India, Android phone only). He cannot run commands, copy-paste or press buttons repeatedly.
