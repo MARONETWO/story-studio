@@ -1,29 +1,29 @@
-# LITTLE GROWN-UPS — original kids-play-adults comedy series (Claude, 27 Dec 2026)
-Mohammed's brief (27 Dec): made with Gemini + Veo. Kids act like serious grown-ups (office, restaurant...), a comedy twist at the end. Premium 3D family-film look, ORIGINAL characters. 30 s and 50 s Shorts.
-Style note: describe the look as "premium 3D animated family film, soft rounded characters, warm light". Never name a studio or an existing character in prompts. No look-alikes of any known character. No baby-boss character (too close to an existing film).
-Cast (frozen references, same in every episode):
-TIKO: boy about 6, huge round glasses, oversized blue tie, tiny serious voice, always "the boss".
-MIRA: girl about 6, two buns, tiny briefcase and clipboard, sharper than Tiko, deadpan.
-DADU: grandfather, round, white moustache, kind, appears only at the twist. MUMMY is only a voice from the kitchen.
-Rules: kid-safe, no danger, no medical/legal/money advice, no animals, no copied songs. One action per shot. At least 5 laughs per episode. Made for kids: yes. AI/synthetic declaration: yes.
-
+# LITTLE GROWN-UPS — original kids-play-adults comedy series, WESTERN version (Claude, 27 Dec 2026)
+Mohammed's brief (27 Dec 10:38): made for the WESTERN/worldwide audience, NOT Indian characters or setting. Classic-cartoon appeal (clear shapes, one signature trait and catchphrase per character, simple gags anyone laughs at) but 100% ORIGINAL. Made with Gemini + Veo. Premium 3D animated family-film look.
+Never copy or resemble Mickey, Donald or any existing character, studio or show; never name a studio in prompts; no baby-boss character; no animal mascots (animals are a continuity risk).
+Setting: a friendly suburban American house (living room, kitchen, backyard). Words: Mom, cookies, milk, spaghetti, dollars, pancakes.
+## Cast (frozen references, identical in every episode)
+TEDDY: boy about 6, messy brown hair, huge round red glasses, an oversized blue tie, tiny serious voice. Always the confident boss, often wrong. Catchphrase: "Meeting adjourned!"
+PENNY: girl about 6, two blonde pigtails, tiny yellow briefcase and clipboard, the sharp deadpan one. Catchphrase: "Noted."
+GRANDPA GUS: round, bald with a white moustache, red suspenders, kind and sneaky about snacks. Appears only at the twist. MOM is only a voice from the kitchen.
+Rules: kid-safe, no danger, no medical/legal/money advice, no copied songs, one action per shot, at least 5 laughs, made for kids = yes, AI/synthetic declaration = yes.
 ## EP1 (30 s, 5 shots x 6 s) — "THE VERY IMPORTANT MEETING"
-Place: playroom as an office: a cardboard-box desk, toy phone = a banana.
-1. Tiko sits behind the desk rubbing his forehead. TIKO (grave): "Mira. The numbers are bad." MIRA (clipboard): "How bad, sir?"
-2. TIKO: "We have only... four biscuits left." Mira gasps and drops her pencil in slow motion.
-3. TIKO: "Call the Ministry of Cookies." Mira lifts a banana to her ear: "Hello? Yes. Yes." She hangs up. MIRA: "They say no more cookies until after dinner."
-4. TIKO (stands, dramatic): "Then we have no choice. We must... ask Mummy." Both gasp. A tiny toy thunder rumbles.
-5. TWIST. MUMMY (voice from the kitchen): "Did someone say biscuits?" Both dive under the desk. MIRA (whisper): "Sir... why are your cheeks so full?" TIKO (mouth full, whispering): "...Market crash." Card: MEETING ADJOURNED.
-Laughs: 2 four biscuits, 3 banana phone + Ministry of Cookies, 4 thunder, 5 "Market crash", whisper reveal.
-## EP2 (50 s, 8 shots, about 6 s) — "THE FANCY RESTAURANT"
-Place: the sitting room; sofa = table, a cardboard box in the corner = "the kitchen", a paper menu.
-1. Mira sweeps in wearing a giant hat and sunglasses too big for her. MIRA (very posh): "A table for one. With a view." TIKO (drawn-on moustache, bows): "Of course, madame. The view is... the television."
-2. Tiko hands her a drawn menu. TIKO: "Tonight: the Chef's rice. The Chef's other rice. And the surprise." MIRA: "What is the surprise?" TIKO: "More rice."
-3. MIRA: "I shall have the surprise." Tiko nods gravely, walks to the cardboard box and whispers into it: "One surprise!" The box rustles.
-4. Tiko carries a covered plate (a pot lid) with huge ceremony and lifts it: a single grape. Mira inspects it with a magnifying glass. MIRA: "Hmm. The grape has... personality."
-5. She eats it. Long pause. MIRA: "Magnificent. I must speak to the chef." TIKO (panicking): "The chef is... busy." MIRA: "I INSIST."
-6. TWIST. The box lifts: DADU in a paper chef hat, cheeks full, a bowl of grapes in his hand. DADU: "Madame wishes to see me?"
-7. MIRA (hands on hips): "Dadu! Where are the other grapes?" DADU (chewing, innocent): "...That was the chef's tip." Tiko slaps his forehead.
-8. TIKO (to Mira, smooth): "The bill is ten thousand dollars." Mira hands over one shiny sticker. DADU (reaching out): "Is it a shiny one?" TIKO: "Very." Dadu: "Deal." Card: THANK YOU, COME AGAIN.
-Laughs: 1 "the view is the television", 2 "More rice", 3 whispering into the box, 4 "the grape has personality", 6 Dadu in the box, 7 "chef's tip", 8 shiny sticker deal.
-Production estimate (Veo 3.1 Lite 720p, $0.05/s): 30 s about $1.50 raw, 50 s about $2.50 raw, plus retries. Veo voices for kids may not stay the same between clips: TEST FIRST. Not approved to spend yet.
+Place: playroom as an office; a cardboard-box desk; a banana is the phone.
+1. Teddy sits behind the desk, rubbing his forehead. TEDDY (grave): "Penny. The numbers are bad." PENNY (clipboard): "How bad, sir?"
+2. TEDDY: "We have only... four cookies left." Penny gasps and drops her pencil in slow motion.
+3. TEDDY: "Call the Department of Cookies." Penny puts the banana to her ear: "Hello? Yes. Yes." She hangs up. PENNY: "They say no more cookies until after dinner."
+4. TEDDY (standing, dramatic): "Then we have no choice. We must... ask Mom." Both gasp. A tiny toy thunder rumbles.
+5. TWIST. MOM (from the kitchen): "Did someone say cookies?" Both dive under the desk. PENNY (whisper): "Sir... why are your cheeks so full?" TEDDY (mouth full): "...Market crash." Card: "Meeting adjourned!"
+Laughs: four cookies, banana phone + Department of Cookies, toy thunder, "Market crash".
+## EP2 (50 s, 8 shots x about 6 s) — "THE FANCY RESTAURANT"
+Place: living room; the sofa is the table; a cardboard box in the corner is "the kitchen"; a hand-drawn menu.
+1. Penny sweeps in wearing a giant hat and big sunglasses. PENNY (very posh): "A table for one. With a view." TEDDY (drawn-on moustache, bows): "Of course, madam. The view is... the television."
+2. Teddy hands over a drawn menu. TEDDY: "Tonight: the Chef's spaghetti. The Chef's other spaghetti. And the surprise." PENNY: "What is the surprise?" TEDDY: "More spaghetti."
+3. PENNY: "I shall have the surprise." Teddy nods gravely, walks to the cardboard box and whispers into it: "One surprise!" The box rustles.
+4. Teddy carries a covered plate (a pot lid) with great ceremony and lifts it: a single grape. Penny inspects it with a magnifying glass. PENNY: "Hmm. The grape has... personality."
+5. She eats it. Long pause. PENNY: "Magnificent. I must speak to the chef." TEDDY (panicking): "The chef is... busy." PENNY: "I INSIST."
+6. TWIST. The box lifts: GRANDPA GUS in a paper chef hat, cheeks full, holding a bowl of grapes. GUS: "Madam wishes to see me?"
+7. PENNY (hands on hips): "Grandpa! Where are the other grapes?" GUS (chewing, innocent): "...That was the chef's tip." Teddy slaps his forehead.
+8. TEDDY (smooth): "The bill is ten thousand dollars." Penny hands over one shiny sticker. GUS (reaching): "Is it a shiny one?" TEDDY: "Very." GUS: "Deal." PENNY: "Noted." Card: "Meeting adjourned!"
+Laughs: "the view is the television", "More spaghetti", whispering into the box, "the grape has personality", Grandpa in the box, "chef's tip", shiny-sticker deal.
+Production estimate (Veo 3.1 Lite 720p, $0.05/s): 30 s about $1.50 raw, 50 s about $2.50 raw, plus retries. Kids' voices from Veo may change between clips: TEST FIRST. No spend without Mohammed's yes naming the amount.
