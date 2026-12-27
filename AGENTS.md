@@ -72,3 +72,5 @@ No monthly ceiling. Flow per video: idea chosen -> Gemini critiques -> Mohammed 
 ## ORIGINAL COMEDY ONLY (Mohammed, 26 Dec 22:24 IST)
 Do NOT adapt folk tales, reels, TV, films or books. Write our OWN comedies around ONE constant signature character (see series/RUBBER_BAND_RAGHU.md): same look, same catchphrases, same cast, new problem each episode. Rejected: Dadi's Password, the transplanted folk tales. Every comedy needs at least 5 real laughs listed by the critic. Cheapest production first (one location, 3 characters, one action per shot).
 Publishing: see docs/PUBLISHING.md. NEVER upload without Mohammed's explicit yes naming the video and platform; always declare altered/synthetic content.
+
+## Kids comedy series (Mohammed, 27 Dec 10:37): see series/LITTLE_GROWN_UPS.md. Main tools: Gemini + Veo. Scripts first; no spend without his yes naming the amount.
