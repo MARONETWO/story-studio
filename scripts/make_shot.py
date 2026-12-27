@@ -60,7 +60,16 @@ def frames(mp4,k=6):
         t=max(0.0,min(dur-0.1,dur*(i+0.5)/k)); f=tempfile.mktemp(suffix=".jpg")
         subprocess.run(["ffmpeg","-v","error","-y","-ss","%.2f"%t,"-i",mp4,"-frames:v","1","-vf","scale=360:-1",f],check=True); out.append(f)
     return out
-HARD={1,3,4,6,7,9,11}
+def plan_text(ep,n):
+    """The full PLAN every critic reads BEFORE judging: story, geography, narrator view, this shot's sheet, neighbours."""
+    cast=json.load(open("pipeline/cast.json")); S=ep["shots"]; s=S[n-1]
+    story=" ".join("(%d) %s"%(x["n"],x["summary"]) for x in S)
+    nb=("PREVIOUS SHOT %d ends framed as: %s. "%(n-1,S[n-2].get("cam_end","")) if n>1 else "This is the first shot. ")+("NEXT SHOT %d starts framed as: %s. "%(n+1,S[n].get("cam_start","")) if n<len(S) else "This is the last shot: it must show the story's cliffhanger. ")
+    return ("=== THE PLAN (read this first; judge only against it) ===\nSTORY OF THE EPISODE: "+story+"\n"+cast["common"]["world"]+"\n"
+            "NARRATOR POV: every shot is the Keeper's own eye, an unseen observer behind the children; the picture shows what he says or thinks.\n"
+            "THIS SHOT %d (beat: %s, %d seconds): ACTION: %s | START framing: %s | END framing: %s | CAMERA MOVE: %s | LIGHT: %s | DISTANCE: %s | FACES: %s | NARRATOR SAYS: %s | SOUND: %s\n%s\n=== END OF PLAN ===\n")%(
+            n,s["beat"],s["seconds"],s["action"],s.get("cam_start",""),s.get("cam_end",""),s.get("cam_move",""),s.get("light_state",""),s.get("distance",""),s["faces"],s.get("keeper",""),s["sound"],nb)
+HARD={1,3,4,5,6,7,9,11}
 def hard_ok(txt):
     """PASS unless a HARD item (first frame match, required action, believable bodies, identical faces, colour grade, no fire/floating, distances and light) is marked FAIL. Soft items are reported only."""
     import re
@@ -68,11 +77,11 @@ def hard_ok(txt):
     return (not bad),bad
 def critic2(mp4,start_png,end_png,s):
     """Strict check by BOTH critics: they get the START picture, the END picture, six frames and (Gemini) the video itself."""
-    q=("You are the strict critic of a children's animated series. The FIRST image is the intended START picture, the SECOND image is the intended END picture, then six frames of the new shot in time order. "
+    q=(plan_text(json.load(open("pipeline/episode1.json")),s["n"])+"You are the strict critic of a children's animated series. The FIRST image is the intended START picture, the SECOND image is the intended END picture, then six frames of the new shot in time order. "
        "Intended shot: beat=%s; emotion=%s; REQUIRED ACTIONS AND LINES (each must visibly happen): %s FACES: %s. SOUND: %s. "
        "Answer a numbered list of PASS or FAIL, each with one short reason: 1 first frame matches the START picture (faces, hair, clothes, place, light); 2 last frame matches the END picture; "
        "3 every required action happens exactly as written (right character does it, right direction, e.g. pointing at the stated target, goggles where stated); "
-       "4 bodies and heads are physically believable: no head turned backwards, no twisted neck or limbs, nothing upside down, mirrored or morphing; 5 eye-lines and pointing look at what the camera can see; "
+       "4 bodies and heads are physically believable: no head turned backwards, no twisted neck or limbs, nothing upside down, mirrored or morphing; 5 the children's bodies face the sea (or the lighthouse), eye-lines and pointing go to things in front of them that the camera can see, never back toward the camera; "
        "6 faces and outfits stay identical through all frames; 7 light, colour grade and time of day match the previous shot (cold blue-grey dusk, no daylight); 8 faces show the right emotion; "
        "9 no fire, smoke, floating lights or objects appearing and vanishing; 10 the CAMERA visibly moves from the START framing to the END framing as written, with no cut; 11 distances are true (the far boat stays tiny and far) and the lighthouse is dark exactly when it should be; 12 every face shows a clear emotion in every frame, also when silent, never neutral. "
        "THE CAMERA MOVES ON PURPOSE: start framing: "+str(s.get("cam_start",""))+"; end framing: "+str(s.get("cam_end",""))+"; move: "+str(s.get("cam_move",""))+". Bodies or faces cut off by the frame edge at the start or end of a tilt, crane or pan are NOT errors and NOT identity problems; judge only what is in frame. Items 2, 5, 8, 10 and 12 are advisory. Be strict about the real errors: if unsure about items 1, 3, 4, 6, 7, 9 or 11, FAIL. End with exactly one line: VERDICT: PASS or VERDICT: FAIL, then one line FIX: the exact corrections for the next try.")%(s["beat"],s["emotion"],s["action"],s["faces"],s["sound"])

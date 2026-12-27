@@ -28,8 +28,8 @@ def otext(q):
 def council(n,ep,cast,ledger):
     s=ep["shots"][n-1]; nxt=ep["shots"][n] if n<len(ep["shots"]) else None
     story="\n".join("Shot %d (%d s): %s"%(x["n"],x["seconds"],x["summary"]) for x in ep["shots"])
-    ctx=("SERIES BIBLE:\n%s\n\nLAWS:\n%s\n\nWHOLE EPISODE:\n%s\n\nCONTINUITY LEDGER SO FAR:\n%s\n\nCURRENT SHOT %d:\n%s\n\nNEXT SHOT:\n%s\n")%(
-        read("series/HARBOR_HOLLOW.md",7000),read("docs/LAWS.md",12000),story,json.dumps(ledger)[:3000],n,json.dumps(s),json.dumps(nxt) if nxt else "none (last shot)")
+    ctx=ms.plan_text(ep,n)+("SERIES BIBLE:\n%s\n\nLAWS:\n%s\n\nWHOLE EPISODE:\n%s\n\nCONTINUITY LEDGER SO FAR:\n%s\n\nCURRENT SHOT %d:\n%s\n\nNEXT SHOT:\n%s\n")%(
+        read("series/HARBOR_HOLLOW.md",7000),read("docs/LAWS.md",16000),story,json.dumps(ledger)[:3000],n,json.dumps(s),json.dumps(nxt) if nxt else "none (last shot)")
     ask=ctx+("\nYou are on the director council of a children's animated serial. Think about the WHOLE shot and the story so far: colour and light, size and framing, point of view, geography, props (what is new, what is gone, where each is), "
       "which characters are present, their faces and emotions, background, sound, music mood and the feeling to carry into the next shot. Plan the LAST INSTANT of the current shot (the END picture). "
       "Also use the TIMELINE: this shot runs from %d s to %d s of the %d s episode, so the mood, light and fog must sit correctly on the story curve. Reply in plain text with these headed lines: START_STATE (only needed if this shot does NOT continue from the previous shot's end picture: 2-4 sentences, exact first instant), END_STATE (2-4 sentences: exact pose, gaze, faces, props, light, fog, background at the last instant), "
@@ -42,6 +42,7 @@ def council(n,ep,cast,ledger):
     ledger["shot%d"%n]=merged[:1800]
     return merged
 def keyframes(n,ep,cast,s,brief):
+    kf.PLAN=ms.plan_text(ep,n)
     c=cast["common"]; st="store"; os.makedirs(st+"/refs",exist_ok=True)
     for k in s["characters"]:
         p="%s/refs/%s.png"%(st,k)
