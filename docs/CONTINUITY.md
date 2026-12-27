@@ -50,3 +50,7 @@ VEO TEST 4 (27 Dec 12:42): voices clearly different (pass). Sound design good (w
 ## VEO TEST 5 — CONTINUITY PASS (27 Dec 12:53, Google Flow free credits, Veo 3.1 Lite)
 Clip 2 was started from the SAVED LAST FRAME of clip 1 ("Save frame" button, then Start slot). Mohammed's eyes and ears: Safia and Rashad look the same and sound the same as clip 1; Safia soft and British; Rashad lower and different; no fire or smoke (the "no fire, no flames, no smoke" line worked). => PLAN A (Veo speaks) works across two chained clips with the frozen voice text + last-frame start. Flow free credits ran out after 5 videos (50/day, refresh daily). NOT yet proven: 10+ clips in a row, API route quality, Flow commercial terms and watermark.
 Known drift to watch: Rashad's goggles slide down within a clip.
+
+## API test 1 (27 Dec 13:40): gemini-omni-1.2-flash via Interactions API (Veo is gone from the API)
+Cost 0.556 USD (46,336 video tokens at 12 USD per million), 26 s to make, 8 s 720p 9:16, text only (no start still). Mohammed: 3 children match the bible, premium 3D look, no fire/smoke, faces stable, voices clearly different (Sana, Rashad spoke; Safia did not speak in the clip), lines in order. Faults: waves and foghorn missing, background sound too low; Sana's lunchbox drifts slightly.
+Next: test 2 with Safia speaking, louder named ambience ("clearly audible"), then start-still chaining.
