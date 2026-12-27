@@ -1,0 +1,26 @@
+name: models
+# Free: lists the models this key can see. Triggered by a push to .github/models-request.txt
+on:
+  push:
+    paths: [".github/models-request.txt"]
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List models (free)
+        env:
+          K: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          curl -s -H "x-goog-api-key: $K" "https://generativelanguage.googleapis.com/v1beta/models?pageSize=300" > m.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open("m.json"))
+          if "error" in d: print("::error title=list::"+json.dumps(d["error"])[:400])
+          ms=d.get("models",[])
+          def f(k): return ", ".join(m["name"].split("/")[-1] for m in ms if k(m["name"].lower()))
+          print("::notice title=image::"+f(lambda n:"image" in n))
+          print("::notice title=tts or audio::"+f(lambda n:"tts" in n or "audio" in n or "live" in n))
+          print("::notice title=text models::"+f(lambda n:("gemini" in n) and not any(x in n for x in("image","tts","audio","live","embed","omni","robot"))))
+          PY
