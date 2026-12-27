@@ -2,12 +2,12 @@
 Must continue without a hitch: face, dress, place, light, colour, music, speech/voice, ideas, story thread, props, time of day.
 ## The chain (one episode)
 1. WRITE: Claude writes the script + shot list (7-part director prompts) from the bible. Narrator lines marked.
-2. CRITIC 1 (before any paid step): Gemini checks script vs bible (cast, geography, props, laughs >= 5, bulb moment, cliffhanger, recap line). A second reader (Claude or Codex) checks Gemini's work. Fix, max 3 loops.
+2. CRITIC 1 (before any paid step): Gemini checks script vs bible (cast, geography, props, laughs >= 5, bulb moment, cliffhanger, recap line). The second critic is ChatGPT (GPT-6.3 Astra, native video+audio understanding via OpenAI Responses API; Mohammed's order 27 Dec 10:55, replacing Claude Code as critic). Needs repo secret OPENAI_API_KEY, added by Mohammed himself. Fix, max 3 loops.
 3. REFERENCES: frozen reference images per character + place + prop (front/side/full body; day, dusk, night versions of the lighthouse). Made once with Nano Banana 3, approved by Mohammed's eyes, then never changed.
 4. BUILD: Gemini orchestrates Veo shot by shot. Each shot gets: the reference images, the continuity card (below), and the LAST FRAME of the previous shot as the starting frame (image-to-video), so place, light and faces carry over.
 5. CRITIC 2 (after each clip, before the next is paid): Gemini watches and listens; checks the continuity card, hands, object counts, lip-sync, voice, no text glitches. Fail = remake that clip only, max 2 remakes, then stop and ask Mohammed.
 6. ASSEMBLE: clips joined; Veo's own music muted; ONE continuous music track laid across the episode (same theme every episode, same key); Keeper narration as one separate voice track (same voice always); consistent loudness; recap line first, promise line last.
-7. CRITIC 3 (whole episode): Gemini + a second reader watch the final film start to finish against the continuity card and the laugh list. Only after a pass is it shown to Mohammed.
+7. CRITIC 3 (whole episode): Gemini + ChatGPT watch the final film start to finish against the continuity card and the laugh list. Only after a pass is it shown to Mohammed.
 8. Mohammed reads/watches, then says yes to publish. YouTube: altered/synthetic box ticked, made for kids = yes, upload PRIVATE then he taps Publish.
 ## Continuity card (updated after every episode; passed to every shot)
 Location: Harbor Hollow pier / lighthouse (striped red-white, lamp room brass frame), fog level, time of day, weather.
