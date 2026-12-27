@@ -61,7 +61,7 @@ def video(n,ep,cast,s,brief,carry):
     st="store"; sp="%s/shot%d_start.png"%(st,n); epg="%s/shot%d_end.png"%(st,n); prevlast="%s/shot%d_last.png"%(st,n-1)
     prompt=ms.build_prompt(ep,cast,n)+" COUNCIL NOTES (continuity, music mood and feeling to carry): "+brief[:1500]+(" FEELING CARRIED IN FROM THE PREVIOUS SHOT: "+carry if carry else "")
     fix=""; est=s["seconds"]*RATE+0.02; res=[]
-    for attempt in (1,2,3):
+    for attempt in (1,2):
         kf.charge(est,"video shot %d try %d"%(n,attempt))
         inp=[{"type":"image","data":kf.b64(sp),"mime_type":"image/png"},{"type":"image","data":kf.b64(epg),"mime_type":"image/png"},
              {"type":"text","text":"The video starts exactly on the first image and ends exactly on the second image: same faces, hair, clothes, place and light all the way through, smooth natural acting between them. "+prompt+fix}]

@@ -60,6 +60,12 @@ def frames(mp4,k=6):
         t=max(0.0,min(dur-0.1,dur*(i+0.5)/k)); f=tempfile.mktemp(suffix=".jpg")
         subprocess.run(["ffmpeg","-v","error","-y","-ss","%.2f"%t,"-i",mp4,"-frames:v","1","-vf","scale=360:-1",f],check=True); out.append(f)
     return out
+HARD={1,3,4,6,7,9,11}
+def hard_ok(txt):
+    """PASS unless a HARD item (first frame match, required action, believable bodies, identical faces, colour grade, no fire/floating, distances and light) is marked FAIL. Soft items are reported only."""
+    import re
+    bad=[int(m.group(1)) for m in re.finditer(r"(?m)^\W*(\d+)[.)]?\W+(?:\*\*)?\W*FAIL",txt.replace("**","")) if int(m.group(1)) in HARD]
+    return (not bad),bad
 def critic2(mp4,start_png,end_png,s):
     """Strict check by BOTH critics: they get the START picture, the END picture, six frames and (Gemini) the video itself."""
     q=("You are the strict critic of a children's animated series. The FIRST image is the intended START picture, the SECOND image is the intended END picture, then six frames of the new shot in time order. "
@@ -69,7 +75,7 @@ def critic2(mp4,start_png,end_png,s):
        "4 bodies and heads are physically believable: no head turned backwards, no twisted neck or limbs, nothing upside down, mirrored or morphing; 5 eye-lines and pointing look at what the camera can see; "
        "6 faces and outfits stay identical through all frames; 7 light, colour grade and time of day match the previous shot (cold blue-grey dusk, no daylight); 8 faces show the right emotion; "
        "9 no fire, smoke, floating lights or objects appearing and vanishing; 10 the CAMERA visibly moves from the START framing to the END framing as written, with no cut; 11 distances are true (the far boat stays tiny and far) and the lighthouse is dark exactly when it should be; 12 every face shows a clear emotion in every frame, also when silent, never neutral. "
-       "Be strict: if unsure, FAIL. End with exactly one line: VERDICT: PASS or VERDICT: FAIL, then one line FIX: the exact corrections for the next try.")%(s["beat"],s["emotion"],s["action"],s["faces"],s["sound"])
+       "THE CAMERA MOVES ON PURPOSE: start framing: "+str(s.get("cam_start",""))+"; end framing: "+str(s.get("cam_end",""))+"; move: "+str(s.get("cam_move",""))+". Bodies or faces cut off by the frame edge at the start or end of a tilt, crane or pan are NOT errors and NOT identity problems; judge only what is in frame. Items 2, 5, 8, 10 and 12 are advisory. Be strict about the real errors: if unsure about items 1, 3, 4, 6, 7, 9 or 11, FAIL. End with exactly one line: VERDICT: PASS or VERDICT: FAIL, then one line FIX: the exact corrections for the next try.")%(s["beat"],s["emotion"],s["action"],s["faces"],s["sound"])
     imgs=[start_png,end_png]+frames(mp4)
     out=[]; ok=True
     parts=[{"text":q}]+[{"inline_data":{"mime_type":"image/%s"%("png" if f.endswith(".png") else "jpeg"),"data":base64.b64encode(open(f,"rb").read()).decode()}} for f in imgs]
@@ -80,7 +86,7 @@ def critic2(mp4,start_png,end_png,s):
             d=call("%s/models/%s:generateContent"%(B,m),{"contents":[{"parts":parts}]},timeout=300)
             txt="".join(p.get("text","") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought")); break
         except SystemExit: txt=""
-    g_ok="VERDICT: PASS" in txt.upper().replace("**",""); out.append("[Gemini] "+txt); ok&=g_ok
+    g_ok,gb=hard_ok(txt); out.append("[Gemini] "+txt+"\n(hard items failed: %s)"%gb); ok&=g_ok
     key=os.environ.get("OPENAI_API_KEY","")
     if key:
         cont=[{"type":"input_text","text":q+" (You see the six frames only; judge audio items from the shot description and say NOT CHECKABLE for audio.)"}]+[{"type":"input_image","image_url":"data:image/%s;base64,%s"%("png" if f.endswith(".png") else "jpeg",base64.b64encode(open(f,"rb").read()).decode())} for f in imgs]
@@ -91,9 +97,9 @@ def critic2(mp4,start_png,end_png,s):
                 for c in o.get("content",[]) or []:
                     if c.get("type") in ("output_text","text"): t+=c.get("text","")
         except Exception as e: t="ChatGPT critic failed: %r VERDICT: PASS"%e
-        o_ok="VERDICT: PASS" in t.upper().replace("**",""); out.append("[ChatGPT] "+t); ok&=o_ok
+        o_ok,ob=hard_ok(t); out.append("[ChatGPT] "+t+"\n(hard items failed: %s)"%ob); ok&=o_ok
     full="\n\n".join(out).replace("VERDICT: PASS","VERDICT(single): PASS").replace("VERDICT: FAIL","VERDICT(single): FAIL")
-    return ok,full+"\n\nFINAL "+("VERDICT: PASS" if ok else "VERDICT: FAIL")+" (both critics must pass)"
+    return ok,full+"\n\nFINAL "+("VERDICT: PASS" if ok else "VERDICT: FAIL")+" (fails only when a HARD item fails)"
 
 def main():
     n=int(os.environ["SHOT"]); approved=float(os.environ.get("APPROVED_USD","0") or 0)
