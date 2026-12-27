@@ -47,14 +47,20 @@ def main():
     est=s["seconds"]*RATE+0.02
     store="store"; os.makedirs(store,exist_ok=True)
     prev_png="%s/shot%d_last.png"%(store,n-1)
-    use_img=s["chain"] and n>1
+    sp="%s/shot%d_start.png"%(store,n); ep_="%s/shot%d_end.png"%(store,n)
+    keyed=os.path.exists(sp) and os.path.exists(ep_)
+    use_img=(s["chain"] and n>1) and not keyed
     if use_img and not os.path.exists(prev_png): err("Stopped before spending","shot %d needs the last frame of shot %d first. Make that shot first. Nothing charged."%(n,n-1))
     note("Shot %d plan"%n,"%d s, estimate %.2f USD, approved %.2f USD, start picture from previous shot: %s"%(s["seconds"],est,approved,use_img))
     if os.environ.get("DRY_RUN")=="1":
         note("DRY RUN prompt (nothing charged)",prompt); return
     if est>approved+1e-9: err("Stopped before spending","estimate %.2f USD is above the approved %.2f USD. Nothing charged."%(est,approved))
     inp=prompt
-    if use_img:
+    if keyed:
+        inp=[{"type":"image","data":base64.b64encode(open(sp,"rb").read()).decode(),"mime_type":"image/png"},
+             {"type":"image","data":base64.b64encode(open(ep_,"rb").read()).decode(),"mime_type":"image/png"},
+             {"type":"text","text":"The video starts exactly on the first image and ends exactly on the second image: same faces, hair, clothes, place and light all the way through, smooth natural acting between them. "+prompt}]
+    elif use_img:
         inp=[{"type":"image","data":base64.b64encode(open(prev_png,"rb").read()).decode(),"mime_type":"image/png"},
              {"type":"text","text":"The first frame of the video is exactly this image: same faces, hair, clothes, place and light. "+prompt}]
     body={"model":MODEL,"input":inp,"store":False,
