@@ -1,0 +1,21 @@
+# CONTINUITY LAW — every Harbor Hollow episode (Mohammed, 27 Dec 10:54)
+Must continue without a hitch: face, dress, place, light, colour, music, speech/voice, ideas, story thread, props, time of day.
+## The chain (one episode)
+1. WRITE: Claude writes the script + shot list (7-part director prompts) from the bible. Narrator lines marked.
+2. CRITIC 1 (before any paid step): Gemini checks script vs bible (cast, geography, props, laughs >= 5, bulb moment, cliffhanger, recap line). A second reader (Claude or Codex) checks Gemini's work. Fix, max 3 loops.
+3. REFERENCES: frozen reference images per character + place + prop (front/side/full body; day, dusk, night versions of the lighthouse). Made once with Nano Banana 3, approved by Mohammed's eyes, then never changed.
+4. BUILD: Gemini orchestrates Veo shot by shot. Each shot gets: the reference images, the continuity card (below), and the LAST FRAME of the previous shot as the starting frame (image-to-video), so place, light and faces carry over.
+5. CRITIC 2 (after each clip, before the next is paid): Gemini watches and listens; checks the continuity card, hands, object counts, lip-sync, voice, no text glitches. Fail = remake that clip only, max 2 remakes, then stop and ask Mohammed.
+6. ASSEMBLE: clips joined; Veo's own music muted; ONE continuous music track laid across the episode (same theme every episode, same key); Keeper narration as one separate voice track (same voice always); consistent loudness; recap line first, promise line last.
+7. CRITIC 3 (whole episode): Gemini + a second reader watch the final film start to finish against the continuity card and the laugh list. Only after a pass is it shown to Mohammed.
+8. Mohammed reads/watches, then says yes to publish. YouTube: altered/synthetic box ticked, made for kids = yes, upload PRIVATE then he taps Publish.
+## Continuity card (updated after every episode; passed to every shot)
+Location: Harbor Hollow pier / lighthouse (striped red-white, lamp room brass frame), fog level, time of day, weather.
+Light: colour temperature, direction, beam on/off. Palette: muted natural, per-location list.
+Characters: exact hair, outfit, colours, props, positions at end of last shot. Voices: pitch/age/accent note per character.
+Open threads: clue found, who knows what, what the narrator promised.
+Music: theme name, tempo, key, where it ended.
+## "Previous scene in short" (Mohammed's rule)
+Every shot request carries a 2-line summary of the previous shot + its last frame. Every episode starts with a 1-line Keeper recap and carries the card forward.
+## Honest limits (unproven until the Veo test)
+Veo 3.1 Lite has no Extension feature; continuity relies on last-frame-as-first-frame and reference images. Whether Lite accepts reference images and whether child voices stay the same between clips are NOT verified.
