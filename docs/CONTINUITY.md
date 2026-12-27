@@ -54,3 +54,7 @@ Known drift to watch: Rashad's goggles slide down within a clip.
 ## API test 1 (27 Dec 13:40): gemini-omni-1.2-flash via Interactions API (Veo is gone from the API)
 Cost 0.556 USD (46,336 video tokens at 12 USD per million), 26 s to make, 8 s 720p 9:16, text only (no start still). Mohammed: 3 children match the bible, premium 3D look, no fire/smoke, faces stable, voices clearly different (Sana, Rashad spoke; Safia did not speak in the clip), lines in order. Faults: waves and foghorn missing, background sound too low; Sana's lunchbox drifts slightly.
 Next: test 2 with Safia speaking, louder named ambience ("clearly audible"), then start-still chaining.
+
+## STAGING LAW (Mohammed 27 Dec 13:57, after API test 2)
+Every shot must have ONE clear camera position and a believable geography. Characters look and point toward what the camera can see in that direction; they never point behind themselves while facing the lens unless the shot is meant as a direct address. Every light has a visible source (boat bow, pole, hook, hand, window); no floating lights. Write the shot as: where the camera stands, what is left/right/ahead, where each prop is. Critics check this at the script stage and on every start still and clip: "eye-lines, light sources and geography physically believable?"
+API test 2 result: Safia soft and clear, Rashad clear, waves present, foghorn faint; faults were my staging (lantern floating in air, kids pointing backwards while facing camera).
