@@ -1,6 +1,7 @@
 # CONTINUITY LAW — every Harbor Hollow episode (Mohammed, 27 Dec 10:54)
 Must continue without a hitch: face, dress, place, light, colour, music, speech/voice, ideas, story thread, props, time of day.
 ## The chain (one episode)
+0. WRITERS' ROOM (Mohammed, 27 Dec 11:00): Claude, Gemini and ChatGPT (and Clawbot once Mohammed says what it is) each propose an idea/script for the next episode from the bible. They read each other's drafts, argue (each must name what is weak in the others), merge the best parts, max 3 rounds. Scoring rubric: real laughs (>=5), original (no copying), clear for a worldwide audience, one true bulb moment, cliffhanger, cost to film. Evidence from the rubric decides ties. The agreed final script goes to Mohammed to read and approve. Text calls only; no video spend.
 1. WRITE: Claude writes the script + shot list (7-part director prompts) from the bible. Narrator lines marked.
 2. CRITIC 1 (before any paid step): Gemini checks script vs bible (cast, geography, props, laughs >= 5, bulb moment, cliffhanger, recap line). The second critic is ChatGPT (GPT-6.3 Astra, native video+audio understanding via OpenAI Responses API; Mohammed's order 27 Dec 10:55, replacing Claude Code as critic). Needs repo secret OPENAI_API_KEY, added by Mohammed himself. Fix, max 3 loops.
 3. REFERENCES: frozen reference images per character + place + prop (front/side/full body; day, dusk, night versions of the lighthouse). Made once with Nano Banana 3, approved by Mohammed's eyes, then never changed.

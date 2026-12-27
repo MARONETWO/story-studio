@@ -80,3 +80,5 @@ Publishing: see docs/PUBLISHING.md. NEVER upload without Mohammed's explicit yes
 ## Narrator rule (27 Dec 10:49): every Harbor Hollow episode has THE KEEPER, one fixed warm narrator voice recorded as a separate track; recap line from Ep 2; cast joins faster (Mei Lin Ep3, Amara Ep6, Neel Ep9, Tala Ep12).
 
 ## Critics (27 Dec 10:55): writer = Claude (now) / Gemini (when builder works); critics = Gemini AND ChatGPT GPT-6.3 Astra (both see and hear). Claude Code removed as critic. Evidence decides disagreements.
+
+## Writers' room (27 Dec 11:00): ideas and scripts come from Claude + Gemini + ChatGPT debating (max 3 rounds, rubric decides), then Mohammed approves. See docs/CONTINUITY.md step 0.
