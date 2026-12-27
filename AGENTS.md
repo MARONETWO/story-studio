@@ -12,7 +12,7 @@ GOAL: Story Studio (`s.py`, one Python file) makes AI-dramatised story videos FU
 - Never spend his money or upload anywhere without his explicit yes naming the action and amount. Auto-pay stays OFF.
 - Never ask him to paste keys/tokens in chat. Keys only in GitHub Settings > Secrets (GEMINI_API_KEY, CF_API_TOKEN, WAVESPEED_API_KEY; CF_ACCOUNT_ID is hardcoded in the workflow). Repo is public: never commit keys.
 
-## Pipeline (see `mini()` in s.py, workflow `.github/workflows/make-film.yml`)
+## Sanaeline (see `mini()` in s.py, workflow `.github/workflows/make-film.yml`)
 - Free test: touch `.github/test-run.txt` (limit $0). Paid run: touch `.github/go.txt` (limit $5) — ONLY after his explicit yes.
 - STORYBOARD FIRST (his order, 24 Dec): make one still picture per shot, he reviews and lists what is wrong, fix only those, THEN make video from approved pictures (image-to-video). Do not go to paid video before he approves the pictures.
 - Faces via Cloudflare flux (free), voices via Edge-TTS, critics via Gemini (vision+audio), video via WaveSpeed Wan 3.0 (r2v/i2v, ~$0.045/s at 480p). Vertical 9:16, 720x1280.

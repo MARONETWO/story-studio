@@ -31,3 +31,12 @@ If a layer fails twice: drop to the next plan and tell Mohammed. Never publish a
 Mohammed's ears/eyes: faces and clothes stayed the same; girl's voice a little harsh (fix: ask for soft, sweet, gentle girl's voice); boy's voice clearly different and boy-like; mouths moved with the words; words were correct; Veo added music even though told "no music" (plan: mute Veo music, lay our own track); waves, foghorn present; quality good enough for the finished film.
 Not yet proven: SAME voices and faces in clip 2 started from clip 1's last frame. Next test: remake clip 1 with softer girl voice, then clip 2 from its last frame.
 Name change (Mohammed 27 Dec 12:19): girl AURY is now SAFIA, boy JASPER is now RASHAD. Look unchanged.
+
+## CRITICS CHECK EARLY (Mohammed, 27 Dec 12:22: "nip the problem in the bud")
+Claude cannot hear or watch video, so Claude never judges video. Seeing and hearing is done by Gemini AND ChatGPT (GPT-6.3 Astra, the same model family Codex uses) at the EARLIEST point each time:
+1. Script: before any picture, check script vs bible, laughs, names, voices written per character.
+2. Reference/start still: check faces, clothes, props, count of objects, background BEFORE it is animated.
+3. Every clip: watch and listen BEFORE the next clip is made (voices same as reference voices, mouth sync, words correct, no stray music or text).
+4. Whole episode before Mohammed sees it.
+Veo test 1 correction: no music was heard, only natural background sounds (waves, foghorn); so music is simply laid by us.
+Name update: Pip is now SANA, Safia's elder sister (12). Third girl name: Sana.
