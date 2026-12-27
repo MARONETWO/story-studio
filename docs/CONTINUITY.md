@@ -26,3 +26,8 @@ No tool can promise this alone, so we use layers and fall down the ladder automa
 FACES: (1) frozen reference sheets per character (Nano Banana 3, up to 14 refs); (2) every shot starts from an approved STILL made with those references (image-to-video), clips only 4-6 s; (3) critic compares frames to references; fail = remake max 2; (4) fallback: use the approved still itself with slow camera moves, so the face is identical by construction.
 VOICES: Plan A = Veo speaks (voice described identically in every prompt). Plan B = silent clips + one fixed text-to-speech voice per character laid over, dialogue placed in shots where lips are hidden or small. Plan C = The Keeper narrates and voices the kids, characters act in pantomime (guaranteed same voices). The Veo test decides A, B or C.
 If a layer fails twice: drop to the next plan and tell Mohammed. Never publish an episode that fails the final critic.
+
+## VEO TEST 1 RESULT (27 Dec 12:19, Google Flow free credits, Veo 3.1 Lite, 720p, 8 s, start frame = approved still)
+Mohammed's ears/eyes: faces and clothes stayed the same; girl's voice a little harsh (fix: ask for soft, sweet, gentle girl's voice); boy's voice clearly different and boy-like; mouths moved with the words; words were correct; Veo added music even though told "no music" (plan: mute Veo music, lay our own track); waves, foghorn present; quality good enough for the finished film.
+Not yet proven: SAME voices and faces in clip 2 started from clip 1's last frame. Next test: remake clip 1 with softer girl voice, then clip 2 from its last frame.
+Name change (Mohammed 27 Dec 12:19): girl AURY is now SAFIA, boy JASPER is now RASHAD. Look unchanged.
