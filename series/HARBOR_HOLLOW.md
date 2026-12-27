@@ -16,20 +16,31 @@ ARC 2 — THE CLOCK TOWER PIECE (7-12): gears and pendulums puzzle, a mix-up wit
 ARC 3 — THE MARKET AND THE TIDE CAVE (13-18): a market treasure hunt where Vane buys every clue, the kids win by teamwork, a tide timetable puzzle (real tides), a funny ferry mix-up, second piece found, Jasper's goggles lost.
 ARC 4 — VANE'S ISLAND (19-24): the third piece sits on Vane's island; a bridge-building lesson, a kitchen-maze, Aury and Vane talk honestly, Pip's lunchbox again, the kids are trapped by the rising tide, a rescue by the whole town.
 ARC 5 — THE LAST LIGHT (25-30): rebuilding the lens, a big storm, Vane has a change of heart and returns his pieces, the lighthouse blazes, a harbour celebration; the final twist hints at Season 2 (a new light flashes from the sea).
-## EPISODE 1 — "THE NIGHT THE LIGHT WENT OUT" (about 60 s, 10 shots x about 6 s, one action each)
-Bulb moment: mirrors and shiny things bounce light; a line of mirrors can carry light around fog and corners.
-1. Dusk, sea fog rolling over the harbour. Aury, Jasper and Pip stand on the pier, the lighthouse beam sweeping above. PIP (hugging her lunchbox): "I'm hungry." JASPER: "You're always hungry." PIP: "Is it food? ...No? Then I'm hungry."
-2. The beam flickers and goes dark. All three look up. AURY: "That is not supposed to happen."
-3. A foghorn moans. Far out, a small lantern wobbles on the water. CAPTAIN BARNABY (faint voice): "Ahoy! Where's the shore?"
-4. AURY: "He can't see the harbour. We need light!" JASPER (goggles down): "A lantern alone is no use, the fog scatters it. Technically, we need to bounce it." PIP opens her silver lunchbox lid: it gleams. PIP: "Is it a mirror?" JASPER: "Pip. That's genius."
-5. Aury's hand mirror, Jasper's brass goggles, and Pip's lunchbox lid are tied to three posts along the pier. AURY (lighting the lantern): "Let's light it up."
-6. The lantern beam hits the first mirror and bounces down the line: a bright path across the fog to the sea.
-7. The boat's lantern turns and follows the path. Captain Barnaby climbs onto the pier, panting. AURY: "Captain, you were lost in the fog!" BARNABY: "Lost? Never. I was looking for my hat." PIP: "Captain, it's on your head." He pats it: "...Found it!"
-8. The kids run up the spiral stairs to the lamp room, Pip carrying her lunchbox lid like a trophy.
-9. The lamp room: the giant glass lens is gone, only an empty brass frame. Pip finds a small silver button on the floor, sniffs it, bites it. PIP: "Ow. Not food."
-10. Aury holds up the button: an engraved V. Far below, a pair of car headlights glides away into the fog. AURY (quiet): "Someone took our light." Card: "Tomorrow: Who took the light?"
-Laughs: Pip's "Is it food? No? Then I'm hungry", "Technically...", the hat on the head, "Ow. Not food."
-Cost estimate (Veo 3.1 Lite 720p $0.05/s): 60 s about $3.00 raw, plus retries, plus our own voices if Veo's change; with hybrid stills about $1.50-$3. 30 episodes about $45-$90 raw (estimates). No spend without Mohammed's yes naming the amount.
+## NARRATOR (Mohammed, 27 Dec 10:49): "THE KEEPER" — a warm, deep, kind storyteller (an old lighthouse keeper looking back). One fixed voice for the whole series.
+Job: tell the audience what is going on, in plain simple English so viewers worldwide follow it; stitch scenes together; give a 1-line "Last time" recap at the start of every episode from Ep 2; set the cliffhanger at the end. 3-4 short lines per episode (each under 15 words), never over the jokes. Gives a "Remember this" line on the bulb moment.
+Production note: record the narrator as ONE separate voice track (same voice every episode) laid over the clips, so it never changes. Kids' voices stay in the clips (to be tested).
+Series promise line (end of every episode, narrator): "Come back tomorrow, Harbor Hollow is waiting."
+
+## FASTER CAST ENTRY (replaces the later schedule below)
+Ep 1 Aury, Jasper, Pip, Captain Barnaby. Ep 2 Mr. Vane's shadow and the V button. Ep 3 MEI LIN joins. Ep 5 Vane on screen. Ep 6 AMARA joins. Ep 9 NEEL joins. Ep 12 TALA joins. By Ep 12 the full team of six is together, each with their own arc running through the next 18 episodes.
+
+## EPISODE 1 — "THE NIGHT THE LIGHT WENT OUT" (about 55 s, 10 shots x about 5.5 s, one action each; sharp version)
+Bulb moment: a shiny surface bounces light; a line of mirrors can carry light around fog and corners.
+1. Dusk, fog over the harbour. The striped lighthouse beam sweeps. KEEPER (narrator): "In the town of Harbor Hollow, one light kept every boat safe." Pip, hugging a silver lunchbox: "Is it food?" Jasper: "It's a lighthouse, Pip." Pip: "...Then I'm hungry."
+2. The beam flickers and dies. The foghorn moans. KEEPER: "Then, one foggy night, the light went out."
+3. Far out, a tiny lantern wobbles. CAPTAIN BARNABY (faint): "Ahoy! Where's the shore?" Aury: "He's lost in the fog!"
+4. Jasper (goggles down): "A lantern alone is useless, fog scatters it. Technically, we need to bounce it." Pip lifts her lunchbox lid: it shines. Pip: "Is it a mirror?" Jasper: "Pip. That's genius."
+5. Hand mirror, goggles, lunchbox lid tied to three pier posts. Aury lights the lantern: "Let's light it up."
+6. The light bounces from mirror to mirror, a bright path across the fog. KEEPER: "Remember this: shiny things bounce light, and a line of mirrors can carry it round corners."
+7. The boat turns and follows the path. Barnaby climbs onto the pier. Barnaby: "Lost? Never. I was only looking for my hat." Pip: "It's on your head." Barnaby: "...Found it!"
+8. The kids race up the spiral stairs to the lamp room.
+9. The giant lens is gone, only an empty brass frame. Pip finds a small silver button, bites it. Pip: "Ow. Not food."
+10. Aury reads the engraved V. Far below, headlights glide away into the fog. KEEPER: "Someone had taken Harbor Hollow's light. And the children meant to get it back. Come back tomorrow, Harbor Hollow is waiting."
+Laughs: "Is it food?... then I'm hungry", "Technically...", the hat on the head, "Ow. Not food", Barnaby "Lost? Never."
+Cost estimate (estimates only): Veo Lite 720p about $0.05/s, so about $2.75 raw plus retries; narrator track extra, small. No spend without Mohammed's yes naming the amount.
+
+## EPISODE 2 PREVIEW — "THE BUTTON CLUE" (about 50 s)
+KEEPER recap: "Last time, the light vanished, and a silver button was left behind." The V button leads to a tailor's shop; a tape-measure chase; a shadowy figure in a plum coat; cliffhanger: the tailor says "I only sew for ONE gentleman... Mr. Vane."
 
 ## WORLD CAST — new friends join one by one (Mohammed, 27 Dec 10:45). Each is a full person with their own arc, never a token. Same premium look, same 10-year-old age. Each gets frozen reference sheets before first appearance.
 Rules: no stereotypes, no costume clichés, no accents played for laughs; each has a real skill the team needs, a flaw, and a growth arc; each has their own "bulb moment" lessons. Native American character: use general respectful design, avoid sacred or ceremonial items, name no specific nation without a cultural reader.

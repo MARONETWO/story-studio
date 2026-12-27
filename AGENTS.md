@@ -76,3 +76,5 @@ Publishing: see docs/PUBLISHING.md. NEVER upload without Mohammed's explicit yes
 ## Kids comedy series (Mohammed, 27 Dec 10:37): see series/LITTLE_GROWN_UPS.md. Main tools: Gemini + Veo. Scripts first; no spend without his yes naming the amount.
 
 ## Main series now (Mohammed, 27 Dec 10:40): series/HARBOR_HOLLOW.md — The Last Light of Harbor Hollow, 30 daily episodes of 45-60 s, kids about 10, Western look. LITTLE_GROWN_UPS stays as a second, lighter series.
+
+## Narrator rule (27 Dec 10:49): every Harbor Hollow episode has THE KEEPER, one fixed warm narrator voice recorded as a separate track; recap line from Ep 2; cast joins faster (Mei Lin Ep3, Amara Ep6, Neel Ep9, Tala Ep12).
