@@ -102,6 +102,7 @@ def main():
     ep_=("%s Edit the first picture into the LAST instant of the same shot: same place, same light, same characters, same camera and same size, only the pose, gaze and face change to show the moment after the action is finished: %s. Face acting at the end: %s.")%(base,s["action"],s["faces"])
     make("Shot %d END"%n,ep_,[("START PICTURE (keep everything the same except the final pose and expression):",sp)]+refs,"%s/shot%d_end.png"%(st,n),"end of shot %d: %s"%(n,s["action"]),s["emotion"],stag)
     note("Spent on keyframes","about %.3f USD of %.2f approved"%(spent,approved))
-try: main()
-except SystemExit: raise
-except Exception: print("::error title=Script crash::"+traceback.format_exc()[-900:].replace("\n"," | ")); sys.exit(1)
+if __name__=="__main__":
+  try: main()
+  except SystemExit: raise
+  except Exception: print("::error title=Script crash::"+traceback.format_exc()[-900:].replace("\n"," | ")); sys.exit(1)

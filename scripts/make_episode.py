@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""FULLY AUTOMATIC episode maker. One run, no human steps.
+For each shot: (1) COUNCIL (Gemini + ChatGPT) plans the END state of the shot from the whole story: colour, props, characters, geography, light, music mood, emotion carried to the next shot;
+(2) START + END pictures (Nano Banana 3), each checked by both critics and corrected up to 3 tries; (3) video from START to END (Gemini Omni 1.2 Flash), checked by the Gemini critic, up to 3 tries;
+(4) the END picture becomes the next START. Then all shots are joined. Hard money ceiling CEILING_USD: the run stops cleanly when the next step would exceed it. Everything is saved in store/ (branch ep1-clips)."""
+import base64, json, os, sys, time, traceback
+sys.path.insert(0,"scripts")
+import make_keyframes as kf
+import make_shot as ms
+RATE=0.07
+def read(p,n): 
+    try: return open(p,encoding="utf-8").read()[:n]
+    except Exception: return ""
+def gtext(q):
+    kf.charge(0.01,"council text")
+    d=kf.post("%s/models/%s:generateContent"%(kf.B,kf.GCRIT),{"contents":[{"parts":[{"text":q}]}]},{"x-goog-api-key":kf.GK,"Content-Type":"application/json"})
+    try: return "".join(p.get("text","") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought"))
+    except Exception: return ""
+def otext(q):
+    if not kf.OK: return ""
+    kf.charge(0.02,"council chatgpt")
+    d=kf.post("https://api.openai.com/v1/responses",{"model":kf.OCRIT,"max_output_tokens":900,"input":q},{"Authorization":"Bearer "+kf.OK,"Content-Type":"application/json"})
+    t=""
+    for o in d.get("output",[]):
+        for c in o.get("content",[]) or []:
+            if c.get("type") in ("output_text","text"): t+=c.get("text","")
+    return t
+def council(n,ep,cast,ledger):
+    s=ep["shots"][n-1]; nxt=ep["shots"][n] if n<len(ep["shots"]) else None
+    story="\n".join("Shot %d (%d s): %s"%(x["n"],x["seconds"],x["summary"]) for x in ep["shots"])
+    ctx=("SERIES BIBLE:\n%s\n\nLAWS:\n%s\n\nWHOLE EPISODE:\n%s\n\nCONTINUITY LEDGER SO FAR:\n%s\n\nCURRENT SHOT %d:\n%s\n\nNEXT SHOT:\n%s\n")%(
+        read("series/HARBOR_HOLLOW.md",7000),read("docs/CONTINUITY.md",9000),story,json.dumps(ledger)[:3000],n,json.dumps(s),json.dumps(nxt) if nxt else "none (last shot)")
+    ask=(ctx+"\nYou are on the director council of a children's animated serial. Think about the WHOLE shot and the story so far: colour and light, size and framing, point of view, geography, props (what is new, what is gone, where each is), "
+      "which characters are present, their faces and emotions, background, sound, music mood and the feeling to carry into the next shot. Plan the LAST INSTANT of the current shot (the END picture). "
+      "Reply in plain text with these headed lines: END_STATE (2-4 sentences: exact pose, gaze, faces, props, light, fog, background at the last instant), "
+      "PROPS_AND_PLACE (list what exists in the scene now and where), EMOTION_CARRY (the feeling at the end that flows into the next shot), MUSIC_MOOD (one line), RISKS (continuity dangers to avoid).")
+    a=gtext(ask); b=otext(ask)
+    merged=gtext(ctx+"\nTwo council members wrote plans for the END picture.\nPLAN A:\n%s\n\nPLAN B:\n%s\n\nMerge them into ONE final plan with the same headed lines (END_STATE, PROPS_AND_PLACE, EMOTION_CARRY, MUSIC_MOOD, RISKS). Where they disagree choose what protects continuity and the one feeling of the shot."%(a,b))
+    vote=otext(ctx+"\nFINAL PLAN:\n%s\n\nReply AGREE if it is right, or OBJECT: followed by the exact corrections."%merged)
+    if vote.strip().upper().startswith("OBJECT"): merged+="\nCORRECTIONS FROM CHATGPT: "+vote[:600]
+    kf.note("Council shot %d"%n,merged[:1500]+" || ChatGPT vote: "+vote[:200])
+    ledger["shot%d"%n]=merged[:1800]
+    return merged
+def keyframes(n,ep,cast,s,brief):
+    c=cast["common"]; st="store"; os.makedirs(st+"/refs",exist_ok=True)
+    for k in s["characters"]:
+        p="%s/refs/%s.png"%(st,k)
+        if not os.path.exists(p):
+            kf.gen_image("Character reference sheet for an animated family film: %s. Show the same character three times side by side on a plain light grey background: front view, three-quarter view, side view, full body, neutral friendly expression, premium 3D animated feature-film look, soft natural muted colours."%cast["cast"][k],[],p)
+    refs=[("REFERENCE of %s:"%k,"%s/refs/%s.png"%(st,k)) for k in s["characters"]]
+    stag="POV: %s. Size: %s. Camera: %s."%(s["pov"],s["shot_size"],s["camera"])
+    base=("%s %s Vertical 9:16 single frame, one picture only (not a collage, no panels, no text). Place and light: %s. Characters, exactly as in the reference pictures: %s. Point of view: %s. Shot size: %s. Emotion of the picture: %s; every element, colour and light serves that one feeling. Face acting: %s. No fire, no flames, no smoke.")%(
+        c["style"],c["world"],s["place"]," ".join(cast["cast"][k]+"." for k in s["characters"]),s["pov"],s["shot_size"],s["emotion"],s["faces"])
+    sp="%s/shot%d_start.png"%(st,n); prev="%s/shot%d_end.png"%(st,n-1)
+    if s["chain"] and n>1 and os.path.exists(prev): open(sp,"wb").write(open(prev,"rb").read())
+    else: kf.make("Shot %d START"%n,base+" This is the FIRST instant of the action, before anyone speaks.",refs,sp,"start of shot %d: %s"%(n,s["action"]),s["emotion"],stag)
+    e=("%s Edit the first picture into the LAST instant of the same shot: same place, same camera, same size, same characters; only pose, gaze, faces and light change as the council plan says. COUNCIL PLAN FOR THE END PICTURE: %s")%(base,brief)
+    kf.make("Shot %d END"%n,e,[("START PICTURE (keep everything the same except what the plan changes):",sp)]+refs,"%s/shot%d_end.png"%(st,n),"end of shot %d: %s"%(n,s["action"]),s["emotion"],stag)
+def video(n,ep,cast,s,brief,carry):
+    st="store"; sp="%s/shot%d_start.png"%(st,n); epg="%s/shot%d_end.png"%(st,n); prevlast="%s/shot%d_last.png"%(st,n-1)
+    prompt=ms.build_prompt(ep,cast,n)+" COUNCIL NOTES (continuity, music mood and feeling to carry): "+brief[:1500]+(" FEELING CARRIED IN FROM THE PREVIOUS SHOT: "+carry if carry else "")
+    fix=""; est=s["seconds"]*RATE+0.02; res=[]
+    for attempt in (1,2,3):
+        kf.charge(est,"video shot %d try %d"%(n,attempt))
+        inp=[{"type":"image","data":kf.b64(sp),"mime_type":"image/png"},{"type":"image","data":kf.b64(epg),"mime_type":"image/png"},
+             {"type":"text","text":"The video starts exactly on the first image and ends exactly on the second image: same faces, hair, clothes, place and light all the way through, smooth natural acting between them. "+prompt+fix}]
+        body={"model":ms.MODEL,"input":inp,"store":False,"response_format":{"type":"video","aspect_ratio":"9:16","resolution":"720p","duration":"%ds"%s["seconds"]}}
+        try: d=ms.call(ms.B+"/interactions",body)
+        except SystemExit: res.append("attempt %d: API error"%attempt); continue
+        data=None
+        for stp in d.get("steps",[]):
+            for c in stp.get("content",[]) or []:
+                if c.get("type")=="video": data=c.get("data")
+        if not data: res.append("attempt %d: no video returned"%attempt); continue
+        mp4="%s/shot%d.mp4"%(st,n); open(mp4,"wb").write(base64.b64decode(data)); ms.last_frame(mp4,"%s/shot%d_last.png"%(st,n))
+        try: kf.charge(0.02,"video critic"); txt=ms.critic(mp4,epg,s)
+        except SystemExit: txt="critic failed"
+        open("%s/shot%d_critic.txt"%(st,n),"w").write(txt); res.append("attempt %d: %s"%(attempt,txt[-600:]))
+        kf.note("Shot %d video try %d"%(n,attempt),txt[-900:])
+        if "VERDICT: PASS" in txt.upper().replace("**",""): return True,res
+        fix=" PROBLEMS FOUND IN THE LAST TRY, FIX THEM: "+txt[:700]
+    return False,res
+def main():
+    ceiling=float(os.environ.get("CEILING_USD","0") or 0); a=int(os.environ.get("FIRST","1")); b=int(os.environ.get("LAST","10"))
+    ep=json.load(open("pipeline/episode1.json")); cast=json.load(open("pipeline/cast.json"))
+    shots=ep["shots"][a-1:b]; secs=sum(x["seconds"] for x in shots)
+    exp=secs*RATE+len(shots)*0.35
+    kf.note("Episode plan","shots %d-%d, %d s of video. Expected about %.2f USD (video %.2f + pictures, critics, council). Ceiling %.2f USD"%(a,b,secs,exp,secs*RATE,ceiling))
+    if os.environ.get("DRY_RUN")=="1": return
+    kf.approved=ceiling; os.makedirs("store",exist_ok=True)
+    lp="store/ledger.json"; ledger=json.load(open(lp)) if os.path.exists(lp) else {}
+    report=[]; carry=""; ok_all=True
+    try:
+        for n in range(a,b+1):
+            s=ep["shots"][n-1]
+            brief=council(n,ep,cast,ledger); json.dump(ledger,open(lp,"w"),indent=1)
+            keyframes(n,ep,cast,s,brief)
+            ok,res=video(n,ep,cast,s,brief,carry)
+            if "EMOTION_CARRY" in brief: carry=brief.split("EMOTION_CARRY")[-1].split("MUSIC_MOOD")[0].strip(": \n")[:300]
+            report.append("SHOT %d: %s\n%s\nspent so far %.2f USD\n"%(n,"PASSED" if ok else "NOT PASSED (best try kept)","\n".join(res),kf.spent)); ok_all&=ok
+    except SystemExit:
+        report.append("RUN STOPPED EARLY (ceiling or an API error). Spent %.2f USD."%kf.spent); ok_all=False
+    open("store/REPORT.md","w").write("# Episode 1 run report\n\n"+"\n".join(report)+"\nTOTAL SPENT (upper estimate): %.2f USD\n"%kf.spent)
+    done=[x for x in range(a,b+1) if os.path.exists("store/shot%d.mp4"%x)]
+    if len(done)>=2 or (len(done)==1 and a==b):
+        import subprocess; subprocess.run([sys.executable,"scripts/join_episode.py"])
+    kf.note("EPISODE RUN FINISHED","shots made: %s; all passed: %s; spent about %.2f USD of %.2f. Report in store/REPORT.md"%(done,ok_all,kf.spent,ceiling))
+if __name__=="__main__":
+    try: main()
+    except SystemExit: raise
+    except Exception: print("::error title=Script crash::"+traceback.format_exc()[-900:].replace("\n"," | ")); sys.exit(1)

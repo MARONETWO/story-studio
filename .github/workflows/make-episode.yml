@@ -1,0 +1,49 @@
+name: make-episode
+# ONE trigger makes the whole episode with no human steps: council plans, pictures, critics, video, join.
+# ceiling_usd is a hard money limit for the whole run. dry_run=yes is free and only prints the plan.
+on:
+  workflow_dispatch:
+    inputs:
+      ceiling_usd:
+        description: "Hard money ceiling in dollars for this run"
+        required: true
+        default: "0"
+      dry_run:
+        description: "yes = free plan only"
+        required: true
+        default: "yes"
+      first_shot:
+        description: "first shot number"
+        required: true
+        default: "1"
+      last_shot:
+        description: "last shot number"
+        required: true
+        default: "10"
+permissions:
+  contents: write
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch stored files
+        run: |
+          git fetch origin ep1-clips:ep1-clips 2>/dev/null && git worktree add store ep1-clips || mkdir store
+      - name: Make the episode
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CEILING_USD: ${{ github.event.inputs.ceiling_usd }}
+          FIRST: ${{ github.event.inputs.first_shot }}
+          LAST: ${{ github.event.inputs.last_shot }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'yes' && '1' || '0' }}
+        run: python3 scripts/make_episode.py
+      - name: Save to branch ep1-clips
+        if: ${{ always() && github.event.inputs.dry_run != 'yes' }}
+        run: |
+          git config user.name "story-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          mkdir -p /tmp/keep && cp -r store/. /tmp/keep/ && rm -rf /tmp/keep/.git
+          git worktree remove --force store 2>/dev/null || true
+          git checkout --orphan ep1-clips-new && git rm -rf . -q && cp -r /tmp/keep/. . && git add -A && git commit -qm "Episode 1 run" && git push -f origin ep1-clips-new:ep1-clips

@@ -80,6 +80,7 @@ def main():
     except SystemExit: txt="critic call failed (see error above); clip is saved anyway"
     open("%s/shot%d_critic.txt"%(store,n),"w").write(txt)
     note("Critic (Gemini) on shot %d"%n,txt)
-try: main()
-except SystemExit: raise
-except Exception: print("::error title=Script crash::"+traceback.format_exc()[-900:].replace("\n"," | ")); sys.exit(1)
+if __name__=="__main__":
+  try: main()
+  except SystemExit: raise
+  except Exception: print("::error title=Script crash::"+traceback.format_exc()[-900:].replace("\n"," | ")); sys.exit(1)
