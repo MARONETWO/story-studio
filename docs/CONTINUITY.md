@@ -46,3 +46,7 @@ Name update: Pip is now SANA, Safia's elder sister (12). Third girl name: Sana.
 VEO TEST 3 (27 Dec 12:37): Rashad voice present, hair neat, Safia soft and British. Problem: boy and girl voices too similar. Next: raise contrast (Safia high, light, slow; Rashad lower, husky, brisk). If still similar after one more try, use Plan B (fixed text-to-speech voice per character).
 
 VEO TEST 4 (27 Dec 12:42): voices clearly different (pass). Sound design good (waves, foghorn fit). PROBLEM: the lighthouse lamp is shown burning with smoke coming out, with no matching sound; the script says the lamp only flickers and goes dark. A clip critic must catch story-vs-picture mismatches. Fix in prompt: "the lamp simply flickers and goes dark, no flames, no smoke, no sparks". Free credits reset daily: remake clip 1 tomorrow.
+
+## VEO TEST 5 — CONTINUITY PASS (27 Dec 12:53, Google Flow free credits, Veo 3.1 Lite)
+Clip 2 was started from the SAVED LAST FRAME of clip 1 ("Save frame" button, then Start slot). Mohammed's eyes and ears: Safia and Rashad look the same and sound the same as clip 1; Safia soft and British; Rashad lower and different; no fire or smoke (the "no fire, no flames, no smoke" line worked). => PLAN A (Veo speaks) works across two chained clips with the frozen voice text + last-frame start. Flow free credits ran out after 5 videos (50/day, refresh daily). NOT yet proven: 10+ clips in a row, API route quality, Flow commercial terms and watermark.
+Known drift to watch: Rashad's goggles slide down within a clip.
