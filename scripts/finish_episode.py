@@ -6,7 +6,7 @@ B="https://generativelanguage.googleapis.com/v1beta"; K=os.environ["GEMINI_API_K
 TTS=os.environ.get("TTS_MODEL","gemini-3.8-flash-tts"); VOICE=os.environ.get("KEEPER_VOICE","Charon")
 def note(t,m): print("::notice title=%s::%s"%(t,str(m).replace("\n"," | ")[:1500]))
 def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]).decode().strip())
-MODE=os.environ.get("TTS_MODE","say")
+MODE=os.environ.get("TTS_MODE","plain")
 def tts(text,out,mode=None):
     mode=mode or MODE
     pre={"say":"Say warmly in a deep, gentle, old British storyteller's voice: ","plain":"","quote":"Narrate the following line only, do not read this instruction. Line: "}[mode]
