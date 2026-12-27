@@ -73,7 +73,7 @@ def video(n,ep,cast,s,brief,carry):
                 if c.get("type")=="video": data=c.get("data")
         if not data: res.append("attempt %d: no video returned"%attempt); continue
         mp4="%s/shot%d.mp4"%(st,n); open(mp4,"wb").write(base64.b64decode(data)); ms.last_frame(mp4,"%s/shot%d_last.png"%(st,n))
-        try: kf.charge(0.02,"video critic"); txt=ms.critic(mp4,epg,s)
+        try: kf.charge(0.02,"video critic"); txt=ms.critic(mp4,sp,s)
         except SystemExit: txt="critic failed"
         open("%s/shot%d_critic.txt"%(st,n),"w").write(txt); res.append("attempt %d: %s"%(attempt,txt[-600:]))
         kf.note("Shot %d video try %d"%(n,attempt),txt[-900:])
@@ -93,9 +93,20 @@ def main():
     try:
         for n in range(a,b+1):
             s=ep["shots"][n-1]
-            brief=council(n,ep,cast,ledger); json.dump(ledger,open(lp,"w"),indent=1)
-            keyframes(n,ep,cast,s,brief)
-            ok,res=video(n,ep,cast,s,brief,carry)
+            brief=ledger.get("shot%d"%n)
+            if not brief:
+                brief=council(n,ep,cast,ledger); json.dump(ledger,open(lp,"w"),indent=1)
+            sp_="store/shot%d_start.png"%n; ep_="store/shot%d_end.png"%n; mp4="store/shot%d.mp4"%n; cf="store/shot%d_critic.txt"%n
+            if not (os.path.exists(sp_) and os.path.exists(ep_)): keyframes(n,ep,cast,s,brief)
+            ok=False; res=[]
+            if os.path.exists(mp4):
+                if not os.path.exists("store/shot%d_last.png"%n): ms.last_frame(mp4,"store/shot%d_last.png"%n)
+                if not os.path.exists(cf):
+                    kf.charge(0.02,"critic of existing clip"); open(cf,"w").write(ms.critic(mp4,sp_,s))
+                t=open(cf).read(); ok="VERDICT: PASS" in t.upper().replace("**","")
+                res=["existing clip kept, critic: "+t[-500:]]
+                kf.note("Shot %d existing clip"%n,t[-700:])
+            if not ok: ok,res=video(n,ep,cast,s,brief,carry)
             if "EMOTION_CARRY" in brief: carry=brief.split("EMOTION_CARRY")[-1].split("MUSIC_MOOD")[0].strip(": \n")[:300]
             report.append("SHOT %d: %s\n%s\nspent so far %.2f USD\n"%(n,"PASSED" if ok else "NOT PASSED (best try kept)","\n".join(res),kf.spent)); ok_all&=ok
     except SystemExit:

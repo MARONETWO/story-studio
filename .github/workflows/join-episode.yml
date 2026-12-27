@@ -10,10 +10,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: git fetch origin ep1-clips:ep1-clips && git worktree add store ep1-clips
       - run: python3 scripts/join_episode.py
       - run: |
           git config user.name "story-studio-bot"; git config user.email "bot@users.noreply.github.com"
           mkdir -p /tmp/keep && cp -r store/. /tmp/keep/ && rm -rf /tmp/keep/.git
           git worktree remove --force store
-          git checkout --orphan ep1-clips-new && git rm -rf . -q && cp -r /tmp/keep/. . && git add -A && git commit -qm "Joined raw episode" && git push -f origin ep1-clips-new:ep1-clips
+          git checkout --orphan ep1-clips-new && git rm -rf . -q && git clean -fdxq && cp -r /tmp/keep/. . && git add -A && git commit -qm "Joined raw episode" && git push -f origin ep1-clips-new:ep1-clips

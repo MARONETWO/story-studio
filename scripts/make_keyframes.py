@@ -66,14 +66,14 @@ def fixes(rs):
     return " ".join(f)
 def make(label,prompt,refs,out,what,emotion,staging):
     p=prompt; log=[]
-    for attempt in (1,2,3):
+    for attempt in (1,2):
         gen_image(p,refs,out)
         rs=critics(out,refs,what,emotion,staging)
         for n,t in rs: log.append("[%s try %d] %s"%(n,attempt,t))
         note("%s try %d"%(label,attempt)," || ".join("%s: %s"%(n,t[-350:]) for n,t in rs))
         if passed(rs): note(label,"PASSED both critics on try %d"%attempt); break
         p=prompt+" CORRECTIONS REQUIRED FROM THE CRITICS: "+fixes(rs)
-    else: note(label,"still not passed after 3 tries; best picture kept, Mohammed decides")
+    else: note(label,"still not passed after 2 tries; best picture kept, Mohammed decides")
     open(out.replace(".png","_critics.txt"),"w").write("\n\n".join(log))
 def main():
     global approved
