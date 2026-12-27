@@ -20,3 +20,9 @@ Music: theme name, tempo, key, where it ended.
 Every shot request carries a 2-line summary of the previous shot + its last frame. Every episode starts with a 1-line Keeper recap and carries the card forward.
 ## Honest limits (unproven until the Veo test)
 Veo 3.1 Lite has no Extension feature; continuity relies on last-frame-as-first-frame and reference images. Whether Lite accepts reference images and whether child voices stay the same between clips are NOT verified.
+
+## SAME FACES AND VOICES — the ladder (Mohammed, 27 Dec 11:47: "must be the same no matter what")
+No tool can promise this alone, so we use layers and fall down the ladder automatically when a check fails.
+FACES: (1) frozen reference sheets per character (Nano Banana 3, up to 14 refs); (2) every shot starts from an approved STILL made with those references (image-to-video), clips only 4-6 s; (3) critic compares frames to references; fail = remake max 2; (4) fallback: use the approved still itself with slow camera moves, so the face is identical by construction.
+VOICES: Plan A = Veo speaks (voice described identically in every prompt). Plan B = silent clips + one fixed text-to-speech voice per character laid over, dialogue placed in shots where lips are hidden or small. Plan C = The Keeper narrates and voices the kids, characters act in pantomime (guaranteed same voices). The Veo test decides A, B or C.
+If a layer fails twice: drop to the next plan and tell Mohammed. Never publish an episode that fails the final critic.
