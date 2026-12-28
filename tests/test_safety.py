@@ -129,6 +129,16 @@ class Safety(unittest.TestCase):
     def test_changed_script_makes_old_results_invalid(self):
         self.go(last=1); v=self.videos(); ep=json.load(open("pipeline/episode1.json")); ep["shots"][0]["emotion"]="deep curiosity"
         json.dump(ep,open("pipeline/episode1.json","w")); render_script.main() if hasattr(render_script,"main") else open("docs/SCRIPT_EP1.md","w").write(render_script.render("pipeline/episode1.json")); self.go("approve-2",last=1); self.assertEqual(self.videos(),v+1)
+    def test_changing_a_shot_also_renews_the_chained_shot_after_it(self):
+        self.go(last=2); v=self.videos(); ep=json.load(open("pipeline/episode1.json")); ep["shots"][0]["emotion"]="deep curiosity"
+        json.dump(ep,open("pipeline/episode1.json","w")); open("docs/SCRIPT_EP1.md","w").write(render_script.render("pipeline/episode1.json")); self.go("approve-2",last=2); self.assertEqual(self.videos(),v+2)
+    def test_pictures_first_then_video_keeps_the_pictures(self):
+        self.go(last=3,pictures_only="yes"); n=self.w.paid.count("image"); self.assertEqual(self.videos(),0)
+        self.assertTrue(self.go("approve-2",last=3)); self.assertEqual(self.videos(),3); self.assertEqual(self.w.paid.count("image"),n)
+    def test_final_check_can_be_repeated_after_an_outage(self):
+        dead=lambda q: "" if "whole children's episode" in q else GOOD
+        self.w.gem=self.w.man=dead; self.go(); self.assertFalse(os.path.exists("store/episode1_final.ok.json")); v=self.videos()
+        self.w.gem=self.w.man=lambda q: GOOD; self.go("approve-2"); self.assertTrue(os.path.exists("store/episode1_final.ok.json")); self.assertEqual(self.videos(),v)
     def test_contradicting_script_blocks_the_run(self):
         def broken(f):
             e=json.load(open("pipeline/episode1.json")); f(e["shots"]); json.dump(e,open("t.json","w")); return script_lint.lint("t.json",md="none")

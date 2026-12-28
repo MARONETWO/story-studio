@@ -29,10 +29,14 @@ class Studio:
     def finger(self,s):
         """Changes when the script, cast or world changes, so old results are never reused for a new script."""
         return sha(json.dumps([s,[self.cast["cast"][k] for k in s["characters"]],[self.cast["voices"][k] for k in s["characters"]],[self.cast["props"][k] for k in s["props"]],self.cast["common"]],sort_keys=True))
-    def valid(self,s,what):
+    def before(self,s):
+        """Fingerprint of what a chained shot starts from: the clip before it, or its END picture while there is no clip yet."""
+        if not s["chain"]: return "-"
+        p=self.S[s["n"]-2]; return fsha(self.path(p["n"],".mp4" if self.valid(p,"clip") else "_end.png"))
+    def valid(self,s,what,chain=True):
         r=self.st.get("shot%d"%s["n"],{}); f={"start":"_start.png","end":"_end.png","clip":".mp4"}[what]
         ok=r.get("finger")==self.finger(s) and bool(r.get(what)) and r[what]==fsha(self.path(s["n"],f))
-        return ok and (what=="start" or r.get(what+"_from")==self.inputs(s,what))
+        return ok and (not chain or r.get("before")==self.before(s)) and (what=="start" or r.get(what+"_from")==self.inputs(s,what))
     def inputs(self,s,what):
         a=[fsha(self.path(s["n"],"_start.png"))]
         return sha("".join(a+([fsha(self.path(s["n"],"_end.png"))] if what=="clip" else [])))
@@ -40,7 +44,8 @@ class Studio:
         r=self.st.setdefault("shot%d"%s["n"],{})
         if r.get("finger")!=self.finger(s): r.clear(); r["finger"]=self.finger(s)
         r[what]=fsha(f)
-        if what!="start": r[what+"_from"]=self.inputs(s,what)
+        if what=="start": r["before"]=self.before(s)
+        else: r[what+"_from"]=self.inputs(s,what)
         self.save()
     # ---- words given to the picture maker, the video maker and the critics (one source: the shot sheet)
     def people(self,s): return " ".join(self.cast["cast"][k]+"." for k in s["characters"])
@@ -99,7 +104,7 @@ class Studio:
             last=self.path(n-1,"_last.png"); src=self.path(n-1,"_end.png"); prev=self.S[n-2]
             if not self.valid(prev,"end"): raise Stop("shot %d needs a passed shot %d first"%(n,n-1))
             if self.valid(prev,"clip") and os.path.exists(last):
-                near=self.valid(s,"start") and self.valid(s,"end") and checks.diff(checks._im(last),checks._im(sp))<=5
+                near=self.valid(s,"start",False) and self.valid(s,"end",False) and checks.diff(checks._im(last),checks._im(sp))<=5
                 src=sp if near else last   # start on the real last frame, unless the approved picture already matches it
             if fsha(src)!=fsha(sp) or not self.valid(s,"start"):
                 data=open(src,"rb").read(); open(sp,"wb").write(data); self.mark(s,"start",sp)
@@ -143,7 +148,7 @@ class Studio:
         open(ST+"/FINAL_CHECK.txt","w").write(rep); f=ST+"/episode1_final.ok.json"
         if os.path.exists(f): os.remove(f)
         if ok: json.dump({"sha256":hashlib.sha256(open(out,"rb").read()).hexdigest()},open(f,"w"))
-        self.st["film"]=made
+        if ok: self.st["film"]=made   # only a real pass is remembered; otherwise the next run checks the film again
         self.say("Episode finished. Whole-episode check: "+("PASSED" if ok else "NOT PASSED, upload stays locked")); self.save()
 def preflight(ep,cast):
     """Free. Returns a list of problems."""
