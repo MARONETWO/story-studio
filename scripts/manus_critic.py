@@ -16,7 +16,7 @@ def check():
     return s==200
 RAW="https://raw.githubusercontent.com/MARONETWO/story-studio/main/"
 BRIEF=("You are the CRITIC (sometimes the builder) in Story Studio, a solo founder's automated factory for story videos. FIRST read these public files completely, they hold the whole idea, rules, script and data: "
- +" ".join(RAW+f for f in ("docs/MASTER_BRIEF.md","docs/FILMCRAFT.md","docs/LAWS.md","docs/SCRIPT_EP1.md","pipeline/cast.json","pipeline/episode1.json"))
+ +" ".join(RAW+f for f in ("docs/MOHAMMED_WORDS.md","docs/MASTER_BRIEF.md","docs/SCRIPT_STANDARD.md","docs/FILMCRAFT.md","docs/LAWS.md","docs/SCRIPT_EP1.md","pipeline/cast.json","pipeline/episode1.json"))
  +" . Judge only against those documents. If a video or picture file is attached, WATCH and LISTEN to it fully (faces, bodies, camera movement, light, colour, sounds) and judge it against the script fields: reactions, makeup, continuity, lighting, foley, camera beats. Be strict, name exact shot numbers and give exact replacement text. Never ask for or show any key or password. End with VERDICT: PASS or FAIL.\n\nYOUR TASK:\n")
 def upload(path):
     """Upload a local mp4/png to Manus (kept 48 h). Returns file id or None."""

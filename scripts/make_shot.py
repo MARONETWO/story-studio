@@ -73,7 +73,7 @@ def context_card():
       "GOAL: a professional enterprise that mass-produces videos as his livelihood; quality first, money is tight, nothing is wasted. "
       "WHO: ChatGPT/Codex = head and builder; Gemini = video and pictures and critic; Manus = critic at every step and sometimes builder (research, story scraping); Claude = script council, GitHub pushes, reads results. Evidence decides disagreements. "
       "RULES: script first (docs/FILMCRAFT.md); camera moves all the time; character point of view; Ridley Scott style; body moves as a whole; faces always show emotion; narrator speaks first then characters; locked outfits, geography (sea ahead, lighthouse left) and light; no fire; no spending without Mohammed's typed yes naming the amount; never put keys in the repo or chat. "
-      "FULL KNOWLEDGE (public repo, read it): https://github.com/MARONETWO/story-studio -> docs/MASTER_BRIEF.md, docs/FILMCRAFT.md, docs/LAWS.md, docs/SCRIPT_EP1.md, pipeline/cast.json, pipeline/episode1.json.\n=== END CARD ===\n")
+      "FULL KNOWLEDGE (public repo, read it): https://github.com/MARONETWO/story-studio -> docs/MOHAMMED_WORDS.md (read first: his own words), docs/MASTER_BRIEF.md, docs/FILMCRAFT.md, docs/SCRIPT_STANDARD.md, docs/LAWS.md, docs/SCRIPT_EP1.md, pipeline/cast.json, pipeline/episode1.json.\n=== END CARD ===\n")
 def plan_text(ep,n):
     """The full PLAN every critic reads BEFORE judging: story, geography, narrator view, this shot's sheet, neighbours."""
     cast=json.load(open("pipeline/cast.json")); S=ep["shots"]; s=S[n-1]
