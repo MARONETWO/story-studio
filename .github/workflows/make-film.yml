@@ -6,26 +6,25 @@ on:
       confirm:
         description: "yes = go ahead (spends up to the limit below)"
         required: true
-        default: "yes"
+        default: "no"
       max_dollars:
         description: "Spending limit in dollars. 0 = only make faces and voices, spend nothing on video"
         required: true
-        default: "5"
+        default: "0"
       mode:
         description: "mini = Pehle Aap (1 minute vertical comedy, about $2.70). crack = The Small Crack (3-4 minutes, about $10)"
         required: true
         default: "mini"
-  push:
-    paths:
-      - ".github/test-run.txt"
-      - ".github/go.txt"
 
 permissions:
   contents: write
+concurrency:
+  group: paid
+  cancel-in-progress: false
 
 jobs:
   film:
-    if: ${{ github.event_name == 'push' || github.event.inputs.confirm == 'yes' }}
+    if: ${{ github.event.inputs.confirm == 'yes' && github.run_attempt == '1' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -62,11 +61,11 @@ jobs:
           code=$(curl -s -o /dev/null -w "%{http_code}" -H "x-goog-api-key: $GEMINI_API_KEY" "https://generativelanguage.googleapis.com/v1beta/models") || true
           echo "CHECK Gemini key test: HTTP $code (200 = the key works; 400 = Google rejects this key)" | tee -a "$RUNNER_TEMP/run.log"
       - name: Decide spending limit
+        env:
+          MAX: ${{ github.event.inputs.max_dollars }}
         run: |
-          L="${{ github.event.inputs.max_dollars }}"
-          if [ -z "$L" ]; then
-            if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^.github/go.txt$'; then L=5; else L=0; fi
-          fi
+          L="$MAX"; [[ "$L" =~ ^[0-9]+(\.[0-9]+)?$ ]] || L=0
+          awk "BEGIN{exit !($L<=12)}" || L=0
           echo "LIMIT=$L" >> "$GITHUB_ENV"
           echo "Spending limit for this run: $L dollars"
       - name: Make The Small Crack

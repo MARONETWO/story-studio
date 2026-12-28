@@ -27,7 +27,7 @@ Owner: Mohammed (non-technical, phone only, India). He decided: ChatGPT is the h
 - Series bible: series/HARBOR_HOLLOW.md ("The Last Light of Harbor Hollow", 30 daily 45-60 s vertical episodes, kids ~10, premium Pixar-like 3D).
 - Laws: docs/LAWS.md (read it all). Cast: pipeline/cast.json. Episode 1 shot sheets: pipeline/episode1.json (10 shots, camera plan cam_start/cam_end/cam_move, light_state, distance).
 - Pipeline: scripts/make_episode.py (council -> start/end pictures via Nano Banana 3 -> video via Gemini Omni 1.2 Flash between the two pictures -> two critics (Gemini + ChatGPT) -> join_episode.py -> finish_episode.py: narrator TTS + sea bed + mix). make_keyframes.py, make_shot.py (critic2, plan_text, hard_ok), grade_check.py (free brightness/colour check vs shot 1).
-- Trigger a paid run ONLY by pushing .github/make-episode-request.txt (ceiling=, dry_run=, first=, last=, redo=, redo_video=). Free test: push a new number to .github/preflight.txt.
+- The current program is described in AGENTS.md, section PIPELINE v3. Older descriptions of the program in this file are history.
 - Results are on branch ep1-clips (files at its root; also REPORT.md). Shots 1-3 clips exist there (made with the OLD staging: children facing camera).
 
 ## WHAT WENT WRONG (do not repeat)

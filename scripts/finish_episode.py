@@ -1,52 +1,30 @@
 #!/usr/bin/env python3
-"""Keeper narration (Gemini TTS) + mix over the joined episode. Reads keeper lines from pipeline/episode1.json.
-Input: store/shotN.mp4 files. Output: store/episode1_final.mp4. Non-fatal helper: the raw joined episode stays if this fails."""
-import base64, glob, json, os, re, subprocess, sys, urllib.request, urllib.error
-B="https://generativelanguage.googleapis.com/v1beta"; K=os.environ["GEMINI_API_KEY"]
-TTS=os.environ.get("TTS_MODEL","gemini-3.8-flash-tts"); VOICE=os.environ.get("KEEPER_VOICE","Charon")
-def note(t,m): print("::notice title=%s::%s"%(t,str(m).replace("\n"," | ")[:1500]))
+"""Joins the passed clips and lays the Keeper's voice at the seconds written in the script. Free, except the voice itself (paid by make_episode through guard)."""
+import base64, hashlib, os, re, subprocess
+import api
+TTS=os.environ.get("TTS_MODEL","gemini-3.8-flash-tts"); VOICE=os.environ.get("KEEPER_VOICE","Charon"); MAX_SPEED=1.12
+def ff(*a): subprocess.run(["ffmpeg","-v","error","-y",*a],check=True)
 def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]).decode().strip())
-MODE=os.environ.get("TTS_MODE","plain")
-def tts(text,out,mode=None):
-    mode=mode or MODE
-    pre={"say":"Say warmly in a deep, gentle, old British storyteller's voice: ","plain":"","quote":"Narrate the following line only, do not read this instruction. Line: "}[mode]
-    body={"contents":[{"parts":[{"text":pre+text}]}],
-          "generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":VOICE}}}}}
-    r=urllib.request.Request("%s/models/%s:generateContent"%(B,TTS),data=json.dumps(body).encode(),headers={"x-goog-api-key":K,"Content-Type":"application/json"})
-    d=json.load(urllib.request.urlopen(r,timeout=180))
-    for p in d["candidates"][0]["content"]["parts"]:
-        x=p.get("inlineData") or p.get("inline_data")
-        if x:
-            rate=int(re.findall(r"rate=(\d+)",x.get("mimeType","") or x.get("mime_type",""))[0]) if "rate=" in (x.get("mimeType","") or x.get("mime_type","")) else 24000
-            open(out+".pcm","wb").write(base64.b64decode(x["data"]))
-            subprocess.run(["ffmpeg","-v","error","-y","-f","s16le","-ar",str(rate),"-ac","1","-i",out+".pcm","-ar","48000",out],check=True); return
-    raise RuntimeError("no audio in TTS reply: "+json.dumps(d)[:300])
-def main(src="store/episode1_raw.mp4",dst="store/episode1_final.mp4",only=None):
-    ep=json.load(open("pipeline/episode1.json")); t=0.0; inputs=[]; delays=[]
-    for s in ep["shots"]:
-        mp=("store/shot%d.mp4"%s["n"])
-        if not os.path.exists(mp): continue
-        d=dur(mp)
-        if s.get("keeper") and (only is None or s["n"] in only):
-            w="store/keeper%d.wav"%s["n"]
-            if not os.path.exists(w): tts(s["keeper"],w)
-            inputs.append(w); delays.append(int((t+0.3)*1000)); note("Keeper line %d"%s["n"],"%.1f s of speech at %.1f s"%(dur(w),t+0.3))
-        t+=d
-    if not inputs: note("Finish","no keeper lines found"); return
-    vd=dur(src); narr_end=max(delays[i]/1000+dur(inputs[i]) for i in range(len(inputs)))
-    extra=max(0.0,narr_end+0.6-vd)
-    cmd=["ffmpeg","-v","error","-y","-i",src]
-    for w in inputs: cmd+=["-i",w]
-    T=vd+extra
-    fc="".join("[%d:a]adelay=%d|%d[k%d];"%(i+1,delays[i],delays[i],i) for i in range(len(inputs)))
-    fc+="".join("[k%d]"%i for i in range(len(inputs)))+"amix=inputs=%d:normalize=0,apad=whole_dur=%.2f,asplit=2[k1][k2];"%(len(inputs),T)
-    fc+="[0:a]loudnorm=I=-17:TP=-1.5:LRA=11,apad=whole_dur=%.2f[va];"%T
-    fc+="[va][k1]sidechaincompress=threshold=0.04:ratio=5:attack=20:release=400[duck];[duck][k2]amix=inputs=2:duration=first:normalize=0:weights=1 1[mx];"
-    fc+="anoisesrc=d=%.2f:c=brown:r=48000:a=0.5,lowpass=f=500,volume=0.5,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=1.5[bed];[mx][bed]amix=inputs=2:duration=first:normalize=0:weights=1 1[a];"%(T,T-1.5)
-    fc+="[0:v]tpad=stop_mode=clone:stop_duration=%.2f[v]"%extra
-    cmd+=["-filter_complex",fc,"-map","[v]","-map","[a]","-t","%.2f"%(vd+extra),"-c:v","libx264","-preset","veryfast","-crf","20","-c:a","aac",dst]
-    subprocess.run(cmd,check=True)
-    note("Finished episode","%s, %.1f s (video %.1f s + %.1f s hold for the narrator), narrator lines: %d"%(dst,dur(dst),vd,extra,len(inputs)))
-if __name__=="__main__":
-    try: main()
-    except Exception as e: print("::error title=Finish step failed::"+repr(e)[:600]); sys.exit(1)
+def voice_file(n,i,l): return "store/keeper_%d_%d_%s.wav"%(n,i,hashlib.sha256((TTS+VOICE+l["text"]).encode()).hexdigest()[:10])   # new words = new file
+def tts(text,out):
+    x=api.gblob(api.gemini(TTS,[{"text":text}],180,responseModalities=["AUDIO"],speechConfig={"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":VOICE}}}))
+    if not x: raise api.Down("no narrator voice came back")
+    r=re.search(r"rate=(\d+)",x.get("mimeType") or x.get("mime_type") or ""); pcm=out+".pcm"; open(pcm,"wb").write(base64.b64decode(x["data"]))
+    trim="silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+    ff("-f","s16le","-ar",r.group(1) if r else "24000","-ac","1","-i",pcm,"-af",trim,"-ar","48000",out+".part.wav"); os.remove(pcm); os.replace(out+".part.wav",out)
+def build(S,clips,out):
+    D=[dur(c) for c in clips]; cmd=[]; fc=""; t=0.0; V=[]
+    for i,(s,c) in enumerate(zip(S,clips)):
+        cmd+=["-i",c]
+        fc+="[%d:v]scale=720:1280,setsar=1,fps=24,format=yuv420p[v%d];[%d:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=80,afftdn=nr=12:nf=-45,apad,atrim=0:%.3f,afade=t=in:d=0.08,afade=t=out:st=%.3f:d=0.08[a%d];"%(i,i,i,D[i],D[i]-0.08,i)
+        for k,l in enumerate(x for x in s["lines"] if x["who"]=="KEEPER"): V.append((voice_file(s["n"],k,l),t+l["start"],l["end"]-l["start"]+0.3))
+        t+=D[i]
+    n=len(clips); fc+="".join("[v%d][a%d]"%(i,i) for i in range(n))+"concat=n=%d:v=1:a=1[v][c];[c]loudnorm=I=-18:TP=-2:LRA=11,aresample=48000[c0];"%n
+    fc+="anoisesrc=d=%.2f:c=brown:r=48000:a=0.4,lowpass=f=500,volume=0.25,aformat=channel_layouts=stereo,afade=t=in:d=1,afade=t=out:st=%.2f:d=1.5[sea];"%(t,t-1.5); mix="[c0][sea]"
+    for j,(w,at,room) in enumerate(V):
+        cmd+=["-i",w]; sp=min(MAX_SPEED,max(1.0,dur(w)/room))
+        fc+="[%d:a]atempo=%.3f,loudnorm=I=-15:TP=-2,aresample=48000,aformat=channel_layouts=stereo,adelay=%d:all=1[k%d];"%(n+j,sp,at*1000,j); mix+="[k%d]"%j
+    fc+=mix+"amix=inputs=%d:duration=first:normalize=0,alimiter=limit=0.9:level=0[a]"%(2+len(V))
+    ff(*cmd,"-filter_complex",fc,"-map","[v]","-map","[a]","-c:v","libx264","-preset","medium","-crf","19","-c:a","aac","-b:a","160k","-movflags","+faststart",out+".part.mp4")
+    if abs(dur(out+".part.mp4")-t)>0.7: raise RuntimeError("the joined film has the wrong length")
+    os.replace(out+".part.mp4",out)

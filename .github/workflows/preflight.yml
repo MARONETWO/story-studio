@@ -1,40 +1,24 @@
 name: preflight
-# FREE test of the whole chain before any paid run. Triggered by a push to .github/preflight.txt.
-# Checks tools, models, keys, shot sheets, then tests narrator voice + mixing on the saved shot 1 (costs under 1 cent).
+# FREE. Runs by itself on every change to the program or the script. Spends nothing.
 on:
   push:
-    paths: [".github/preflight.txt"]
+    paths: ["scripts/**", "pipeline/**", "docs/SCRIPT_EP1.md", "tests/**", ".github/preflight.txt", ".github/workflows/preflight.yml"]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow
-      - name: Fetch stored files
-        run: git fetch origin ep1-clips:ep1-clips 2>/dev/null && git worktree add store ep1-clips || mkdir store
-      - name: Preflight (free)
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow
+      - run: python3 scripts/script_lint.py
+      - run: python3 tests/test_safety.py
+      - run: bash scripts/load_store.sh
+      - name: Models and keys (free calls only)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          CEILING_USD: "0"
-          DRY_RUN: "1"
-        run: python3 scripts/make_episode.py
-      - name: Test narrator and mix on saved shot 1
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          cp store/shot1.mp4 store/episode1_raw.mp4
-          python3 - <<'PY'
-          import sys; sys.path.insert(0,"scripts")
-          import finish_episode as f
-          for m in ("say","plain","quote"):
-              f.tts("In the town of Harbor Hollow, one light kept every boat safe.","store/t_%s.wav"%m,mode=m)
-              print("::notice title=TTS mode %s::%.1f seconds for a 12-word line"%(m,f.dur("store/t_%s.wav"%m)))
-          f.main(src="store/episode1_raw.mp4",dst="store/test_final.mp4",only=[1])
-          import subprocess
-          print("::notice title=ffprobe::"+subprocess.check_output(["ffprobe","-v","error","-show_entries","stream=codec_type,duration","-of","csv=p=0","store/test_final.mp4"]).decode().replace("\n"," | "))
-          PY
+          MANUS_API_KEY: ${{ secrets.MANUS_API_KEY }}
+        run: printf 'dry_run=yes\n' > request.txt && python3 scripts/make_episode.py request.txt

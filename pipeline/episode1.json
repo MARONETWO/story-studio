@@ -1,390 +1,632 @@
 {
  "title": "The Night the Light Went Out",
  "episode": 1,
+ "version": "v3, Dec 28 2026: one source, one camera move and few must-shows per shot",
+ "narrator_rule": "The Keeper is only a voice, added after the clips are made. He is never seen.",
+ "natural_sound_rule": "Only the natural sounds of the place, of visible movement, and the voices. No music in the clip; music and exact cues are added in the mix.",
+ "look_reference": {
+  "bright": 0.48,
+  "sat": 0.28,
+  "warm": -0.03
+ },
  "shots": [
   {
-   "n": 1,
-   "seconds": 10,
-   "chain": false,
-   "pov": "Sana's hungry fascination with the streak racing across her lunchbox opens onto the harbour and the tiny boat Safia has noticed.",
-   "shot_size": "medium-wide, whole bodies visible, children fill about 45 percent of the frame height",
-   "camera": "0–1 s: begin one smooth crescent track over Sana's right shoulder with the racing streak. 1–1.9 s: reveal the sweeping shaft beyond the box. 1.9–2.9 s: glide beside her expectant profile through the quiet gap. 2.9–5.8 s: carry Sana and Rashad's speaking profil",
-   "emotion": "calm evening with a gentle tease of fun",
-   "place": "wooden pier at blue-hour dusk, the red-and-white lighthouse on the left with its beam sweeping slowly through light mist, calm sea ahead A brass electric signalling lantern hangs on a bracket on the left pier post beside the children (it is unlit until shot 5; no matches, no flame anywhere).",
-   "characters": [
-    "SANA",
-    "RASHAD",
-    "SAFIA"
-   ],
-   "action": "Frame zero: a brilliant lighthouse streak races across Sana's closed, unlatched silver lunchbox. Keeper 0.0–1.9 s: \"One light kept Harbor Hollow safe.\" Ambience alone 1.9–2.9 s. Sana 2.9–3.9 s: \"Is it food?\" Rashad 4.3–5.8 s: \"It's a lighthouse, Sana.\" Sana 6.3–7.8 s: \"...Then I'm hungry.\" At 7.8–10 s Safia notices a tiny fishing boat dipping behind a swell. Safia left, Rashad centre, Sana right, all facing seaward. Fixed brass electric lantern off above the rail shelf. Striped lighthouse sweeping ahead-left. Nobody turns to speak.",
-   "faces": "Sana's delighted hazel eyes and expectant smile collapse into magnificent disappointment. Rashad's green eyes register affectionate disbelief beneath his forehead goggles. Safia suppresses a smile before concern gathers in her blue eyes. Each expression persists beyond its line.",
-   "sound": "Continuous sea, water beneath the pier and soft coastal wind from frame zero. Environmental ambience alone 1.9–2.9 s.; Tin handle taps, jacket compresses, scarf flutters and boards flex outside the quiet gap. Rashad exhales after 7.8 s. No artificial light sound.",
-   "summary": "Dusk at the harbour. Sana asked if the lighthouse is food; Rashad told her it is a lighthouse; she said then she is hungry.",
-   "keeper": "One light kept Harbor Hollow safe.",
+   "seconds": 5,
    "beat": "ordinary life and hook",
-   "mood_track": "emotion: calm with a gentle tease; light and palette: blue-hour dusk, soft cool light, gentle blue-grey and warm lantern accents; music: soft solo accordion, barely there (mix later); location: wooden pier at blue-hour dusk, the red-and-white lighthouse on the left with its",
-   "cam_start": "9:16 close over Sana's right shoulder. A brilliant moving ivory streak crosses her closed silver lunchbox. Beyond the wet rail, the tiny fishing boat pitches in cold blue-grey fog.",
-   "cam_end": "Rear medium over Rashad's right shoulder. Safia left, Sana right, sweeping lighthouse ahead-left, tiny boat ahead. Unlit downward-hooded brass lantern above the centre rail shelf.",
-   "cam_move": "0–1 s: begin one smooth crescent track over Sana's right shoulder with the racing streak. 1–1.9 s: reveal the sweeping shaft beyond the box. 1.9–2.9 s: glide beside her expectant profile through the quiet gap. 2.9–5.8 s: carry Sana and Rashad's speaking profil",
-   "light_state": "The lighthouse is LIT: bright beam sweeping over the sea.",
-   "distance": "",
-   "camera_beats": "0–1 s: begin one smooth crescent track over Sana's right shoulder with the racing streak. 1–1.9 s: reveal the sweeping shaft beyond the box. 1.9–2.9 s: glide beside her expectant profile through the quiet gap. 2.9–5.8 s: carry Sana and Rashad's speaking profiles across the composition. 5.8–7.8 s: curve behind Sana as her whole posture sinks. 7.8–10 s: complete the crescent behind Rashad, revealing Safia watching the pitching boat.",
-   "lighting": "Locked late blue-hour dusk, cold muted blue-grey fog and wet timber. The practical ivory sweep creates the silver streak and brief hair rims. Preserve natural skin and exact outfit colours. No daylight or golden glow.",
-   "ambience": "Continuous sea, water beneath the pier and soft coastal wind from frame zero. Environmental ambience alone 1.9–2.9 s.",
-   "foley": "Tin handle taps, jacket compresses, scarf flutters and boards flex outside the quiet gap. Rashad exhales after 7.8 s. No artificial light sound.",
-   "music": "Post-mix only: curious felt piano enters after 2.9 s, playful cello pluck beneath Rashad, unresolved interval as the boat dips. No music in clip.",
-   "transition_out": "the music thins and the light begins to flicker as the cut to shot 2 comes",
-   "reactions": "Sana hugs the box expectantly. Her question raises Rashad's eyebrows and softens Safia's cheeks. His answer extinguishes Sana's smile; shoulders, hips and knees sink together over planted feet. Her confession earns Rashad's amused exhale. Safia's smile fades as the distant boat dips. Nobody exchanges glances.",
-   "makeup": "All three clean, dry, rosy-cheeked from the sea air, hair neat, a faint salt mist on hair and raincoat shoulders; Sana a little sleepy-hungry; Safia's eyes slightly red-rimmed and bright.",
-   "continuity": "TIME: just after sunset, first light of blue hour. GRADE: warm beam and cool blue sky, brightness reference for the whole episode. SPEECH: Sana, Rashad, Sana in turn, never overlapping; narrator before them. CAMERA: starts ankle height, ends chest height on the three faces (shot 2 starts there).",
-   "changes_v2": "Camera now does all the travelling (behind, out over the sea, turn back); the children stay facing the sea and never turn to each other or the lens; narrator is voice only; 1 s silence after him; the rise-from-ankle idea is replaced by a clear behind-then-front orbit. | ChatGPT director pass (Dec 28 14:20) rewrote this sheet. | Round 4: fixed length, hook, mirror necessity, rendering-risk actions, cliffhanger order. | Round 5: council corrections (sound order, shot 7-8 match cut, cuff, Ridley Scott). | Round 6 final lock. | Round 6 final lock.",
-   "ridley_scott": "Ridley Scott method: a practical sweeping shaft animates wet metal, backlit coastal haze and layered silhouettes. The deliberate travelling arc connects Sana's intimate discovery to the immense harbour."
+   "summary": "A bright streak from the lighthouse slides over Sana's shiny lunchbox. She asks if it is food.",
+   "pov": "Sana: the streak looks delicious to her",
+   "characters": [
+    "SANA",
+    "RASHAD",
+    "SAFIA"
+   ],
+   "place": "the wet wooden pier at late blue-hour dusk, fog over the open sea; a waist-high rail with a broad flat top runs in front of the children",
+   "chain": false,
+   "chain_exception": "first shot",
+   "state_start": {
+    "lighthouse": "lit",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tiny and far out"
+   },
+   "state_end": {
+    "lighthouse": "lit",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tiny and far out"
+   },
+   "lines": [
+    {
+     "who": "KEEPER",
+     "text": "One light kept Harbor Hollow safe.",
+     "start": 0.2,
+     "end": 2.4
+    },
+    {
+     "who": "SANA",
+     "text": "Is it food?",
+     "start": 3.4,
+     "end": 4.5
+    }
+   ],
+   "must_show": [
+    "a bright streak of lighthouse light slides across the closed silver lunchbox",
+    "Sana looks at the glow with hungry delight and speaks"
+   ],
+   "cam_start": "Close behind Sana's right shoulder: the shiny closed lunchbox in her arms fills the lower half, the lit lighthouse is small ahead on the left.",
+   "cam_end": "Side view of Sana's face and Rashad beside her at chest height, both looking out to sea, the lit lighthouse behind them on the left.",
+   "cam_move": "one slow curve from behind Sana's shoulder round to the side of her face",
+   "emotion": "playful curiosity",
+   "faces": "Sana: wide delighted eyes, hungry smile. Rashad: one eyebrow up. Safia: a small hidden smile.",
+   "reactions": "Rashad's eyebrow rises when he hears the question; Safia bites back a smile. Nobody turns.",
+   "lighting": "Cold blue-grey dusk. The only bright thing is the ivory lighthouse beam and its streak on the lunchbox.",
+   "ambience": "Soft waves under the pier, light wind.",
+   "foley": "A small tin tap from the lunchbox, a coat rustle.",
+   "post_sounds": [],
+   "music": "One soft curious piano, starting after the Keeper.",
+   "director_note": "A real moving light source makes the hook: the beam passes through haze and wakes up the wet metal.",
+   "transition": "Straight cut on the same framing.",
+   "n": 1,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
   },
   {
-   "n": 2,
    "seconds": 4,
-   "chain": true,
-   "pov": "Rashad's disbelief as the familiar revolving beam breaks its rhythm and fails to return.",
-   "shot_size": "medium-wide, children about 45 percent of the frame height, same as shot 1",
-   "camera": "0–0.5 s: begin one restrained long-lens push over Rashad's right shoulder. 0.5–1 s: advance through the interrupted sweep and weak return. 1–1.5 s: continue as the practical beam dies. 1.5–2.5 s: sustain the creeping approach through the ambience-only second. ",
-   "emotion": "sudden unease",
-   "place": "same pier and lighthouse; the sweeping beam flickers twice and dies, the lamp goes completely dark A brass electric signalling lantern hangs on a bracket on the left pier post beside the children (it is unlit until shot 5; no matches, no flame anywhere).",
+   "beat": "ordinary life and hook",
+   "summary": "Rashad tells her it is a lighthouse. Sana says then she is hungry.",
+   "pov": "Rashad: fond disbelief at Sana",
    "characters": [
     "SANA",
     "RASHAD",
     "SAFIA"
    ],
-   "action": "No narration or dialogue. The revolving beam stutters at 0.5 s, returns weakly at 1.0 s and dies completely at 1.5 s. Rashad stiffens and tightens his satchel strap before extinction. Sana presses her closed lunchbox to her chest. Safia flinches and holds her breath. Their weight settles through shoulders, hips, knees and planted feet. All watch the tower ahead-left without turning. The distant boat continues pitching. Environmental ambience alone 1.5–2.5 s. A distant foghorn rises gently at 2.5 s. Safia releases her held breath at 3.2–3.8 s.",
-   "faces": "Rashad's amusement disappears into searching disbelief; his jaw tightens. Sana's hazel eyes widen beneath raised brows. Safia's lips part, her blue eyes glistening with frightened recognition. All remain tense after extinction.",
-   "sound": "Continuous sea and wind. Environmental ambience alone 1.5–2.5 s. Distant foghorn enters gently at 2.5 s and carries across the cut.; Leather stretches, lunchbox handle shifts and raincoat rustles before 1.5 s. Safia exhales at 3.2–3.8 s. No artificial blackout sound.",
-   "summary": "The lighthouse beam flickered and died; the children stared up, alarmed.",
-   "keeper": "Then, one foggy night, the light went out.",
+   "place": "the wet wooden pier at late blue-hour dusk, fog over the open sea; a waist-high rail with a broad flat top runs in front of the children",
+   "chain": true,
+   "state_start": {
+    "lighthouse": "lit",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tiny and far out"
+   },
+   "state_end": {
+    "lighthouse": "lit",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tiny and far out"
+   },
+   "lines": [
+    {
+     "who": "RASHAD",
+     "text": "It's a lighthouse, Sana.",
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "who": "SANA",
+     "text": "...Then I'm hungry.",
+     "start": 2.4,
+     "end": 3.7
+    }
+   ],
+   "must_show": [
+    "Rashad speaks first, then Sana, both still looking out to sea",
+    "Sana's shoulders and whole body sink with disappointment"
+   ],
+   "cam_start": "Side view of Sana's face and Rashad beside her at chest height, both looking out to sea, the lit lighthouse behind them on the left.",
+   "cam_end": "Wide view from behind all three children at the rail: Safia left, Rashad centre, Sana right, the lit lighthouse ahead on the left, the tiny boat ahead.",
+   "cam_move": "one slow pull back and round to behind the three children",
+   "emotion": "gentle comedy",
+   "faces": "Rashad: patient, amused. Sana: her smile collapses into deep disappointment. Safia: a warm smile.",
+   "reactions": "Sana's smile fades on the word lighthouse; Rashad breathes out a small laugh after her answer.",
+   "lighting": "Same cold dusk, same lit lighthouse.",
+   "ambience": "Same waves and wind.",
+   "foley": "Rashad's soft breath of a laugh, boards creak.",
+   "post_sounds": [],
+   "music": "Piano with one playful cello pluck after the joke.",
+   "director_note": "The camera leaves the small joke and shows how big the sea is around three small children.",
+   "transition": "Straight cut on the same framing.",
+   "n": 2,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
+  },
+  {
+   "seconds": 4,
    "beat": "the wrong",
-   "mood_track": "emotion: sudden unease; light and palette: cold blue, light draining away; music: music thins to a low sustained note; location: same pier and lighthouse; the sweeping beam flickers twice and dies, the lamp go",
-   "cam_start": "Rear medium over Rashad's right shoulder. Safia left, Sana right, sweeping lighthouse ahead-left, tiny boat ahead. Unlit downward-hooded brass lantern above the centre rail shelf.",
-   "cam_end": "Tight rear shoulder view toward the completely dark lighthouse ahead-left. Safia's braid and mustard collar edge the left foreground. Cold backlit horizon fog and the distant boat remain visible to the right.",
-   "cam_move": "0–0.5 s: begin one restrained long-lens push over Rashad's right shoulder. 0.5–1 s: advance through the interrupted sweep and weak return. 1–1.5 s: continue as the practical beam dies. 1.5–2.5 s: sustain the creeping approach through the ambience-only second. ",
-   "light_state": "The beam flickers twice and the lighthouse goes completely DARK; it stays dark at the end.",
-   "distance": "",
-   "camera_beats": "0–0.5 s: begin one restrained long-lens push over Rashad's right shoulder. 0.5–1 s: advance through the interrupted sweep and weak return. 1–1.5 s: continue as the practical beam dies. 1.5–2.5 s: sustain the creeping approach through the ambience-only second. 2.5–4 s: ease toward stillness on Rashad's disbelief and the dark tower while the distant boat and water continue moving.",
-   "lighting": "Maintain shot 1 exposure. Ivory illumination stutters at 0.5 s, returns weakly at 1.0 s and vanishes at 1.5 s. Cold slate-grey horizon bounce preserves silhouettes and fabric colours. Pier lantern off. Tower stays dark.",
-   "ambience": "Continuous sea and wind. Environmental ambience alone 1.5–2.5 s. Distant foghorn enters gently at 2.5 s and carries across the cut.",
-   "foley": "Leather stretches, lunchbox handle shifts and raincoat rustles before 1.5 s. Safia exhales at 3.2–3.8 s. No artificial blackout sound.",
-   "music": "Post-mix only: piano withdraws by 1.5 s. No music 1.5–2.5 s. Restrained bowed cello enters beneath the distant horn. No music in clip.",
-   "transition_out": "the cello note continues into shot 3",
-   "reactions": "Rashad catches the first interruption. Sana's playfulness drains away during the weak return. Safia flinches at extinction. The others stiffen with her, waiting through the quiet second for another sweep that never comes. Their eyelines remain ahead-left. Safia finally exhales beneath the distant horn.",
-   "makeup": "Same faces, now colour draining from cheeks in the cooler light; mist beads on hair slightly heavier.",
-   "continuity": "TIME: minutes later, dusk deepening to night, fog thickening. GRADE: drops from warm to cold blue-grey as the beam dies; brightness falls. STORY: the light goes out. CAMERA: starts where shot 1 ended, ends low angle looking up at the dark tower (shot 3 starts there).",
-   "changes_v2": "The children no longer turn toward the camera when the lamp dies: the camera goes round to their faces first, then behind them to the dark tower; flicker timing written as bright-dim-bright-dim; no sparks. | ChatGPT director pass (Dec 28 14:20) rewrote this sheet. | Round 4: fixed length, hook, mirror necessity, rendering-risk actions, cliffhanger order. | Round 5: council corrections (sound order, shot 7-8 match cut, cuff, Ridley Scott). | Round 6 final lock. | Round 6 final lock.",
-   "ridley_scott": "Ridley Scott method: extinguishing the practical shaft leaves a monumental tower silhouette rimmed by cold horizon backlight. The restrained long-lens push makes Rashad's interrupted eyeline carry the shock."
+   "summary": "The lighthouse flickers and goes dark. The children freeze.",
+   "pov": "Rashad: the light he trusts does not come back",
+   "characters": [
+    "SANA",
+    "RASHAD",
+    "SAFIA"
+   ],
+   "place": "the wet wooden pier at late blue-hour dusk, fog over the open sea; a waist-high rail with a broad flat top runs in front of the children",
+   "chain": true,
+   "state_start": {
+    "lighthouse": "lit",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tiny and far out"
+   },
+   "state_end": {
+    "lighthouse": "dark",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tiny and far out"
+   },
+   "lines": [],
+   "must_show": [
+    "the lighthouse light flickers and then goes completely dark and stays dark",
+    "all three children stiffen"
+   ],
+   "cam_start": "Wide view from behind all three children at the rail: Safia left, Rashad centre, Sana right, the lit lighthouse ahead on the left, the tiny boat ahead.",
+   "cam_end": "Close behind Rashad's right shoulder, looking past his hair to the dark lighthouse, which now stands large in the upper left.",
+   "cam_move": "one slow push in over Rashad's shoulder toward the tower",
+   "emotion": "sudden unease",
+   "faces": "Rashad: jaw tight. Sana: wide eyes. Safia: lips parted, holding her breath.",
+   "reactions": "Sana presses the lunchbox to her chest; Safia flinches. They keep looking at the tower.",
+   "lighting": "Same dusk. The ivory beam goes; the tower is a black shape against cold horizon fog.",
+   "ambience": "Waves and wind, now lonelier.",
+   "foley": "Coats rustle, one held breath let go.",
+   "post_sounds": [
+    "a distant foghorn, soft, near the end of the shot, carrying into the next shot"
+   ],
+   "music": "Piano stops when the light dies. Silence.",
+   "director_note": "Taking away the only light does the frightening; the tower becomes a silhouette.",
+   "transition": "The foghorn carries over the cut.",
+   "n": 3,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
   },
   {
-   "n": 3,
    "seconds": 6,
-   "chain": true,
-   "pov": "Safia sees how easily the tiny fishing boat could disappear into the enormous dark sea and decides they must help.",
-   "shot_size": "medium-wide, whole bodies visible, children fill about 45 percent of the frame height",
-   "camera": "0–1 s: begin one shallow travelling arc from Rashad's shoulder toward Safia and the returning pinpoint light. 1–2 s: her pointing arm enters beneath the distant boat. 2–3 s: travel alongside her arm into worried profile. 3–4 s: reveal Rashad beyond her, answer",
-   "emotion": "anxious worry with a spark of hope",
-   "place": "same pier at deep blue dusk, very thick heavy fog hides the far water, the lighthouse on the left completely dark with no light at all; very far out, almost lost in the fog and tiny, a small dark wooden fishing boat rocks with a glowing lantern hanging from a hook on its bow A brass electric signalling lantern hangs on a bracket on the left pier post beside the children (it is unlit until shot 5; no matches, no flame anywhere).",
+   "beat": "the challenge",
+   "summary": "Safia sees a tiny boat lost in the fog. Rashad says they need a light he can see.",
+   "pov": "Safia: the sea looks huge and the boat very small",
    "characters": [
     "SAFIA",
-    "RASHAD"
+    "RASHAD",
+    "SANA"
    ],
-   "action": "The tiny cabin lantern reappears through drifting fog, rising and falling with the distant hull. Safia extends an arm toward it, shifting her weight forward behind the rail. Safia 1.0–2.6 s: \"He's lost in the fog!\" Rashad 3.1–5.4 s: \"Then we need a light he can see.\" Sana holds her closed, unlatched lunchbox close. Rashad's eyes drop to the fixed brass pier lantern. Safia follows his eyeline, lowering her arm until her hand rests beside the large electric switch by 5.8 s. The rigid hood points vertically down from ABOVE the broad rail-top shelf. All remain seaward-facing.",
-   "faces": "Safia's trembling lower lip steadies beneath anxious blue eyes. Rashad's shock sharpens into practical concentration. Sana's hazel eyes search the fog, her lips pressed tightly together. Concern remains visible after the dialogue.",
-   "sound": "Continuous sea and wind; the preceding foghorn naturally decays across the water. Small swells wash against the timber piles.; Raincoat unfolds, boots press damp boards, satchel leather creaks, tin handle shifts and Safia's palm settles beside the switch.",
-   "summary": "Fog thick, lighthouse dark. Safia pointed out a tiny lantern far out at sea: a boat lost in the fog. Rashad said they need a light he can see.",
-   "keeper": "",
-   "beat": "the challenge",
-   "mood_track": "emotion: anxious worry with a spark of hope; light and palette: deep blue-grey, thick fog, one tiny warm lantern; music: low sparse cello, lonely; location: same pier at deep blue dusk, very thick heavy fog hides the far water, the light",
-   "cam_start": "Tight rear shoulder view toward the completely dark lighthouse ahead-left. Safia's braid and mustard collar edge the left foreground. Cold backlit horizon fog and the distant boat remain visible to the right.",
-   "cam_end": "Rear three-quarter behind Safia's left shoulder. Safia left, Rashad centre, Sana right holding closed unlatched lunchbox. Safia's hand beside switch. Fixed brass hood ABOVE rail shelf. Tiny boat upper right.",
-   "cam_move": "0–1 s: begin one shallow travelling arc from Rashad's shoulder toward Safia and the returning pinpoint light. 1–2 s: her pointing arm enters beneath the distant boat. 2–3 s: travel alongside her arm into worried profile. 3–4 s: reveal Rashad beyond her, answer",
-   "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "The fishing boat is VERY FAR AWAY: a tiny dot with a pinpoint lantern near the horizon, never close.",
-   "camera_beats": "0–1 s: begin one shallow travelling arc from Rashad's shoulder toward Safia and the returning pinpoint light. 1–2 s: her pointing arm enters beneath the distant boat. 2–3 s: travel alongside her arm into worried profile. 3–4 s: reveal Rashad beyond her, answering without turning. 4–5 s: continue past their concentrated profiles toward the lantern. 5–6 s: finish behind Safia's left shoulder as her hand settles beside the switch at 5.8 s.",
-   "lighting": "Cold mist layers the pier. A dim horizon band rims Safia's mustard collar, braid and arm. Wet timber catches restrained highlights. The boat lantern has a tiny local halo. Lighthouse and pier lantern remain dark.",
-   "ambience": "Continuous sea and wind; the preceding foghorn naturally decays across the water. Small swells wash against the timber piles.",
-   "foley": "Raincoat unfolds, boots press damp boards, satchel leather creaks, tin handle shifts and Safia's palm settles beside the switch.",
-   "music": "Post-mix only: restrained sustained cello with one tentative felt-piano note as Rashad notices the lantern. No music in clip.",
-   "transition_out": "the cello holds as the camera rests on the far lantern",
-   "reactions": "Safia's warning straightens Sana's posture and draws Rashad's brows together. During his answer, Safia steadies her breathing and Sana loosens her embrace slightly. Rashad notices the rigid downward hood. Safia follows the same short downward eyeline and settles her hand beside the switch. Nobody turns toward another speaker.",
-   "makeup": "Faces paler in the cold light, damp mist on cheeks and eyelashes, Safia's eyes wet.",
-   "continuity": "TIME: night, same night, a few minutes after shot 2. GRADE: cold blue-grey, only warm point is the tiny far boat lantern. DIALOGUE: two lines in turn. STORY: the problem is stated. CAMERA: ends in a two-shot of Safia and Rashad (shot 4 starts from this framing).",
-   "changes_v2": "Safia and Rashad no longer turn their faces to each other or the camera; they look at the boat; the camera sweeps to each face; one continuous move instead of crane plus orbit. | ChatGPT director pass (Dec 28 14:20) rewrote this sheet. | Round 4: fixed length, hook, mirror necessity, rendering-risk actions, cliffhanger order. | Round 5: council corrections (sound order, shot 7-8 match cut, cuff, Ridley Scott). | Round 6 final lock. | Round 6 final lock.",
-   "ridley_scott": "Ridley Scott method: layered mist, weathered timber and sky-motivated silver backlight separate Safia's silhouette from the harbour. Her extended arm leads the human eyeline toward the isolated boat."
+   "place": "the wet wooden pier at late blue-hour dusk, fog over the open sea; a waist-high rail with a broad flat top runs in front of the children",
+   "chain": true,
+   "state_start": {
+    "lighthouse": "dark",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tiny and far out"
+   },
+   "state_end": {
+    "lighthouse": "dark",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tiny and far out"
+   },
+   "lines": [
+    {
+     "who": "SAFIA",
+     "text": "He's lost in the fog!",
+     "start": 0.8,
+     "end": 2.4
+    },
+    {
+     "who": "RASHAD",
+     "text": "Then we need a light he can see.",
+     "start": 2.9,
+     "end": 5.5
+    }
+   ],
+   "must_show": [
+    "Safia points one arm out to sea at the tiny boat with its small light",
+    "Safia speaks first, then Rashad"
+   ],
+   "cam_start": "Close behind Rashad's right shoulder, looking past his hair to the dark lighthouse, which now stands large in the upper left.",
+   "cam_end": "Side view close on Safia at the left end of the rail, one arm pointing out to sea, the tiny boat with its one small light in the fog beyond her hand.",
+   "cam_move": "one slow slide to the left from Rashad's shoulder to Safia's side",
+   "emotion": "worry with a spark of hope",
+   "faces": "Safia: worried, eyes shining. Rashad: thinking hard. Sana: searching the fog.",
+   "reactions": "Rashad and Sana look harder at the sea when Safia speaks; Safia listens without turning.",
+   "lighting": "Cold blue-grey fog. One pinpoint of light on the far boat. Lighthouse dark.",
+   "ambience": "Waves, wind.",
+   "foley": "Raincoat sleeve moves, boards press.",
+   "post_sounds": [
+    "the foghorn from the last shot fades away"
+   ],
+   "music": "One low cello, very sparse.",
+   "director_note": "Layers of fog and one tiny real light make the distance felt.",
+   "transition": "Straight cut on the same framing.",
+   "n": 4,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
   },
   {
-   "n": 4,
    "seconds": 6,
-   "chain": true,
-   "pov": "Safia watches Rashad's frustration become hope as Sana's lunchbox lid catches the cold sky beneath the immovable lantern.",
-   "shot_size": "medium-wide, whole bodies visible, children about 45 percent of the frame height, same as before",
-   "camera": "0–1 s: begin one descending oblique glide from Safia's shoulder toward the bolted bracket beneath Rashad's frustrated profile. 1–2 s: reveal the hood and shelf as Sana sets down the box. 2–3.4 s: descend with her single opening gesture and biscuit announcement",
-   "emotion": "tense hope: an idea is born",
-   "place": "same pier, same thick fog, same dark lighthouse, far tiny lantern still glimmering out at sea A brass electric signalling lantern hangs on a bracket on the left pier post beside the children (it is unlit until shot 5; no matches, no flame anywhere).",
+   "beat": "the idea",
+   "summary": "The pier lamp only shines down. Sana opens her lunchbox for a biscuit and the shiny lid gives Rashad the idea.",
+   "pov": "Rashad: frustration turns into an idea",
    "characters": [
     "RASHAD",
     "SANA",
     "SAFIA"
    ],
-   "action": "Rashad studies the bolted downward hood. Rashad 0.2–1.9 s: \"It's fixed. Straight down!\" Sana sets her unlatched lunchbox flat on the broad rail-top shelf, hinge seaward, free edge toward the children. Sana 2.2–3.4 s: \"I'm having a biscuit.\" She lifts the child-facing free edge by its outer rim. The friction hinge holds at 45° to horizontal, landward free edge high and seaward hinge low. The polished exterior faces upward and seaward beneath the unlit hood. A cold glint crosses it. Rashad 4.2–5.8 s: \"Sana, hold it right there!\" Safia's hand stays beside the switch. Goggles untouched.",
-   "faces": "Rashad's frustrated calculation becomes astonished delight. Sana's determined hunger gives way to puzzled pride. Safia's guarded hope lifts her eyebrows and softens her mouth. All three retain their emerging excitement.",
-   "sound": "Continuous water beneath the pier, coastal wind through the rails and distant rolling surf. No abrupt atmospheric change.; Tin base settles on timber, friction hinge squeaks softly, jacket fabric shifts and satchel strap creaks. No switch click yet.",
-   "summary": "Rashad pulled his goggles down and said the lantern light must be bounced; Sana's shiny lunchbox lid became the idea; Rashad called Sana a genius.",
-   "keeper": "",
-   "beat": "the idea",
-   "mood_track": "emotion: tense hope: an idea is born; light and palette: cool blue with bright metal glints; music: quiet curious plucked strings, rising a little; location: same pier, same thick fog, same dark lighthouse, far tiny lantern still glimmeri",
-   "cam_start": "Rear three-quarter behind Safia's left shoulder. Safia left, Rashad centre, Sana right holding closed unlatched lunchbox. Safia's hand beside switch. Fixed brass hood ABOVE rail shelf. Tiny boat upper right.",
-   "cam_end": "Low oblique across rail shelf. Unlit hood centred above polished 45° lid. Seaward hinge low, landward free edge high, exterior facing upward and seaward. Safia's hand beside switch; Rashad delighted above.",
-   "cam_move": "0–1 s: begin one descending oblique glide from Safia's shoulder toward the bolted bracket beneath Rashad's frustrated profile. 1–2 s: reveal the hood and shelf as Sana sets down the box. 2–3.4 s: descend with her single opening gesture and biscuit announcement",
-   "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "If the boat is visible it is still VERY FAR away, tiny.",
-   "camera_beats": "0–1 s: begin one descending oblique glide from Safia's shoulder toward the bolted bracket beneath Rashad's frustrated profile. 1–2 s: reveal the hood and shelf as Sana sets down the box. 2–3.4 s: descend with her single opening gesture and biscuit announcement. 3.4–4.2 s: catch the sky reflection as the hinge holds at 45°. 4.2–5.8 s: carry Rashad's excited profile above the stationary lid. 5.8–6 s: finish low across the shelf, preserving alignment.",
-   "lighting": "Locked cold blue-hour exposure. A narrow sky reflection crosses the flat polished exterior. Wet brass remains subdued. Both fixed lights stay extinguished. The distant boat's cabin lantern remains faintly visible.",
-   "ambience": "Continuous water beneath the pier, coastal wind through the rails and distant rolling surf. No abrupt atmospheric change.",
-   "foley": "Tin base settles on timber, friction hinge squeaks softly, jacket fabric shifts and satchel strap creaks. No switch click yet.",
-   "music": "Post-mix only: questioning felt-piano notes over quiet plucked cello, opening into discovery beneath Rashad's final line. No music in clip.",
-   "transition_out": "pizzicato continues",
-   "reactions": "Rashad's explanation draws Safia's eyes to the bolted hood. Sana's biscuit announcement earns a fleeting incredulous eyebrow from Rashad. The glint widens his eyes. His discovery stops Sana at the correct angle; her cheeks lift proudly. She braces the box at its side, clear of both light paths. Safia steadies herself beside the switch.",
-   "makeup": "Rashad's goggles down over his eyes, smudge-free; Sana's cheeks flushed with pride; everyone damp with mist.",
-   "continuity": "TIME: same night. GRADE: cold blue-grey, the only bright spot is the silver lid. OUTFITS: unchanged. DIALOGUE: Rashad, Sana, Rashad in turn. STORY: the idea. CAMERA: begins on the shot 3 two-shot framing and ends on the shiny lid.",
-   "changes_v2": "Rashad's line shortened to fit 6 s; the camera moves across to the lid instead of anyone turning; no extra hand mirror; no turning toward the camera. | ChatGPT director pass (Dec 28 14:20) rewrote this sheet. | Round 4: fixed length, hook, mirror necessity, rendering-risk actions, cliffhanger order. | Round 5: council corrections (sound order, shot 7-8 match cut, cuff, Ridley Scott). | Round 6 final lock. | Round 6 final lock.",
-   "ridley_scott": "Ridley Scott method: weathered brass and reflective tin explain the mechanical problem through practical detail. The descending camera follows Safia's eyeline into a cold highlight against maritime haze."
-  },
-  {
+   "place": "the wet wooden pier at late blue-hour dusk, fog over the open sea; a waist-high rail with a broad flat top runs in front of the children",
+   "chain": true,
+   "state_start": {
+    "lighthouse": "dark",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tiny and far out"
+   },
+   "state_end": {
+    "lighthouse": "dark",
+    "pier_lamp": "off",
+    "lunchbox": "on the rail under the lamp, lid tilted like a ramp",
+    "boat": "tiny and far out"
+   },
+   "lines": [
+    {
+     "who": "RASHAD",
+     "text": "It's fixed. Straight down!",
+     "start": 0.3,
+     "end": 2.0
+    },
+    {
+     "who": "SANA",
+     "text": "I'm having a biscuit.",
+     "start": 2.4,
+     "end": 3.8
+    },
+    {
+     "who": "RASHAD",
+     "text": "Sana, hold it right there!",
+     "start": 4.2,
+     "end": 5.8
+    }
+   ],
+   "must_show": [
+    "the lunchbox sits on the flat rail top under the brass lamp hood",
+    "Sana lifts the flat shiny lid so it tilts like a ramp"
+   ],
+   "cam_start": "Side view close on Safia at the left end of the rail, one arm pointing out to sea, the tiny boat with its one small light in the fog beyond her hand.",
+   "cam_end": "Low close view along the flat rail top: the brass lamp hood above, the shiny lunchbox lid tilted under it, the children's faces above the lid.",
+   "cam_move": "one slow glide down and right along the rail to the lunchbox",
+   "emotion": "tense hope",
+   "faces": "Rashad: frustrated, then thrilled. Sana: hungry, then puzzled and proud. Safia: hope waking.",
+   "reactions": "Rashad's eyes widen when the lid shines; Sana stops with the lid held still.",
+   "lighting": "Same cold dusk. The lid catches a pale piece of sky. Lamp off.",
+   "ambience": "Water under the pier, wind.",
+   "foley": "Tin set down on wood, a small hinge squeak.",
+   "post_sounds": [],
+   "music": "A few curious plucked strings.",
+   "director_note": "An everyday object explains the whole idea with one cold glint.",
+   "transition": "Straight cut on the same framing.",
    "n": 5,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
+  },
+  {
    "seconds": 5,
-   "chain": true,
-   "pov": "Safia trusts the improvised mirror and commits to the rescue, watching the redirected light clear the end of the pier.",
-   "shot_size": "medium shot of the three children and three pier posts, same size as before",
-   "camera": "0–1 s: begin one rising curve beside the braced lid beneath the fixed hood. 1–2 s: carry Safia's determined profile above the switch during her line. 2–3 s: pass the housing as toggle, click, vertical illumination and outward reflection occur together at 2.4 s",
-   "emotion": "determined hope",
-   "place": "same pier in the fog; Sana stands at the left post holding her open silver lunchbox with its shiny lid angled toward the sea; the brass signalling lantern hangs on the bracket beside her; no matches, no flame, no extra mirrors.",
-   "characters": [
-    "SAFIA",
-    "RASHAD",
-    "SANA"
-   ],
-   "action": "Sana braces the box at its side, clear of both light paths. Its base rests flat; the friction hinge holds the lid at 45° to horizontal, seaward hinge low and landward free edge high. Safia 0.8–2.2 s: \"Let's light it up.\" At exactly 2.4 s she toggles the large electric switch. Neutral-white light falls vertically from the fixed hood onto the polished lid's centre and reflects horizontally seaward above the unobstructed shelf. Rashad watches the alignment. The lantern cannot swivel; without the lid its light would strike only the shelf. All remain safely behind the rail.",
-   "faces": "Safia's steady jaw and brave concentration become bright hope. Sana's knitted brows and pursed lips show her determination to keep the box steady. Rashad holds his breath, green eyes widening beneath his forehead goggles.",
-   "sound": "Steady sea, soft wind and small swells washing the pier. Preserve the same acoustic space underneath Safia's gentle line.; Box bears softly against timber, sleeves rub, broad electric switch clicks exactly at 2.4 s and the rail creaks. No invented beam sound.",
-   "summary": "Safia switched on the pier lantern and aimed it at Sana's shiny lunchbox lid; she said let's light it up.",
-   "keeper": "",
    "beat": "the plan in action",
-   "mood_track": "emotion: determined hope; light and palette: cool dusk with a warm glow starting; music: plucked strings steadier, slow heartbeat rhythm; location: same pier in the fog; a small hand mirror, Rashad's goggles and Sana's lunchbox ",
-   "cam_start": "Low oblique across rail shelf. Unlit hood centred above polished 45° lid. Seaward hinge low, landward free edge high, exterior facing upward and seaward. Safia's hand beside switch; Rashad delighted above.",
-   "cam_end": "Close over Safia's left shoulder. Bolted hood shines vertically onto the 45° lid, seaward hinge low, landward edge high. Light reflects horizontally seaward through local mist. Tiny boat ahead, dark tower ahead-left.",
-   "cam_move": "0–1 s: begin one rising curve beside the braced lid beneath the fixed hood. 1–2 s: carry Safia's determined profile above the switch during her line. 2–3 s: pass the housing as toggle, click, vertical illumination and outward reflection occur together at 2.4 s",
-   "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "If the boat is visible it is still very far away, tiny.",
-   "camera_beats": "0–1 s: begin one rising curve beside the braced lid beneath the fixed hood. 1–2 s: carry Safia's determined profile above the switch during her line. 2–3 s: pass the housing as toggle, click, vertical illumination and outward reflection occur together at 2.4 s. 3–4 s: expose the horizontal shaft leaving the lid seaward. 4–5 s: complete the curve beside Safia's shoulder with both legs of the light path readable against local mist.",
-   "lighting": "Locked blue-grey dusk. At 2.4 s the vertical electric beam strikes the 45° lid; its upward-seaward surface normal redirects light horizontally seaward. Modest reflected face fill. No exposure shift, flames or tower light.",
-   "ambience": "Steady sea, soft wind and small swells washing the pier. Preserve the same acoustic space underneath Safia's gentle line.",
-   "foley": "Box bears softly against timber, sleeves rub, broad electric switch clicks exactly at 2.4 s and the rail creaks. No invented beam sound.",
-   "music": "Post-mix only: restrained cello under a rising felt-piano phrase, opening gently at 2.4 s with the reflected light. No music in clip.",
-   "transition_out": "the string note swells into shot 6",
-   "reactions": "Safia's quiet confidence steadies Sana's posture. Rashad watches the meeting point of hood and lid. At the 2.4 s click, Sana maintains her grip rather than celebrating. Safia's eyes brighten as the reflected light clears the rail. Rashad exhales into a growing smile, still watching the outward path.",
-   "makeup": "Safia's jaw set, eyes shining in the lantern glow; Sana's brow furrowed.",
-   "continuity": "TIME: same night. GRADE: cold fog with ONE warm light (the lantern). PROPS: only the pier lantern and the lunchbox lid; no match, no flame, no extra mirrors. STORY: the plan starts. CAMERA: ends following the reflected beam out to sea (shot 6 starts there).",
-   "changes_v2": "Same match-free plan; the camera does the orbit round to Safia's face instead of her turning. | ChatGPT director pass (Dec 28 14:20) rewrote this sheet. | Round 4: fixed length, hook, mirror necessity, rendering-risk actions, cliffhanger order. | Round 5: council corrections (sound order, shot 7-8 match cut, cuff, Ridley Scott). | Round 6 final lock. | Round 6 final lock.",
-   "ridley_scott": "Ridley Scott method: one motivated practical creates readable shafts through local haze and controlled reflections on wet brass. The rising camera follows Safia's eyeline through the physical cause and effect."
-  },
-  {
-   "n": 6,
-   "seconds": 5,
-   "chain": true,
-   "pov": "Safia follows the redirected light into the fog, waiting for the smallest sign that Captain Barnaby has seen them.",
-   "shot_size": "wide shot along the pier toward the sea",
-   "camera": "0–1.2 s: begin one lateral glide along Safia's shoulder and the redirected light path. 1.2–2.3 s: follow the horizontal reflection through local sea spray. 2.3–3.3 s: ease along the boat's eyeline through the ambience-only second. 3.3–4.2 s: capture answering ",
-   "emotion": "wonder and relief",
-   "place": "the reflected beam from the shiny lunchbox lid cuts one bright straight path across the thick fog toward the far boat; far out the boat's lantern flashes twice in reply",
+   "summary": "Safia switches on the pier lamp. The tilted lid throws the light out to sea.",
+   "pov": "Safia: she decides to be brave",
    "characters": [
     "SAFIA",
     "RASHAD",
     "SANA"
    ],
-   "action": "Keeper 0.0–2.3 s: \"Remember: shiny things bounce light.\" The fixed hood shines vertically onto the steady 45° lid, seaward hinge low and landward free edge high. The polished upward-seaward exterior reflects light horizontally toward the boat. Sana braces the box without blocking either path. Ambience alone 2.3–3.3 s. The distant cabin lantern answers with two distinct flashes at 3.4 and 3.9 s. The hull begins turning toward the signal but remains far offshore. Relief spreads through the children's profiles. The camera passes behind the broad outer timber post, concealing the elapsed journey home. No character dialogue.",
-   "faces": "Safia's breathless anticipation becomes a tear-bright smile. Sana shows amazed, proud relief without losing concentration. Rashad's tense mouth opens into a broad grin. Their expressions remain hopeful until the post conceals them.",
-   "sound": "Unbroken water and wind. Environmental ambience alone 2.3–3.3 s. A gentle swell reaches the outer post near the cut.; Sleeves shift and rail creaks before 2.3 s. Water laps against timber; relieved breaths follow the second flash. No sound from distant light.",
-   "summary": "The reflected beam crossed the fog and the boat's lantern flashed twice in answer.",
-   "keeper": "Remember: shiny things bounce light.",
-   "beat": "the win and bulb moment",
-   "mood_track": "emotion: wonder and relief; light and palette: golden light path against blue fog; music: soft swelling accordion and strings, warm; location: the lantern light bounces from mirror to mirror along the posts, making one brig",
-   "cam_start": "Close over Safia's left shoulder. Bolted hood shines vertically onto the 45° lid, seaward hinge low, landward edge high. Light reflects horizontally seaward through local mist. Tiny boat ahead, dark tower ahead-left.",
-   "cam_end": "The broad outer timber post fills the vertical frame. Distinct wet vertical grain, a weathered knot and a narrow silver moisture streak provide the matching image for the concealed time cut.",
-   "cam_move": "0–1.2 s: begin one lateral glide along Safia's shoulder and the redirected light path. 1.2–2.3 s: follow the horizontal reflection through local sea spray. 2.3–3.3 s: ease along the boat's eyeline through the ambience-only second. 3.3–4.2 s: capture answering ",
-   "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "The boat is tiny and very far away at the end of the light path.",
-   "camera_beats": "0–1.2 s: begin one lateral glide along Safia's shoulder and the redirected light path. 1.2–2.3 s: follow the horizontal reflection through local sea spray. 2.3–3.3 s: ease along the boat's eyeline through the ambience-only second. 3.3–4.2 s: capture answering flashes at 3.4 and 3.9 s as the distant hull begins turning. 4.2–5 s: glide past the children's relieved profiles until the broad wet timber post completely occludes the frame.",
-   "lighting": "Same cold exposure. The reflected shaft appears only where nearby mist catches it, fading naturally with distance. Two pinpoint offshore flashes at 3.4 and 3.9 s. No glowing road through fog. Lighthouse completely dark.",
-   "ambience": "Unbroken water and wind. Environmental ambience alone 2.3–3.3 s. A gentle swell reaches the outer post near the cut.",
-   "foley": "Sleeves shift and rail creaks before 2.3 s. Water laps against timber; relieved breaths follow the second flash. No sound from distant light.",
-   "music": "Post-mix only: withdraw completely for 2.3–3.3 s. Introduce a soft hopeful piano-and-cello interval after 3.9 s. No music in clip.",
-   "transition_out": "the theme resolves warm into shot 7",
-   "reactions": "All three wait through the Keeper's line and the quiet second. The first flash lifts Safia's eyebrows. The second releases Rashad's breath and brings a smile to Sana's cheeks. Their eyes remain on the boat; Sana keeps the box steady. Relief settles naturally through shoulders and knees over planted feet.",
-   "makeup": "Golden light on wet cheeks, wide shining eyes, hair lifted by wind.",
-   "continuity": "TIME: same night. GRADE: cold fog with one golden-white beam; lighthouse still dark. STORY: the signal works and the boat answers. SPEECH: narrator only. CAMERA: starts at the lid and ends on the three amazed faces.",
-   "changes_v2": "Narration shortened to a 5-word lesson that fits 5 s; the camera shows the faces by moving, not by the children turning. | ChatGPT director pass (Dec 28 14:20) rewrote this sheet. | Round 4: fixed length, hook, mirror necessity, rendering-risk actions, cliffhanger order. | Round 5: council corrections (sound order, shot 7-8 match cut, cuff, Ridley Scott). | Round 6 final lock. | Round 6 final lock.",
-   "ridley_scott": "Ridley Scott method: foreground machinery, backlit maritime haze and the distant answering practical create layered depth. Safia's eyeline connects the reflection to the emotional payoff before the natural timber wipe."
+   "place": "the wet wooden pier at late blue-hour dusk, fog over the open sea; a waist-high rail with a broad flat top runs in front of the children",
+   "chain": true,
+   "state_start": {
+    "lighthouse": "dark",
+    "pier_lamp": "off",
+    "lunchbox": "on the rail under the lamp, lid tilted like a ramp",
+    "boat": "tiny and far out"
+   },
+   "state_end": {
+    "lighthouse": "dark",
+    "pier_lamp": "on",
+    "lunchbox": "on the rail under the lamp, lid tilted like a ramp",
+    "boat": "tiny and far out"
+   },
+   "lines": [
+    {
+     "who": "SAFIA",
+     "text": "Let's light it up.",
+     "start": 0.5,
+     "end": 2.0
+    }
+   ],
+   "must_show": [
+    "the brass lamp comes on after Safia speaks and shines straight down on the lid",
+    "a soft beam leaves the lid out over the sea"
+   ],
+   "cam_start": "Low close view along the flat rail top: the brass lamp hood above, the shiny lunchbox lid tilted under it, the children's faces above the lid.",
+   "cam_end": "View over the lid toward the sea: white lamp light falls on the tilted lid and a soft beam leaves it over the dark water, the tiny boat far ahead.",
+   "cam_move": "one slow rise from the rail up and over the lid toward the sea",
+   "emotion": "determined hope",
+   "faces": "Safia: steady and brave. Sana: brow knitted, holding still. Rashad: holding his breath.",
+   "reactions": "All three brighten when the light leaves the lid.",
+   "lighting": "Same dusk. One white electric lamp, a small pool of light, a soft beam in the mist. Lighthouse dark.",
+   "ambience": "Waves, soft wind.",
+   "foley": "Sleeves move, the rail creaks.",
+   "post_sounds": [
+    "one switch click exactly when the lamp comes on"
+   ],
+   "music": "A rising piano phrase, starting with the light.",
+   "director_note": "One practical lamp, haze and a mirror: the viewer sees cause and effect.",
+   "transition": "Straight cut on the same framing.",
+   "n": 6,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
   },
   {
-   "n": 7,
-   "seconds": 7,
+   "seconds": 5,
+   "beat": "the win and the useful idea",
+   "summary": "The boat blinks its light back. The children smile with relief.",
+   "pov": "Safia: waiting for one small sign",
+   "characters": [
+    "SAFIA",
+    "RASHAD",
+    "SANA"
+   ],
+   "place": "the wet wooden pier at late blue-hour dusk, fog over the open sea; a waist-high rail with a broad flat top runs in front of the children",
    "chain": true,
-   "pov": "Sana's affectionate disbelief at Barnaby's explanation gives way to renewed concern when Safia draws attention to the dark tower.",
-   "shot_size": "medium-wide, whole bodies visible",
-   "camera": "0–0.8 s: one lateral track clears the matching timber post, revealing Barnaby safely aboard. 0.8–2.4 s: travel beside his indignant profile and obvious cap. 2.4–3.9 s: drift toward Sana's deadpan expression through her line. 3.9–4.9 s: carry Barnaby's lifted e",
-   "emotion": "warm relief turning to laughter",
-   "place": "the same pier; the small fishing boat is already alongside the pier, tied up by Barnaby; the fog is thinner now A brass electric signalling lantern hangs on a bracket on the left pier post beside the children (it is unlit until shot 5; no matches, no flame anywhere).",
+   "state_start": {
+    "lighthouse": "dark",
+    "pier_lamp": "on",
+    "lunchbox": "on the rail under the lamp, lid tilted like a ramp",
+    "boat": "tiny and far out"
+   },
+   "state_end": {
+    "lighthouse": "dark",
+    "pier_lamp": "on",
+    "lunchbox": "on the rail under the lamp, lid tilted like a ramp",
+    "boat": "tiny and far out"
+   },
+   "lines": [
+    {
+     "who": "KEEPER",
+     "text": "Remember: shiny things bounce light.",
+     "start": 0.2,
+     "end": 2.6
+    }
+   ],
+   "must_show": [
+    "the tiny far boat blinks its light in answer",
+    "the three children smile with relief"
+   ],
+   "cam_start": "View over the lid toward the sea: white lamp light falls on the tilted lid and a soft beam leaves it over the dark water, the tiny boat far ahead.",
+   "cam_end": "Close front three-quarter view of the three faces lit softly from below by the lid, all looking out to sea past the camera, smiling with relief.",
+   "cam_move": "one slow drift out over the water and round to the children's faces",
+   "emotion": "wonder and relief",
+   "faces": "Safia: a bright smile, wet eyes. Sana: proud. Rashad: a wide grin.",
+   "reactions": "They wait, then each breathes out and smiles after the boat answers.",
+   "lighting": "Same dusk. White light from the lid touches the faces. Lighthouse dark.",
+   "ambience": "Waves, wind.",
+   "foley": "Three relieved breaths.",
+   "post_sounds": [],
+   "music": "Warm piano and cello after the boat answers.",
+   "director_note": "The camera goes out to sea and looks back, so nobody needs to turn.",
+   "transition": "Cut forward in time: the boat has come in.",
+   "n": 7,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
+  },
+  {
+   "seconds": 7,
+   "beat": "comic relief",
+   "summary": "Captain Barnaby is safe beside the pier. He says he was only looking for his hat; it is on his head. Safia sees the tower is still dark.",
+   "pov": "Sana: dry amusement, then worry",
    "characters": [
     "BARNABY",
     "SANA",
     "SAFIA",
     "RASHAD"
    ],
-   "action": "After elapsed time, Barnaby's green boat is securely moored beside the pier end, rolling gently. He stands aboard facing the harbour entrance, blue knit cap on his head, both hands gripping the gunwale. Sana holds her closed lunchbox. Pier lantern off. Barnaby 0.8–2.4 s: \"Lost? Just looking for my hat!\" Sana 3.0–3.9 s, deadpan: \"On your head.\" Barnaby's eyes lift beneath his brim; his cheeks puff into a sheepish grin. Safia 4.9–6.2 s, softly urgent: \"The light's still out!\" Their eyes lift toward the dark lighthouse ahead-left. Nobody turns to speak. Sana's concerned profile anchors the match cut.",
-   "faces": "Barnaby's weathered face moves from wounded dignity to delighted embarrassment, then concern. Sana wears perfectly dry amusement. Rashad suppresses laughter. Safia's relieved smile tightens into urgency. Barnaby's white beard and blue cap remain unmistakable.",
-   "sound": "Continuous sea with gently introduced hull wash and wind. After 6.2 s soften the exterior bed toward the enclosed stairwell acoustic.; Fenders rub, rope strains, deck creaks, hands grip timber, tin handle shifts. Restrained laughter and Barnaby's sheepish exhale before Safia speaks.",
-   "summary": "Captain Barnaby arrived safely and said he was only looking for his hat; Sana said it was on his head.",
-   "keeper": "",
-   "beat": "comic relief",
-   "mood_track": "emotion: warm relief turning to laughter; light and palette: thinner fog, softer warm light; music: light playful accordion; location: the same pier; the small fishing boat has come close along the light path and bu",
-   "cam_start": "The broad outer timber post fills the vertical frame. Distinct wet vertical grain, a weathered knot and a narrow silver moisture streak provide the matching image for the concealed time cut.",
-   "cam_end": "Medium close right-side profile of Sana, ponytail upper right, silver lunchbox beneath left arm, concerned eyes raised ahead-left. Dark lighthouse beyond her against cold fog. Match her silhouette and scale.",
-   "cam_move": "0–0.8 s: one lateral track clears the matching timber post, revealing Barnaby safely aboard. 0.8–2.4 s: travel beside his indignant profile and obvious cap. 2.4–3.9 s: drift toward Sana's deadpan expression through her line. 3.9–4.9 s: carry Barnaby's lifted e",
-   "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "The boat has now arrived and is close at the pier.",
-   "camera_beats": "0–0.8 s: one lateral track clears the matching timber post, revealing Barnaby safely aboard. 0.8–2.4 s: travel beside his indignant profile and obvious cap. 2.4–3.9 s: drift toward Sana's deadpan expression through her line. 3.9–4.9 s: carry Barnaby's lifted eyes and sheepish grin through the layered frame. 4.9–6.2 s: pass Safia's urgent profile without obstruction. 6.2–7 s: ease alongside Sana's raised eyeline for a profile match cut, not another wipe.",
-   "lighting": "Same dusk grade. A shielded boat lamp edges Barnaby's beard with subdued ivory light. Cool reflections move beneath the hull. Pier lantern off, lighthouse black. Cold sky rims Sana's ponytail and jacket.",
-   "ambience": "Continuous sea with gently introduced hull wash and wind. After 6.2 s soften the exterior bed toward the enclosed stairwell acoustic.",
-   "foley": "Fenders rub, rope strains, deck creaks, hands grip timber, tin handle shifts. Restrained laughter and Barnaby's sheepish exhale before Safia speaks.",
-   "music": "Post-mix only: playful piano and plucked cello beneath the hat exchange, yielding to one unresolved bowed note under Safia. No music in clip.",
-   "transition_out": "the tense low note carries into the stairs",
-   "reactions": "Sana's answer lifts Barnaby's eyes toward his blue brim. His cheeks puff before a broad sheepish grin appears. Both hands remain gripping the gunwale. Rashad suppresses a laugh. Safia's warning extinguishes their amusement. Sana hugs the lunchbox closer; Barnaby's grin fades. Their attention settles on the unlit tower.",
-   "makeup": "Barnaby weathered, damp white beard, blue cap crooked, ruddy cheeks; children's faces relieved, flushed.",
-   "continuity": "TIME: same night, slightly later; fog thinner, soft moon glow. GRADE: still cold blue-grey, brightness a little above shot 6 but below shot 1. OUTFITS: Barnaby white beard, blue cap, navy coat. DIALOGUE: four lines in turn. STORY: relief then new question. CAMERA: ends running to the tower door (shot 8 starts there).",
-   "changes_v2": "Barnaby arrives in front of the children so nobody turns; the run to the door is cut (next shot starts inside the tower door); camera goes to the boat's point of view. | ChatGPT director pass (Dec 28 14:20) rewrote this sheet. | Round 4: fixed length, hook, mirror necessity, rendering-risk actions, cliffhanger order. | Round 5: council corrections (sound order, shot 7-8 match cut, cuff, Ridley Scott). | Round 6 final lock. | Round 6 final lock.",
-   "ridley_scott": "Ridley Scott method: the shielded boat practical edges Barnaby's weathered silhouette against moving water. Cold backlight isolates Sana's concerned profile for a human-eyeline match cut."
-  },
-  {
-   "n": 8,
-   "seconds": 4,
+   "place": "the wet wooden pier at late blue-hour dusk, fog over the open sea; a waist-high rail with a broad flat top runs in front of the children; Captain Barnaby's small green boat is tied up right beside the pier",
    "chain": false,
-   "pov": "Sana's breathless anticipation after the climb as she faces the dark doorway of a room that should be blazing with light.",
-   "shot_size": "medium-wide, children small in the frame",
-   "camera": "0–1 s: begin one shallow rising arc from Sana's matched right-side profile, preserving her raised eyeline while the stairwell establishes the location change. 1–2 s: glide past her ponytail, revealing the tucked lunchbox and Rashad's satchel. 2–3 s: continue b",
-   "emotion": "urgent suspense",
-   "place": "starting at the open lighthouse door at the foot of the tower, then up the long spiral stair of old iron and brick, dim blue light; the shot ends at the top step just before the lamp-room doorway",
-   "characters": [
-    "SAFIA",
-    "RASHAD",
-    "SANA"
+   "chain_exception": "a little later, new start picture",
+   "state_start": {
+    "lighthouse": "dark",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tied up at the pier"
+   },
+   "state_end": {
+    "lighthouse": "dark",
+    "pier_lamp": "off",
+    "lunchbox": "closed, hugged in Sana's arms",
+    "boat": "tied up at the pier"
+   },
+   "lines": [
+    {
+     "who": "BARNABY",
+     "text": "Lost? Just looking for my hat!",
+     "start": 0.6,
+     "end": 2.7
+    },
+    {
+     "who": "SANA",
+     "text": "On your head.",
+     "start": 3.2,
+     "end": 4.2
+    },
+    {
+     "who": "SAFIA",
+     "text": "The light's still out!",
+     "start": 5.0,
+     "end": 6.6
+    }
    ],
-   "action": "Match directly from Sana's pier profile to the same profile, scale and raised eyeline inside the lighthouse after the climb. All three children are securely planted on the enclosed upper landing, catching their breath. Sana stands foremost, closed silver lunchbox beneath her left arm. Rashad and Safia stand close behind her right shoulder. All stare forward into the open, dark lamp-room doorway. Only a faint curved brass support emerges beyond. No dialogue, exposed stair drop, climbing footwork or new arrivals. Preserve the full missing-lens revelation for shot 9.",
-   "faces": "Sana's flushed determination becomes wary confusion. Rashad breathes through parted lips, brows drawn together beneath his forehead goggles. Safia's fierce resolve gives way to apprehension. Their eyes search the same dark opening.",
-   "sound": "The continuous sea softens through masonry. Enclosed stairwell air, gentle window draught and short natural echoes replace pier acoustics smoothly.; Controlled breathing after the climb, subtle coat movement, settling satchel buckle, faint lunchbox rattle and natural iron-room resonance. No footsteps.",
-   "summary": "The children raced up the lighthouse stairs.",
-   "keeper": "",
-   "beat": "the bigger challenge",
-   "mood_track": "emotion: urgent suspense; light and palette: dim blue stairwell, brick and iron; music: fast low strings, tense; location: inside the lighthouse tower, a long spiral stair of old iron and brick, dim blue",
-   "cam_start": "Medium close right-side profile of Sana, ponytail upper right, silver lunchbox beneath left arm, concerned eyes raised ahead-left. Identical silhouette and scale, now against the cold enclosed upper landing.",
-   "cam_end": "Rear three-quarter shoulder-height view beside Sana on the upper landing. Rashad and Safia behind her. Open doorway directly ahead; a curved brass support barely visible against cold lamp-room glass.",
-   "cam_move": "0–1 s: begin one shallow rising arc from Sana's matched right-side profile, preserving her raised eyeline while the stairwell establishes the location change. 1–2 s: glide past her ponytail, revealing the tucked lunchbox and Rashad's satchel. 2–3 s: continue b",
-   "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "",
-   "camera_beats": "0–1 s: begin one shallow rising arc from Sana's matched right-side profile, preserving her raised eyeline while the stairwell establishes the location change. 1–2 s: glide past her ponytail, revealing the tucked lunchbox and Rashad's satchel. 2–3 s: continue behind her shoulder past Safia's mustard collar. 3–4 s: finish beside Sana's shoulder, framing the open doorway and only the faint curved brass support.",
-   "lighting": "Blue-hour sky through narrow stair windows matches the preceding cold rim. Silver bands graze damp clothing and ribbed iron. Cool reflected light outlines the doorway. No exposure lift or working lighthouse lamp.",
-   "ambience": "The continuous sea softens through masonry. Enclosed stairwell air, gentle window draught and short natural echoes replace pier acoustics smoothly.",
-   "foley": "Controlled breathing after the climb, subtle coat movement, settling satchel buckle, faint lunchbox rattle and natural iron-room resonance. No footsteps.",
-   "music": "Post-mix only: subdued rhythmic cello and two rising felt-piano notes; thin the pulse as the dark doorway emerges. No music in clip.",
-   "transition_out": "the pulse stops the instant they reach the lamp room",
-   "reactions": "Sana stiffens at the unexpected darkness. Rashad and Safia remain securely planted behind her, their breathing gradually slowing. Rashad's jaw tightens as the curved brass support becomes visible. Safia's brows lift slightly. All three remain oriented toward the doorway, their concern sustained.",
-   "makeup": "Faces flushed, hair messier from running, breath visible in the cold stair, slightly sweaty.",
-   "continuity": "TIME: same night, moments later. GRADE: dim cold stairwell with pale blue window stripes. STORY: the climb. CAMERA: ends at the top step (shot 9 starts there).",
-   "changes_v2": "Starts already inside the tower door (new start picture, colour lock holds); camera follows then swings round, nobody turns to the lens. | ChatGPT director pass (Dec 28 14:20) rewrote this sheet. | Round 4: fixed length, hook, mirror necessity, rendering-risk actions, cliffhanger order. | Round 5: council corrections (sound order, shot 7-8 match cut, cuff, Ridley Scott). | Round 6 final lock. | Round 6 final lock.",
-   "chain_exception": "location change: the shot starts inside the tower door",
-   "ridley_scott": "Ridley Scott method: narrow window backlight grazes textured iron and damp clothing, preserving the established dusk. The travelling arc follows Sana's eyeline into an unsettling silhouette framed by the doorway."
+   "must_show": [
+    "Captain Barnaby stands in his boat with the blue cap on his head",
+    "Barnaby speaks, then Sana, then Safia"
+   ],
+   "cam_start": "Captain Barnaby in his green boat fills the middle, blue cap on, both hands on the boat's side; the children are at the rail on the right.",
+   "cam_end": "Close side view of Sana at the rail, worried, looking up to the left, the dark lighthouse beyond her.",
+   "cam_move": "one slow slide from Barnaby along the rail to Sana's face",
+   "emotion": "relief and laughter, then a new worry",
+   "faces": "Barnaby: proud, then sheepish. Sana: completely serious. Rashad: holding in a laugh. Safia: smile fades to worry.",
+   "reactions": "Barnaby's eyes roll up toward his cap after Sana's line; all go quiet after Safia's line and look up at the tower.",
+   "lighting": "Same cold dusk, thinner fog. Pier lamp off, lighthouse dark.",
+   "ambience": "Water against the boat, wind.",
+   "foley": "Rope strains, the boat's wood creaks, a held-in laugh.",
+   "post_sounds": [],
+   "music": "Playful piano for the hat; one low note after Safia's line.",
+   "director_note": "A weathered face, moving water and stillness make the joke land.",
+   "transition": "Cut to the same worried face inside the lighthouse.",
+   "n": 8,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
   },
   {
+   "seconds": 4,
+   "beat": "the bigger challenge",
+   "summary": "The children have climbed the lighthouse and stand before the dark lamp room.",
+   "pov": "Sana: the room should be full of light",
+   "characters": [
+    "SANA",
+    "RASHAD",
+    "SAFIA"
+   ],
+   "place": "the round brick landing at the top of the lighthouse stairs, narrow windows with cold blue sky, an open doorway to the dark lamp room",
+   "chain": false,
+   "chain_exception": "new place, new start picture",
+   "state_start": {
+    "lighthouse": "dark",
+    "pier_lamp": "not seen",
+    "lunchbox": "closed, under Sana's left arm",
+    "boat": "not seen"
+   },
+   "state_end": {
+    "lighthouse": "dark",
+    "pier_lamp": "not seen",
+    "lunchbox": "closed, under Sana's left arm",
+    "boat": "not seen"
+   },
+   "lines": [],
+   "must_show": [
+    "the three children stand still at the top of the stairs looking at a dark open doorway"
+   ],
+   "cam_start": "Close side view of Sana on the brick landing, worried, looking ahead to the left; Rashad and Safia close behind her.",
+   "cam_end": "Behind the children's shoulders on the landing, the dark open doorway of the lamp room large in front of them.",
+   "cam_move": "one slow curve from Sana's side to behind the children",
+   "emotion": "suspense",
+   "faces": "Sana: wary. Rashad: lips parted, out of breath. Safia: brave but afraid.",
+   "reactions": "Their breathing slows as they see the dark doorway.",
+   "lighting": "Cold blue light from narrow windows. No lamp.",
+   "ambience": "Hollow quiet of the tower, the sea far below.",
+   "foley": "Three children catching their breath, a soft coat rustle.",
+   "post_sounds": [],
+   "music": "Two low cello notes.",
+   "director_note": "Window light grazes the brick; the doorway is a black shape.",
+   "transition": "Straight cut on the same framing.",
    "n": 9,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
+  },
+  {
    "seconds": 5,
-   "chain": true,
-   "pov": "Sana discovers the enormous empty lens mounting from the threshold, then notices a tiny silver glint on its raised inspection ledge.",
-   "shot_size": "medium-wide, whole bodies visible",
-   "camera": "0–1 s: begin one short descending diagonal glide beside Sana's shoulder, clearing the nearby jamb without moving the children. 1–2 s: expose the empty brass circle against cold glass. 2–2.7 s: descend along Sana's pointing arm toward the near ledge. 2.7–3.6 s:",
-   "emotion": "shock and mystery, then a funny release",
-   "place": "the lamp room at the top, entered through the doorway from the stair: an empty brass frame where the giant glass lens should be, cold blue light through the windows, no fire, no smoke",
+   "beat": "the twist",
+   "summary": "The great lens is gone. A small silver button lies on the brass table. Sana: not food.",
+   "pov": "Sana: shock, then she spots something small",
    "characters": [
     "SANA",
     "SAFIA",
     "RASHAD"
    ],
-   "action": "The children remain at the open threshold beside the mounting. The camera clears the jamb, revealing the missing giant Fresnel lens: bare retaining brackets surround an empty brass circle. A stationary silver button rests inside the raised rim of the near waist-high inspection ledge. Only its silver bevel shows from the low angle. Sana indicates the glint with one steady pointing gesture, lunchbox beneath her left arm. Sana 2.7–3.6 s, deadpan: \"Not food.\" Safia leans forward from her hips, mustard cuff suspended clear of both rim and ledge. Nobody touches the mounting or button. The engraving remains concealed.",
-   "faces": "Sana's stunned curiosity briefly becomes deadpan humour, then deep suspicion. Rashad's mouth parts in disbelief beneath his forehead goggles. Safia's shock tightens into quiet anger. Slightly flushed cheeks and damp hair remain consistent.",
-   "sound": "Stair echo opens smoothly into the larger room. Soft window draught, distant sea and a faint harbour horn far below.; Jacket sleeve unfolds, lunchbox presses against clothing, raincoat fabric shifts and breathing slows. No footsteps, metal contact or invented clue sound.",
-   "summary": "The lens was stolen from the lamp room; Sana found a silver button and sniffed it: not food.",
-   "keeper": "",
-   "beat": "the twist",
-   "mood_track": "emotion: shock and mystery, then a funny release; light and palette: cold blue lamp room, empty brass frame; music: music drops out, one hollow note; location: the lamp room at the top: an empty brass frame where the giant glass lens should",
-   "cam_start": "Rear three-quarter shoulder-height view beside Sana on the upper landing. Rashad and Safia behind her. Open doorway directly ahead; a curved brass support barely visible against cold lamp-room glass.",
-   "cam_end": "Low oblique medium close-up across the raised brass rim. Only the button's silver crescent shows. Safia's mustard cuff hovers clear of the ledge. Empty lens ring and cold glass remain visible beyond.",
-   "cam_move": "0–1 s: begin one short descending diagonal glide beside Sana's shoulder, clearing the nearby jamb without moving the children. 1–2 s: expose the empty brass circle against cold glass. 2–2.7 s: descend along Sana's pointing arm toward the near ledge. 2.7–3.6 s:",
-   "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "",
-   "camera_beats": "0–1 s: begin one short descending diagonal glide beside Sana's shoulder, clearing the nearby jamb without moving the children. 1–2 s: expose the empty brass circle against cold glass. 2–2.7 s: descend along Sana's pointing arm toward the near ledge. 2.7–3.6 s: retain her dry profile above the silver glint. 3.6–5 s: finish in a low medium close-up across the raised rim, showing the silver crescent and hovering cuff without a macro plunge.",
-   "lighting": "Low raking dusk light enters through seaward glass. The raised brass rim physically hides the engraved face from the low viewing angle. Only the silver bevel catches the light. Lighthouse remains dark; no exposure change.",
-   "ambience": "Stair echo opens smoothly into the larger room. Soft window draught, distant sea and a faint harbour horn far below.",
-   "foley": "Jacket sleeve unfolds, lunchbox presses against clothing, raincoat fabric shifts and breathing slows. No footsteps, metal contact or invented clue sound.",
-   "music": "Post-mix only: cold sustained cello beneath the empty ring; withdraw under \"Not food,\" then introduce one questioning piano note. No music in clip.",
-   "transition_out": "the cold note carries into the last shot",
-   "reactions": "The empty circle arrests all three. Rashad studies the exposed fasteners while Sana's pointing arm directs Safia's eyes toward the glint. Sana's callback almost draws a smile from Rashad, but the missing lens extinguishes it. Safia leans closer without contact. Sana's expression hardens as she watches the motionless clue.",
-   "makeup": "Faces flushed and a bit dusty from the stairs, hair mussed, cold moonlight on skin.",
-   "continuity": "TIME: same night. GRADE: cold silver moonlight, brightness below shot 1. PROPS: lens gone, small silver button engraved with V. STORY: the theft is discovered. CAMERA: starts at the doorway, ends on Sana holding the button (shot 10 starts there).",
-   "changes_v2": "Children face the empty frame the whole time; camera moves to their faces and to the button. | ChatGPT director pass (Dec 28 14:20) rewrote this sheet. | Round 4: fixed length, hook, mirror necessity, rendering-risk actions, cliffhanger order. | Round 5: council corrections (sound order, shot 7-8 match cut, cuff, Ridley Scott). | Round 6 final lock. | Round 6 final lock.",
-   "ridley_scott": "Ridley Scott method: cold window backlight makes the stripped brass mounting a monumental silhouette. A short descending glide follows Sana's eyeline from the missing lens to a physically occluded metallic highlight."
+   "place": "the lamp room at the top of the lighthouse: tall windows all round, a waist-high round brass table in the middle, and above it a big empty brass ring where the glass lens should be",
+   "chain": false,
+   "chain_exception": "new place, new start picture",
+   "state_start": {
+    "lighthouse": "dark",
+    "pier_lamp": "not seen",
+    "lunchbox": "closed, under Sana's left arm",
+    "boat": "not seen"
+   },
+   "state_end": {
+    "lighthouse": "dark",
+    "pier_lamp": "not seen",
+    "lunchbox": "closed, under Sana's left arm",
+    "boat": "not seen"
+   },
+   "lines": [
+    {
+     "who": "SANA",
+     "text": "Not food.",
+     "start": 3.2,
+     "end": 4.2
+    }
+   ],
+   "must_show": [
+    "the big brass ring is empty",
+    "Sana points at one small silver button on the brass table; nobody touches it"
+   ],
+   "cam_start": "Wide view from behind the three children just inside the lamp room, the big empty brass ring in front of them.",
+   "cam_end": "Close low view across the round brass table: one small silver button lies on it, Sana's pointing hand beside it, the empty brass ring behind.",
+   "cam_move": "one slow move forward and down to the table",
+   "emotion": "shock, then a small dry laugh",
+   "faces": "Sana: stunned, then perfectly serious. Rashad: mouth open. Safia: quiet anger.",
+   "reactions": "Rashad and Safia look where Sana points.",
+   "lighting": "Cold blue window light. The button has one small glint.",
+   "ambience": "Soft wind at the glass, the sea far below.",
+   "foley": "A sleeve moves, slow breathing.",
+   "post_sounds": [],
+   "music": "Silence under the line, then one piano note.",
+   "director_note": "An empty shape against cold glass says stolen before anyone does.",
+   "transition": "Straight cut on the same framing.",
+   "n": 10,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
   },
   {
-   "n": 10,
    "seconds": 8,
-   "chain": true,
-   "pov": "Safia recognises the engraved initial, then notices distant headlights disappearing along the cliff road. Suspicion crystallises into resolve.",
-   "shot_size": "medium-wide, same size as shot 9",
-   "camera": "0–0.6 s: begin one rising diagonal glide above the brass rim, fully revealing the stationary engraved V. 0.6–2.5 s: drift across the readable clue during the Keeper's first sentence. 2.5–3.5 s: rise gently toward Safia's recognition, retaining the V below her ",
-   "emotion": "quiet determination, a mystery ahead",
-   "place": "same lamp room; Safia holds the small silver button engraved with the letter V; through the window far below, two car headlights glide away into the fog",
+   "beat": "cliffhanger and promise",
+   "summary": "A letter V is cut into the button. Far below, car headlights slip away into the fog. Safia is determined.",
+   "pov": "Safia: whose V is it?",
    "characters": [
     "SAFIA",
     "RASHAD",
     "SANA"
    ],
-   "action": "0.0–0.6 s: the rising camera clears the rim, revealing a single engraved capital V on the stationary silver button before narration begins. Keeper 0.6–2.5 s: \"Someone took Harbor Hollow's light.\" Ambience alone 2.5–3.5 s. Safia silently recognises the initial while Rashad and Sana study the clue. Paired headlights round the cliff-road bend at 3.5 s and disappear into fog by 4.8 s. Keeper 4.8–7.7 s: \"Come back tomorrow, Harbor Hollow is waiting.\" Safia's jaw sets in fierce resolve. Her cuff stays clear of the ledge. Nobody touches the button. Natural voice decay 7.7–8.0 s.",
-   "faces": "Safia's wet blue eyes narrow from startled recognition into fierce resolve. Rashad's troubled calculation settles into a firm jaw beneath his goggles. Sana's humour gives way to solemn protective concern. All three retain their final expressions.",
-   "sound": "Continuous masonry resonance, window wind and distant ocean swell. Environmental ambience alone 2.5–3.5 s. Sea remains audible through 8 s.; Damp sleeve rustles, boots settle and lunchbox presses into cloth outside the quiet gap. Faint distant engine 3.5–4.8 s. No brass contact.",
-   "summary": "The button has a V on it; headlights drove away into the fog.",
-   "keeper": "Someone took Harbor Hollow's light. Come back tomorrow, Harbor Hollow is waiting.",
-   "beat": "the mini-cliffhanger and promise",
-   "mood_track": "emotion: quiet determination, a mystery ahead; light and palette: cold blue night with distant car lights; music: low sustained cello, unresolved; location: same lamp room; Safia holds the small silver button engraved with the letter V; ",
-   "cam_start": "Low oblique medium close-up across the raised brass rim. Only the button's silver crescent shows. Safia's mustard cuff hovers clear of the ledge. Empty lens ring and cold glass remain visible beyond.",
-   "cam_end": "Tight offset three-quarter portrait of Safia looking through the window toward the empty fogbound cliff road. Sana and Rashad solemn behind her. The dark mounting remains at the lower frame edge.",
-   "cam_move": "0–0.6 s: begin one rising diagonal glide above the brass rim, fully revealing the stationary engraved V. 0.6–2.5 s: drift across the readable clue during the Keeper's first sentence. 2.5–3.5 s: rise gently toward Safia's recognition, retaining the V below her ",
-   "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "",
-   "camera_beats": "0–0.6 s: begin one rising diagonal glide above the brass rim, fully revealing the stationary engraved V. 0.6–2.5 s: drift across the readable clue during the Keeper's first sentence. 2.5–3.5 s: rise gently toward Safia's recognition, retaining the V below her profile. 3.5–4.8 s: follow her lifting eyeline to headlights rounding the bend and disappearing into fog. 4.8–7.7 s: complete the glide beside Safia's determined eyes. 7.7–8 s: hold deliberately on her resolve.",
-   "lighting": "Identical dusk exposure to shot 9. Grazing cold sky bounce reveals the engraved V. Paired ivory headlights cut distant cliffside mist at 3.5–4.8 s without illuminating the room. Restrained window reflections. Tower dark.",
-   "ambience": "Continuous masonry resonance, window wind and distant ocean swell. Environmental ambience alone 2.5–3.5 s. Sea remains audible through 8 s.",
-   "foley": "Damp sleeve rustles, boots settle and lunchbox presses into cloth outside the quiet gap. Faint distant engine 3.5–4.8 s. No brass contact.",
-   "music": "Post-mix only: low cello under the clue; withdraw 2.5–3.5 s. Thin piano beneath headlights, unresolved cello under the promise, fading into sea.",
-   "transition_out": "ends on an unresolved note for the cliffhanger",
-   "reactions": "The engraved V arrests Safia's breath. Rashad's brows draw together and Sana presses the lunchbox closer before the quiet second. All three study the clue through the silence. The headlights draw their eyelines upward along the same axis. Safia's mouth firms as they vanish. Rashad and Sana share her determination without exchanging glances.",
-   "makeup": "Moonlit tired faces, dust on cheeks, Safia's eyes narrowed and bright.",
-   "continuity": "TIME: same night, late. GRADE: cold silver, two small warm headlights far below. SPEECH: narrator first, then Safia's single word. STORY: cliffhanger and promise line. CAMERA: ends pushing in on Safia.",
-   "changes_v2": "Narrator view removed; Safia faces the window; camera does the travelling; 1 s silence after the narrator before her one word. | ChatGPT director pass (Dec 28 14:20) rewrote this sheet. | Round 4: fixed length, hook, mirror necessity, rendering-risk actions, cliffhanger order. | Round 5: council corrections (sound order, shot 7-8 match cut, cuff, Ridley Scott). | Round 6 final lock. | Round 6 final lock.",
-   "ridley_scott": "Ridley Scott method: grazing silver light reveals the engraved clue before narration interprets it. Layered window reflections and practical headlights piercing maritime haze connect Safia's human eyeline to the distant escape."
+   "place": "the lamp room at the top of the lighthouse: tall windows all round, a waist-high round brass table in the middle, and above it a big empty brass ring where the glass lens should be; far below outside, a cliff road in fog",
+   "chain": true,
+   "state_start": {
+    "lighthouse": "dark",
+    "pier_lamp": "not seen",
+    "lunchbox": "closed, under Sana's left arm",
+    "boat": "not seen"
+   },
+   "state_end": {
+    "lighthouse": "dark",
+    "pier_lamp": "not seen",
+    "lunchbox": "closed, under Sana's left arm",
+    "boat": "not seen"
+   },
+   "lines": [
+    {
+     "who": "KEEPER",
+     "text": "Someone took Harbor Hollow's light.",
+     "start": 0.6,
+     "end": 2.9
+    },
+    {
+     "who": "KEEPER",
+     "text": "Come back tomorrow, Harbor Hollow is waiting.",
+     "start": 4.6,
+     "end": 7.6
+    }
+   ],
+   "must_show": [
+    "one letter V is cut into the silver button",
+    "two small car headlights move away on the road far below and vanish in fog"
+   ],
+   "cam_start": "Close low view across the round brass table: one small silver button lies on it, Sana's pointing hand beside it, the empty brass ring behind.",
+   "cam_end": "Close three-quarter view of Safia at the window, determined, looking out; Rashad and Sana serious behind her.",
+   "cam_move": "one slow rise from the button up to Safia's face at the window",
+   "emotion": "quiet determination, a mystery ahead",
+   "faces": "Safia: puzzled, then determined. Rashad: serious. Sana: protective, no joke now.",
+   "reactions": "All three look from the button to the window when the headlights pass.",
+   "lighting": "Cold window light. Two small headlights far below.",
+   "ambience": "Wind at the glass, the sea far below.",
+   "foley": "Slow breathing, a coat rustle.",
+   "post_sounds": [
+    "a faint car engine far away while the headlights are seen"
+   ],
+   "music": "One low cello, unresolved, fading into the sea.",
+   "director_note": "The clue first, the voice after; the eye goes from the small button to the far road.",
+   "transition": "End on Safia's face.",
+   "n": 11,
+   "makeup": "Damp hair and shoulders from the mist, cheeks a little pink from the cold air. Outfits exactly as in the reference pictures. Goggles always on Rashad's forehead."
   }
- ],
- "council_round": "Round 1 (Dec 28): Gemini 6.5/10 and ChatGPT FAIL; merged fixes applied by Claude; round 2 pending Mohammed's go.",
- "natural_sound_rule": "ONLY natural sounds exist in a clip: the place's ambience, the sound of every visible movement (boots, boards, fabric, hinges, breath, water, wind), and the voices. No invented or extra sounds, no stingers, no music in the clip.",
- "version": "v2 Dec 28 14:05: camera-moves-not-people"
+ ]
 }

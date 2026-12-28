@@ -1,4 +1,7 @@
-ceiling=5.50
-dry_run=no
+# One approval_id for each amount Mohammed types. It cannot be used twice.
+approval_id=none
+ceiling=0
+dry_run=yes
+pictures_only=no
 first=1
-last=10
+last=11

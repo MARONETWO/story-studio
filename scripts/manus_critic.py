@@ -43,5 +43,26 @@ def ask(prompt,title="critic",profile="standard",wait=900,files=()):
         if '"status": "completed"' in st or '"status": "stopped"' in st or '"status": "error"' in st or '"status": "waiting"' in st: break
     s,m=call("GET","/task.listMessages?task_id=%s"%tid)
     return json.dumps(m)[:6000]
+def _results(x,out):
+    """Collects the finished answers in a Manus message list, whatever the nesting."""
+    if isinstance(x,dict):
+        if x.get("delivery_kind")=="result" and isinstance(x.get("content"),str): out.append(x["content"])
+        for v in x.values(): _results(v,out)
+    elif isinstance(x,list):
+        for v in x: _results(v,out)
+    return out
+def answer(question,title,files,wait=900):
+    """One check of one file. Returns the answer text, or an error text (which counts as absent, never as a pass)."""
+    ids=[upload(f) for f in files]
+    if None in ids: return "error: upload failed"
+    s,d=call("POST","/task.create",{"message":{"content":[{"type":"text","text":question+" Do not open any website; everything you need is here."}]+[{"type":"file","file_id":i} for i in ids]},"title":title,"agent_profile":"standard","share_visibility":"private"})
+    if s!=200: return "error %s %s"%(s,d)
+    t0=time.time()
+    while time.time()-t0<wait:
+        time.sleep(20); s,x=call("GET","/task.detail?task_id=%s"%d["task_id"]); st=json.dumps(x).lower()
+        if any('"status": "%s"'%k in st for k in ("completed","stopped","error","waiting")): break
+    else: return "error: no answer in time"
+    s,m=call("GET","/task.listMessages?task_id=%s"%d["task_id"])
+    return "\n".join(_results(m,[])) or "error: empty answer"
 if __name__=="__main__":
     sys.exit(0 if check() else 1)

@@ -1,65 +1,47 @@
 name: make-episode
-# ONE trigger makes the whole episode with no human steps: council plans, pictures, critics, video, join, narrator.
-# Start by Run workflow (phone) or by a push to .github/make-episode-request.txt (lines: ceiling=6.50 / dry_run=no / first=1 / last=10).
-# ceiling is a hard money limit for the whole run.
+# Start: Run workflow, or push .github/make-episode-request.txt on main. The approved amount is a hard limit. A re-run only gets what is left of the same approval.
 on:
   push:
+    branches: [main]
     paths: [".github/make-episode-request.txt"]
   workflow_dispatch:
     inputs:
-      ceiling_usd:
-        description: "Hard money ceiling in dollars for this run"
-        required: true
-        default: "0"
-      dry_run:
-        description: "yes = free plan only"
-        required: true
-        default: "yes"
-      first_shot:
-        description: "first shot number"
-        required: true
-        default: "1"
-      last_shot:
-        description: "last shot number"
-        required: true
-        default: "10"
+      ceiling: { description: "Dollars approved for this run", required: true, default: "0" }
+      dry_run: { description: "yes = free check only", required: true, default: "yes", type: choice, options: ["yes", "no"] }
+      pictures_only: { description: "yes = pictures, no video", required: true, default: "no", type: choice, options: ["no", "yes"] }
+      first: { description: "first shot", required: true, default: "1" }
+      last: { description: "last shot", required: true, default: "11" }
 permissions:
   contents: write
+concurrency:
+  group: paid
+  cancel-in-progress: false
 jobs:
   episode:
+    if: github.actor == github.repository_owner || github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
-      - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow
-      - name: Read settings
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow
+      - name: Safety tests (free)
+        run: python3 tests/test_safety.py
+      - name: Bring saved work
+        run: bash scripts/load_store.sh
+      - name: Read the request
         env:
-          I_CEIL: ${{ github.event.inputs.ceiling_usd }}
-          I_DRY: ${{ github.event.inputs.dry_run }}
-          I_FIRST: ${{ github.event.inputs.first_shot }}
-          I_LAST: ${{ github.event.inputs.last_shot }}
+          C: ${{ inputs.ceiling }}
+          D: ${{ inputs.dry_run }}
+          P: ${{ inputs.pictures_only }}
+          F: ${{ inputs.first }}
+          L: ${{ inputs.last }}
         run: |
-          if [ -n "$I_CEIL" ]; then C="$I_CEIL"; D="$I_DRY"; F="$I_FIRST"; L="$I_LAST";
-          else C=$(grep '^ceiling=' .github/make-episode-request.txt | cut -d= -f2); D=$(grep '^dry_run=' .github/make-episode-request.txt | cut -d= -f2); F=$(grep '^first=' .github/make-episode-request.txt | cut -d= -f2); L=$(grep '^last=' .github/make-episode-request.txt | cut -d= -f2); fi
-          R=$(grep '^redo=' .github/make-episode-request.txt | cut -d= -f2); RV=$(grep '^redo_video=' .github/make-episode-request.txt | cut -d= -f2)
-          PO=$(grep '^pictures_only=' .github/make-episode-request.txt | cut -d= -f2); echo "PICTURES_ONLY=${PO:-no}" >> $GITHUB_ENV; echo "REDO=$R" >> $GITHUB_ENV; echo "REDO_VIDEO=$RV" >> $GITHUB_ENV
-          D=$(echo "$D" | tr 'A-Z' 'a-z')
-          echo "CEILING_USD=$C" >> $GITHUB_ENV; echo "FIRST=${F:-1}" >> $GITHUB_ENV; echo "LAST=${L:-10}" >> $GITHUB_ENV
-          if [ "$D" = "yes" ]; then echo "DRY_RUN=1" >> $GITHUB_ENV; else echo "DRY_RUN=0" >> $GITHUB_ENV; fi
-      - name: Fetch stored files
-        run: |
-          git fetch origin ep1-clips:ep1-clips 2>/dev/null && git worktree add store ep1-clips || mkdir store
+          if [ "$GITHUB_EVENT_NAME" = push ]; then cp .github/make-episode-request.txt request.txt
+          else printf 'approval_id=run-%s\nceiling=%s\ndry_run=%s\npictures_only=%s\nfirst=%s\nlast=%s\n' "$GITHUB_RUN_ID" "$C" "$D" "$P" "$F" "$L" > request.txt; fi
       - name: Make the episode
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           MANUS_API_KEY: ${{ secrets.MANUS_API_KEY }}
-        run: python3 scripts/make_episode.py
-      - name: Save to branch ep1-clips
-        if: ${{ always() && env.DRY_RUN == '0' }}
-        run: |
-          git config user.name "story-studio-bot"; git config user.email "bot@users.noreply.github.com"
-          mkdir -p /tmp/keep && cp -r store/. /tmp/keep/ && rm -rf /tmp/keep/.git
-          git worktree remove --force store 2>/dev/null || true
-          git checkout --orphan ep1-clips-new && git rm -rf . -q && git clean -fdxq && cp -r /tmp/keep/. . && git add -A && git commit -qm "Episode 1 run" && git push -f origin ep1-clips-new:ep1-clips
+        run: python3 scripts/make_episode.py request.txt
