@@ -1,65 +1,56 @@
 #!/usr/bin/env python3
-"""FREE script checker. The run cannot start while the script contradicts itself.
-pipeline/episode1.json is the ONLY source; docs/SCRIPT_EP1.md is written from it (python3 scripts/script_lint.py --write)."""
-import json, re, sys
-REQ=["beat","summary","pov","characters","place","cam_start","cam_end","cam_move","emotion","faces","reactions","makeup","lighting","ambience","foley","music","director_note","transition","must_show","state_start","state_end"]
-STATE={"lighthouse","pier_lamp","lunchbox","boat"}
-BAN=["turns to the camera","turn to the camera","looks at the camera","golden","daylight","hand mirror","match","flame","candle"]
-EP="pipeline/episode1.json"; CAST="pipeline/cast.json"; MD="docs/SCRIPT_EP1.md"
-def lint(ep=None,cast=None,md=None):
-    ep=ep or json.load(open(EP)); cast=cast or json.load(open(CAST)); bad=[]; S=ep["shots"]
-    names=list(cast["cast"])
+"""FREE script checker. Blocks a run when a sheet is incomplete, contradicts itself, or asks for more than one clip can do. Exit 1 on any problem."""
+import json, os, re, sys
+REQ=["beat","pov","action","event","faces","reactions","makeup","camera_beats","cam_start","cam_end","cam_move","lighting","ambience","foley","music","continuity","transition_out","light_state","place","distance","summary","sound","shot_size","emotion","mood_track","ridley_scott","characters","props"]
+STALE=["goggles down","moonlight","moon glow","golden light","golden-white","warm glow","sniffed","bites it","turn toward the camera","turns toward the camera","turn to each other","keeper's view","narrator's view","left pier post","hand mirror","camera is still"]
+MAX_TOTAL=60; MAX_WPS=3.8; GAP=0.95
+def lint(path="pipeline/episode1.json",cast_path="pipeline/cast.json",md="docs/SCRIPT_EP1.md"):
+    d=json.load(open(path,encoding="utf-8")); c=json.load(open(cast_path,encoding="utf-8")); bad=[]; S=d["shots"]
+    if not d.get("natural_sound_rule"): bad.append("missing natural_sound_rule")
+    if [s["n"] for s in S]!=list(range(1,len(S)+1)): bad.append("shot numbers are not 1..%d"%len(S))
+    if sum(s["seconds"] for s in S)>MAX_TOTAL: bad.append("episode is longer than %d s"%MAX_TOTAL)
     for i,s in enumerate(S):
-        t="shot %s: "%s.get("n")
-        if s.get("n")!=i+1: bad.append(t+"wrong number")
-        miss=[k for k in REQ if not s.get(k)]
-        if miss: bad.append(t+"missing "+", ".join(miss)); continue
-        if not (isinstance(s["seconds"],int) and 3<=s["seconds"]<=8): bad.append(t+"length must be 3 to 8 whole seconds")
-        if not 1<=len(s["must_show"])<=2: bad.append(t+"must_show needs 1 or 2 things, no more")
-        for k in ("cam_start","cam_end","cam_move"):
-            if len(s[k])>240: bad.append(t+k+" too long")
-        if s["cam_start"]==s["cam_end"]: bad.append(t+"the camera does not move")
-        text=json.dumps({k:v for k,v in s.items() if k!="transition"}).lower()
-        for w in BAN:
-            if re.search(r"\b%s\b"%re.escape(w),text): bad.append(t+"forbidden words: "+w)
-        for k in s["characters"]:
-            if k not in names or k not in cast["voices"]: bad.append(t+"unknown character "+k)
-        allt=" ".join(str(s[k]) for k in ("summary","faces","reactions","cam_start","cam_end"))+" ".join(s["must_show"])
-        for k in names:
-            if re.search(r"\b%s\b"%k,allt,re.I) and k not in s["characters"]: bad.append(t+k+" is described but not in the character list")
-        for a in ("state_start","state_end"):
-            if set(s[a])!=STATE: bad.append(t+a+" must name "+", ".join(sorted(STATE)))
-        last=0.0; lastwho=None
-        for l in s.get("lines",[]):
-            w=l["who"]; sec=l["end"]-l["start"]
-            if w!="KEEPER" and w not in s["characters"]: bad.append(t+w+" speaks but is not in the shot")
-            if sec<=0 or len(l["text"].split())/sec>3.4: bad.append(t+"not enough time to say: "+l["text"])
-            gap=0.8 if "KEEPER" in (w,lastwho) and lastwho and w!=lastwho else 0.25
-            if lastwho and l["start"]<last+gap: bad.append(t+"voices too close before: "+l["text"])
-            if l["end"]>s["seconds"]-0.15: bad.append(t+"line runs past the end: "+l["text"])
-            last,lastwho=l["end"],w
-        if i:
-            p=S[i-1]
-            if s.get("chain"):
-                if s["cam_start"]!=p["cam_end"]: bad.append(t+"does not start on the framing where shot %d ends"%p["n"])
-                if s["state_start"]!=p["state_end"]: bad.append(t+"props or lights differ from the end of shot %d"%p["n"])
-                if s["place"].split(";")[0]!=p["place"].split(";")[0]: bad.append(t+"place differs from shot %d"%p["n"])
-            elif not s.get("chain_exception"): bad.append(t+"not chained and no reason given")
-    tot=sum(s.get("seconds",0) for s in S)
-    if not 45<=tot<=60: bad.append("total is %s s, must be 45 to 60"%tot)
-    if not S[-1].get("lines") or "Harbor Hollow is waiting" not in S[-1]["lines"][-1]["text"]: bad.append("the promise line is missing at the end")
-    if md is not None and md!=markdown(ep): bad.append("docs/SCRIPT_EP1.md is not the same as the shot sheets; run: python3 scripts/script_lint.py --write")
+        n=s["n"]; say=lambda m: bad.append("shot %s %s"%(n,m))
+        for k in REQ:
+            if k not in s or not str(s[k]).strip() or s[k]==[]: say("missing "+k)
+        if not 4<=s["seconds"]<=10: say("length must be 4-10 s")
+        for k,v in s.items():
+            if not isinstance(v,str): continue
+            for w in STALE:
+                if w in v.lower(): say("%s has old wording: %s"%(k,w))
+            if k in REQ and k not in("beat","emotion","music","mood_track") and v.strip() and v.strip()[-1] not in ".!?\"" and k!="place": say("%s looks cut off"%k)
+        if '"' in s.get("action",""): say("action holds spoken words; put them in lines or keeper_lines")
+        if len(re.findall(r"\d-\d|\d–\d",s.get("cam_move","")))>0 or not s.get("cam_move","").startswith("One slow"): say("needs exactly ONE slow camera move")
+        if "KEEPER" in s.get("pov","").upper() or "NARRATOR" in s.get("pov","").upper(): say("pov uses the narrator as a view")
+        if s["cam_start"]==s["cam_end"]: say("starts and ends on the same framing, so the camera stands still")
+        if n>1 and s.get("chain") and s["place"].split(".")[0]!=S[i-1]["place"].split(".")[0]: say("is in another place than shot %d but is chained to it"%(n-1))
+        for w,p in (("lunchbox","LUNCHBOX"),("lamp hood","PIER_LAMP"),("empty ring","LENS_RING"),("empty brass ring","LENS_RING"),("silver button","V_BUTTON")):
+            if w in (s["action"]+s["cam_start"]+s["cam_end"]).lower() and p not in s["props"]: say("shows %s but does not list it in props"%p)
+        if n>1 and "DARK" in S[i-1]["light_state"] and "DARK" not in s["light_state"]: say("lights the lighthouse again")
+        if n>1 and s.get("chain") and s["cam_start"]!=S[i-1]["cam_end"]: say("does not start where shot %d ended"%(n-1))
+        if n>1 and not s.get("chain") and not s.get("chain_exception"): say("is not chained and gives no reason")
+        for ch in s.get("characters",[]):
+            if ch not in c["cast"] or ch not in c["voices"]: say("unknown character "+ch)
+        for ch in c["cast"]:
+            if ch.title() in " ".join(s[k] for k in("action","faces","cam_start","cam_end") if k in s) and ch not in s["characters"]: say("shows %s but does not list them"%ch)
+        for p in s.get("props",[]):
+            if p not in c.get("props",{}): say("unknown prop "+p)
+        sp=[(k["start"],k["end"],k["text"],"KEEPER") for k in s.get("keeper_lines",[])]+[(l["start"],l["end"],l["text"],l["who"]) for l in s.get("lines",[])]
+        sp.sort()
+        if len(s.get("lines",[]))>2: say("has more than 2 character lines")
+        if " ".join(k["text"] for k in s.get("keeper_lines",[]))!=(s.get("keeper") or ""): say("keeper and keeper_lines differ")
+        for j,(a,b,t,w) in enumerate(sp):
+            if w!="KEEPER" and w not in s["characters"]: say("%s speaks but is not in the shot"%w)
+            if b>s["seconds"]-0.3: say("line runs into the cut: "+t)
+            if len(t.split())/(b-a)>MAX_WPS: say("line too fast to say: "+t)
+            if j:
+                gap=a-sp[j-1][1]
+                if gap<(GAP if sp[j-1][3]=="KEEPER" else 0.3): say("not enough silence before: "+t)
+        for m in re.findall(r"(\d+(?:\.\d+)?) s\b",s.get("event","")):
+            if float(m)>s["seconds"]: say("event happens after the shot ends")
+    if os.path.exists(md):
+        import render_script
+        if open(md,encoding="utf-8").read()!=render_script.render(path): bad.append("docs/SCRIPT_EP1.md differs from episode1.json; run scripts/render_script.py")
     return bad
-def markdown(ep):
-    o=["# %s (Episode %s). %d shots, %d s"%(ep["title"],ep["episode"],len(ep["shots"]),sum(s["seconds"] for s in ep["shots"])),"","Written automatically from pipeline/episode1.json. Do not edit here.",""]
-    for s in ep["shots"]:
-        o+=["## SHOT %d (%d s): %s"%(s["n"],s["seconds"],s["beat"]),s["summary"],""]
-        o+=["- **%s** (%.1f to %.1f s): \"%s\""%(l["who"],l["start"],l["end"],l["text"]) for l in s["lines"]] or ["- No words in this shot."]
-        o+=["- Must be seen: "+"; ".join(s["must_show"]),"- Point of view: "+s["pov"],"- Camera starts: "+s["cam_start"],"- Camera ends: "+s["cam_end"],"- Camera move: "+s["cam_move"],
-            "- Feeling: "+s["emotion"],"- Faces: "+s["faces"],"- Reactions: "+s["reactions"],"- Light: "+s["lighting"],"- Sound of the place: "+s["ambience"],"- Movement sounds: "+s["foley"]]
-        if s["post_sounds"]: o.append("- Added in the mix: "+"; ".join(s["post_sounds"]))
-        o+=["- Music (mix only): "+s["music"],"- Look (Ridley Scott method): "+s["director_note"],"- Next: "+s["transition"],""]
-    return "\n".join(o)
 if __name__=="__main__":
-    if "--write" in sys.argv: open(MD,"w",encoding="utf-8").write(markdown(json.load(open(EP))))
-    b=lint(md=open(MD,encoding="utf-8").read()); print("SCRIPT LINT:","OK" if not b else "\n".join(b)); sys.exit(1 if b else 0)
+    b=lint(*(sys.argv[1:2])); print("SCRIPT LINT:", "OK" if not b else "\n - "+"\n - ".join(b)); sys.exit(1 if b else 0)

@@ -15,7 +15,7 @@ def sha(x): return hashlib.sha256(x if isinstance(x,bytes) else x.encode()).hexd
 def fsha(p): return sha(open(p,"rb").read()) if os.path.exists(p) else ""
 class Studio:
     def __init__(self,ep,cast,g):
-        self.ep,self.cast,self.g=ep,cast,g; self.S=ep["shots"]; self.ref=ep["look_reference"]; self.log=[]
+        self.ep,self.cast,self.g=ep,cast,g; self.S=ep["shots"]; self.ref=checks.REFERENCE; self.log=[]
         os.makedirs(ST+"/refs",exist_ok=True); p=ST+"/status.json"
         try: self.st=json.load(open(p))
         except (OSError,ValueError): self.st={}
@@ -28,7 +28,7 @@ class Studio:
     def path(self,n,what): return "%s/shot%d%s"%(ST,n,what)
     def finger(self,s):
         """Changes when the script, cast or world changes, so old results are never reused for a new script."""
-        return sha(json.dumps([s,[self.cast["cast"][k] for k in s["characters"]],[self.cast["voices"][k] for k in s["characters"]],self.cast["common"]],sort_keys=True))
+        return sha(json.dumps([s,[self.cast["cast"][k] for k in s["characters"]],[self.cast["voices"][k] for k in s["characters"]],[self.cast["props"][k] for k in s["props"]],self.cast["common"]],sort_keys=True))
     def valid(self,s,what):
         r=self.st.get("shot%d"%s["n"],{}); f={"start":"_start.png","end":"_end.png","clip":".mp4"}[what]
         ok=r.get("finger")==self.finger(s) and bool(r.get(what)) and r[what]==fsha(self.path(s["n"],f))
@@ -44,21 +44,24 @@ class Studio:
         self.save()
     # ---- words given to the picture maker, the video maker and the critics (one source: the shot sheet)
     def people(self,s): return " ".join(self.cast["cast"][k]+"." for k in s["characters"])
-    def props(self,d): return "lighthouse light: %(lighthouse)s; pier lamp: %(pier_lamp)s; lunchbox: %(lunchbox)s; boat: %(boat)s"%d
+    def things(self,s): return " ".join(self.cast["props"][k]+"." for k in s["props"])
     def pic_plan(self,s,end):
-        return "THE PLAN\nPLACE: %s\nWORLD: %s\nCHARACTERS: %s\nFRAMING: %s\nPROPS: %s\nFEELING: %s. %s\nLOOK: %s\nLIGHT: %s"%(
-            s["place"],self.cast["common"]["world"],self.people(s),s["cam_end" if end else "cam_start"],self.props(s["state_end" if end else "state_start"]),s["emotion"],s["faces"],s["makeup"],s["lighting"])
+        when="the LAST instant, after this has happened" if end else "the FIRST instant, just before this happens"
+        return "THE PLAN\nPLACE: %s\nWORLD: %s\nCHARACTERS: %s\nPROPS: %s\nMOMENT: %s: %s\nFRAMING: %s\nLAMPS (as they are at this instant): %s\nDISTANCE: %s\nFEELING: %s. %s\nLOOK: %s\nLIGHT: %s"%(
+            s["place"],self.cast["common"]["world"],self.people(s),self.things(s),when,s["action"],s["cam_end" if end else "cam_start"],s["light_state"],s["distance"],s["emotion"],s["faces"],s["makeup"],s["lighting"])
     def clip_plan(self,s):
-        lines=" ".join('%s says "%s"'%(l["who"],l["text"]) for l in s["lines"] if l["who"]!="KEEPER") or "none, nobody speaks"
-        return "THE PLAN\nSTORY: %s\nPLACE: %s\nWORLD: %s\nCHARACTERS: %s\nMUST SHOW: %s\nLINES: %s\nSTART PROPS: %s\nEND PROPS: %s\nCAMERA: from [%s] to [%s] by %s\nFEELING: %s. %s"%(
-            s["summary"],s["place"],self.cast["common"]["world"],self.people(s),"; ".join(s["must_show"]),lines,self.props(s["state_start"]),self.props(s["state_end"]),s["cam_start"],s["cam_end"],s["cam_move"],s["emotion"],s["faces"])
+        lines=" ".join('%s says "%s"'%(l["who"],l["text"]) for l in s["lines"]) or "none, nobody speaks"
+        return "THE PLAN\nSTORY: %s\nPLACE: %s\nWORLD: %s\nCHARACTERS: %s\nPROPS: %s\nMUST SHOW: %s\nLINES: %s\nLAMPS: %s\nDISTANCE: %s\nCAMERA: %s From [%s] to [%s]\nFEELING: %s. %s"%(
+            s["summary"],s["place"],self.cast["common"]["world"],self.people(s),self.things(s),s["action"],lines,s["light_state"],s["distance"],s["cam_move"],s["cam_start"],s["cam_end"],s["emotion"],s["faces"])
     def video_prompt(self,s):
-        c=self.cast["common"]; talk=[l for l in s["lines"] if l["who"]!="KEEPER"]
-        words=" ".join('At about %.0f s %s says %s: "%s"'%(l["start"],l["who"].title(),self.cast["voices"][l["who"]],l["text"]) for l in talk) or "Nobody speaks in this shot; lips stay closed."
-        k=[l for l in s["lines"] if l["who"]=="KEEPER"]
-        if k and talk: words="Until %.0f s nobody speaks. "%talk[0]["start"]+words
-        return ("The video starts exactly on the first picture and ends on the second picture. %s\nWHAT HAPPENS: %s\nCAMERA: %s.\nSPEECH: %s\nREACTIONS: %s\nFEELING: %s. %s\nLIGHT: %s\nSOUND: %s %s Sound is already there at the first instant.\nPLACE: %s %s\nCHARACTERS: %s\n%s The clip is exactly %d seconds."%(
-            c["style"],"; ".join(s["must_show"]),s["cam_move"],words,s["reactions"],s["emotion"],s["faces"],s["lighting"],s["ambience"],s["foley"],s["place"],c["world"],self.people(s),c["always"],s["seconds"]))
+        c=self.cast["common"]; quiet=" and ".join("from %.1f to %.1f s"%(k["start"],k["end"]) for k in s["keeper_lines"])
+        say=" ".join('At about %.1f s %s says, %s: "%s"'%(l["start"],l["who"].title(),l["how"],l["text"]) for l in s["lines"])
+        say=say+" Nobody says anything else." if say else "Nobody speaks in this clip; all lips stay closed."
+        if quiet: say+=" Lips stay closed and only soft sounds of the place are heard "+quiet+"."
+        voices="; ".join("%s speaks %s"%(k.title(),self.cast["voices"][k]) for k in dict.fromkeys(l["who"] for l in s["lines"]))
+        return "\n".join(x for x in ["The video starts exactly on the first picture and ends on the second picture.",c["style"],c["world"],"PLACE: "+s["place"]+".","WHO: "+self.people(s),"PROPS: "+self.things(s),
+            "ONE ACTION: "+s["action"]+" "+s["event"],"CAMERA, one slow smooth move for the whole clip: "+s["cam_move"],"SPEECH: "+say,"VOICES: "+voices+"." if voices else "",
+            "FACES: %s %s"%(s["faces"],s["reactions"]),"LIGHT: %s %s"%(s["light_state"],s["lighting"]),"DISTANCE: "+s["distance"],"SOUND, natural only: "+s["sound"],c["always"],"The clip is exactly %d seconds."%s["seconds"]] if x)
     # ---- making
     def image(self,prompt,refs,out):
         self.g.charge(USD["image"],"picture "+os.path.basename(out))
@@ -68,10 +71,11 @@ class Studio:
         open(out,"wb").write(base64.b64decode(x["data"])); return True
     def references(self,s):
         out=[]
-        for k in s["characters"]:
-            p="%s/refs/%s.png"%(ST,k); want=sha(self.cast["cast"][k])
-            if not (os.path.exists(p) and self.st.get("ref_"+k,want)==want):
-                if not self.image("Character reference sheet: %s. The same character three times side by side on a plain light grey background: front, three-quarter and side view, full body. %s"%(self.cast["cast"][k],"Premium 3D animated family-film look, soft natural colours."),[],p): raise Stop("no reference picture came back for "+k)
+        for k in s["characters"]+s["props"]:
+            person=k in self.cast["cast"]; text=self.cast["cast" if person else "props"][k]; p="%s/refs/%s.png"%(ST,k); want=sha(text)
+            if not (os.path.exists(p) and self.st.get("ref_"+k)==want):
+                view="Character reference sheet: %s. The same character three times side by side on a plain light grey background: front, three-quarter and side view, full body." if person else "Prop reference picture: %s. Only this object, once, on a plain light grey background, no people, no writing except what is described."
+                if not self.image(view%text+" Premium 3D animated family-film look, soft natural colours.",[],p): raise Stop("no reference picture came back for "+k)
             self.st["ref_"+k]=want; out.append(("REFERENCE of %s:"%k,p))
         return out
     def make_picture(self,s,end,refs):
@@ -80,7 +84,7 @@ class Studio:
         base="%s\n%s\nMake ONE vertical 9:16 picture, no collage, no text.%s"%(self.cast["common"]["style"],plan," It shows the last instant of the shot. The camera has moved: the framing must be clearly different from the start picture." if end else "")
         for t in range(1,PIC_TRIES+1):
             if not self.image(base+(" CORRECT THIS: "+fx if fx else ""),first+refs,tmp): fx="give exactly one picture"; continue
-            bad=checks.picture(tmp,self.ref if s["place"].startswith("the wet wooden pier") else None)
+            bad=checks.picture(tmp,self.ref if s["place"].startswith("end of the wooden pier") else None)
             if end: bad+=checks.pair(self.path(n,"_start.png"),tmp)
             if bad: fx="; ".join(bad); self.say("Shot %d %s picture, try %d: free check said no: %s"%(n,what,t,fx)); continue
             self.g.charge(USD["picture_check"],"picture critics"); ok,rep,fx=critics.picture(tmp,first+refs,plan)
@@ -111,7 +115,7 @@ class Studio:
             d=api.call(api.G+"/interactions",body,api.gkey(),900)
             v=next((c["data"] for x in d.get("steps",[]) for c in (x.get("content") or []) if c.get("type")=="video" and c.get("data")),None)
             if not v: fx=""; self.say("Shot %d try %d: no video came back"%(n,t)); continue
-            open(tmp,"wb").write(base64.b64decode(v)); bad=checks.clip(tmp,sp,s["seconds"],self.ref if s["place"].startswith("the wet wooden pier") else {"bright":0.6,"warm":0.0})
+            open(tmp,"wb").write(base64.b64decode(v)); bad=checks.clip(tmp,sp,s["seconds"],self.ref if s["place"].startswith("end of the wooden pier") else {"bright":0.6,"warm":0.0})
             if bad: fx="; ".join(bad); self.say("Shot %d video, try %d: free check said no: %s"%(n,t,fx)); os.replace(tmp,self.path(n,"_rejected.mp4")); continue
             self.g.charge(USD["clip_check"],"clip critics"); ok,rep,fx=critics.clip(tmp,checks.frames(tmp),refs,self.clip_plan(s),"Shot %d check"%n)
             open(self.path(n,"_critic.txt"),"w").write(rep)
@@ -124,7 +128,7 @@ class Studio:
     def narrator(self):
         """The Keeper's voice is made and measured BEFORE any picture or video, because a line that is too long would spoil a finished clip."""
         for s in self.S:
-            for i,l in enumerate(x for x in s["lines"] if x["who"]=="KEEPER"):
+            for i,l in enumerate(s["keeper_lines"]):
                 w=finish_episode.voice_file(s["n"],i,l)
                 if not os.path.exists(w): self.g.charge(USD["voice"],"narrator line"); finish_episode.tts(l["text"],w)
                 d,room=finish_episode.dur(w),l["end"]-l["start"]+0.3
@@ -144,8 +148,7 @@ class Studio:
 def preflight(ep,cast):
     """Free. Returns a list of problems."""
     import shutil
-    md=open(script_lint.MD,encoding="utf-8").read() if os.path.exists(script_lint.MD) else ""
-    bad=script_lint.lint(ep,cast,md)+["missing tool "+t for t in ("ffmpeg","ffprobe") if not shutil.which(t)]
+    bad=script_lint.lint()+["missing tool "+t for t in ("ffmpeg","ffprobe") if not shutil.which(t)]
     if not os.environ.get("GEMINI_API_KEY"): return bad+["GEMINI_API_KEY missing"]
     try:
         names=[m["name"].split("/")[-1] for m in api.call(api.G+"/models?pageSize=1000",None,api.gkey(),60).get("models",[])]
@@ -154,20 +157,23 @@ def preflight(ep,cast):
     if sum(bool(os.environ.get(k)) for k in ("OPENAI_API_KEY","MANUS_API_KEY"))<1: bad.append("a second critic key is missing")
     return bad
 def estimate(S):
-    lo=sum(s["seconds"]*USD["video_second"]+USD["clip_check"]+(1 if s["chain"] else 2)*(USD["image"]+USD["picture_check"]) for s in S)+4*USD["image"]+0.2
+    lo=sum(s["seconds"]*USD["video_second"]+USD["clip_check"]+(1 if s["chain"] else 2)*(USD["image"]+USD["picture_check"]) for s in S)+8*USD["image"]+0.2
     return lo
 def run(req,ledger=None):
-    ep=json.load(open(script_lint.EP)); cast=json.load(open(script_lint.CAST)); a,b=int(req.get("first",1)),int(req.get("last",len(ep["shots"])))
+    ep=json.load(open("pipeline/episode1.json")); cast=json.load(open("pipeline/cast.json")); a,b=int(req.get("first",1)),int(req.get("last",len(ep["shots"])))
     if not 1<=a<=b<=len(ep["shots"]): raise Stop("shots %d to %d do not exist"%(a,b))
     bad=preflight(ep,cast); S=ep["shots"][a-1:b]
     if bad: raise Stop("free check found problems, nothing was spent: "+" ; ".join(bad))
     api.note("Plan","shots %d to %d, %d s. If every first try passes: about %.2f USD. One bad shot costs at most %.2f USD, then the run stops."%(a,b,sum(s["seconds"] for s in S),estimate(S),guard.SHOT_CAP))
-    if req.get("dry_run","yes").lower()!="no": api.note("Free run","all free checks passed, nothing was spent"); return True
+    if req.get("dry_run","yes").lower()!="no":
+        if os.environ.get("CHECK_LEDGER")=="1": l=guard.GitHubLedger(); l.save(l.load(),"free check: the record can be read and written"); api.note("Spending record","can be read and written")
+        api.note("Free run","all free checks passed, nothing was spent"); return True
     x=Studio(ep,cast,guard.Guard(req.get("approval_id"),req.get("ceiling"),"episode1",ledger)); only=req.get("pictures_only","no").lower()=="yes"
     try:
         x.g.charge(USD["ping"],"critics roll call"); up=critics.roll_call()
         if len(up)<2: raise Stop("only %s of 3 critics works now, 2 are needed"%(up or "none"))
         x.say("Critics working: "+", ".join(up)); x.narrator()
+        for s in S: x.references(s)
         for s in S:
             x.g.shot(s["n"])
             if x.valid(s,"start") and x.valid(s,"end") and x.valid(s,"clip"): x.say("Shot %d already passed, kept"%s["n"]); continue

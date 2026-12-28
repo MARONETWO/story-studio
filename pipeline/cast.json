@@ -2,7 +2,7 @@
  "cast": {
   "SAFIA": "SAFIA, 10, honey-gold hair in a loose side braid, big sky-blue eyes, fair skin, slim straight nose, mustard-yellow raincoat with a big collar, red boots",
   "RASHAD": "RASHAD, 10, neatly combed tidy auburn hair with a clean side parting, green eyes, brass goggles on his forehead, green scarf, brown satchel of gadgets",
-  "SANA": "SANA, 12, Safia's elder sister, strawberry-blonde high ponytail, huge hazel eyes, brown jacket and blue dress, hugging a silver lunchbox",
+  "SANA": "SANA, 12, Safia's elder sister, strawberry-blonde high ponytail, huge hazel eyes, brown jacket and blue dress, with a plain silver metal lunchbox",
   "BARNABY": "CAPTAIN BARNABY, about 65, big white beard, blue knit cap, weathered kind face, navy sailor coat"
  },
  "voices": {
@@ -12,8 +12,14 @@
   "BARNABY": "in a loud, gruff, warm, forgetful old sailor's voice with a British seaside accent"
  },
  "common": {
-  "style": "Premium 3D animated family-film look, soft natural muted colours, vertical 9:16, expressive faces. Same colour grade in the whole episode: late blue-hour dusk, cold blue-grey, soft light through fog; never daylight, never golden.",
-  "world": "Harbor Hollow, a small foggy seaside town. The wooden pier runs straight out to sea. The sea, the fog and the far boat are AHEAD of the children. A tall red-and-white striped lighthouse stands on a rocky headland across the water, ahead on the LEFT. At the rail Safia is on the left, Rashad in the centre, Sana on the right. One brass electric lamp is fixed to the centre rail post; its curved neck holds a round hood that points straight DOWN at the flat rail top. It never moves and there is no other lamp on the pier.",
-  "always": "The camera moves slowly all the time in ONE smooth move; there is no cut inside the shot. The children stay where they stand and keep looking at what they look at; they do not walk, do not turn round, do not look into the lens. When someone moves, the whole body moves naturally. Every face shows feeling, also while silent. Faces, hair, clothes and props stay exactly as in the pictures. Voices are clear and different, one at a time, only the written words. No narrator voice, no music, no fire, no smoke, no text."
+  "style": "Premium 3D animated family-film look, soft natural muted colours, vertical 9:16, expressive faces like a high-end animated feature. COLOUR GRADE FOR THE WHOLE EPISODE, identical in every shot: late blue-hour dusk and night, cold muted blue-grey palette, soft diffused fog light; never bright daylight, never a pale white sky, never a warm golden glow.",
+  "world": "Harbor Hollow: a small foggy seaside town with a wooden pier and a tall lighthouse with red and white stripes. FIXED GEOGRAPHY: the pier runs straight out into the sea. The sea is straight ahead of the children. The lighthouse stands far off on a rocky headland AHEAD AND TO THE LEFT, joined to the town by a coast path. CAMERA SIDE: the camera stays on the pier, behind the children or on their right-hand side. From their right side they look toward frame RIGHT and the sea is at frame RIGHT.",
+  "always": "One continuous take with no cuts and no jump in angle. The children face what they look at and never turn toward the camera or each other to speak. A body moves as a whole. Faces, hair, clothes and props stay identical from first frame to last: Safia honey-gold side braid, mustard-yellow raincoat, red boots; Rashad auburn hair, brass goggles up on his forehead, green scarf, brown satchel; Sana strawberry-blonde ponytail, brown jacket, blue dress; Barnaby white beard, blue cap, navy coat. No fire, smoke or sparks. No text on screen. No music. No narrator voice."
+ },
+ "props": {
+  "PIER_LAMP": "one large brass hood on a short curved iron arm, bolted to the thick centre post of the rail, hood an arm's length above the flat rail top and pointing straight down, with one big brass lever switch on the same post",
+  "LUNCHBOX": "a child's plain flat-lidded silver metal lunchbox with a top handle, smooth mirror-shiny lid, no pictures or writing",
+  "LENS_RING": "a tall empty brass ring on a brass stand with bare bolts around it, taller than a child, where a giant lighthouse lens used to sit",
+  "V_BUTTON": "one coin-sized round silver coat button with a single engraved capital letter V"
  }
 }

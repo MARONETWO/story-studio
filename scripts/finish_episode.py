@@ -17,7 +17,7 @@ def build(S,clips,out):
     for i,(s,c) in enumerate(zip(S,clips)):
         cmd+=["-i",c]
         fc+="[%d:v]scale=720:1280,setsar=1,fps=24,format=yuv420p[v%d];[%d:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=80,afftdn=nr=12:nf=-45,apad,atrim=0:%.3f,afade=t=in:d=0.08,afade=t=out:st=%.3f:d=0.08[a%d];"%(i,i,i,D[i],D[i]-0.08,i)
-        for k,l in enumerate(x for x in s["lines"] if x["who"]=="KEEPER"): V.append((voice_file(s["n"],k,l),t+l["start"],l["end"]-l["start"]+0.3))
+        for k,l in enumerate(s["keeper_lines"]): V.append((voice_file(s["n"],k,l),t+l["start"],l["end"]-l["start"]+0.3))
         t+=D[i]
     n=len(clips); fc+="".join("[v%d][a%d]"%(i,i) for i in range(n))+"concat=n=%d:v=1:a=1[v][c];[c]loudnorm=I=-18:TP=-2:LRA=11,aresample=48000[c0];"%n
     fc+="anoisesrc=d=%.2f:c=brown:r=48000:a=0.4,lowpass=f=500,volume=0.25,aformat=channel_layouts=stereo,afade=t=in:d=1,afade=t=out:st=%.2f:d=1.5[sea];"%(t,t-1.5); mix="[c0][sea]"

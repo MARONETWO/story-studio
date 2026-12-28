@@ -86,9 +86,9 @@ Publishing: see docs/PUBLISHING.md. NEVER upload without Mohammed's explicit yes
 ## Writers' room (27 Dec 11:00): ideas and scripts come from Claude + Gemini + ChatGPT debating (max 3 rounds, rubric decides), then Mohammed approves. See docs/CONTINUITY.md step 0.
 
 ## PIPELINE v3 (28 Dec 2026; replaces every older pipeline line in this file and in docs/)
-- scripts/make_episode.py runs everything. scripts/guard.py is the ONLY door to money. scripts/critics.py = Gemini, ChatGPT, Manus. scripts/checks.py = free checks. scripts/script_lint.py = script checker. tests/test_safety.py = break-it-on-purpose tests.
+- scripts/make_episode.py runs everything. scripts/guard.py is the ONLY door to money. scripts/critics.py = Gemini, ChatGPT, Manus. scripts/checks.py = free checks. scripts/script_lint.py = script checker, scripts/render_script.py prints docs/SCRIPT_EP1.md. tests/test_safety.py = break-it-on-purpose tests.
 - Paid run ONLY after Mohammed types an amount: put a NEW approval_id, ceiling and dry_run=no in .github/make-episode-request.txt on main. Never invent an approval.
 - Every change must pass python3 tests/test_safety.py. Never weaken a test, a limit or a check to make something pass. Never add a paid call outside guard.py.
 - Old workflows make-shot, make-keyframes, veo-test, join-episode, calibrate and script-director are gone on purpose. Do not bring them back.
 
-## Build order (Dec 28 22:55): remaining work is in docs/BUILD_SLICES.md. Give the builder ONE slice at a time, check it, then the next. Lessons learned are in docs/BUILD_SLICES.md and the memory file story-studio-lessons-dec28.
+## Build order (Dec 28 22:55): remaining work is in docs/BUILD_SLICES.md. Give the builder ONE slice at a time, check it, then the next. Free tests before anything else: scripts/script_lint.py and tests/test_safety.py. The Episode 1 script is v3, 13 shots; older shot rules above that ask for many camera beats are history.

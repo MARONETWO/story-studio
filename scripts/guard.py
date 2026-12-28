@@ -5,7 +5,7 @@
 - If the ledger cannot be read or written, nothing is spent (fail closed).
 - Limits: the approval, one shot (SHOT_CAP), one day (DAY_CAP), and a typing-mistake limit (MAX_APPROVAL)."""
 import base64, json, os, re, time, urllib.error, urllib.request
-SHOT_CAP=1.60; SETUP_CAP=0.60; DAY_CAP=12.0; MAX_APPROVAL=12.0
+SHOT_CAP=1.60; SETUP_CAP=0.80; DAY_CAP=12.0; MAX_APPROVAL=12.0
 BRANCH="spend-ledger"; FILE="ledger.json"
 class Stop(Exception):
     """A deliberate, clean stop. Nothing more is spent."""

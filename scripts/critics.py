@@ -10,7 +10,7 @@ PIC_HARD=(1,2,3,4,5); CLIP_HARD=(1,2,3,4,5,6)
 PIC_Q="""You check ONE picture for a children's animated film. Judge only against THE PLAN. Answer every number on its own line as "1. PASS - reason" or "1. FAIL - reason".
 1. The right characters and no others; faces, hair, clothes and colours match the reference pictures.
 2. The framing is clearly the one written under FRAMING.
-3. Lighthouse, pier lamp, lunchbox and boat are exactly as written under PROPS; nothing extra, doubled or floating.
+3. The props look like their reference pictures and the lamps are as written; nothing extra, doubled or floating.
 4. Bodies are natural and nobody looks into the lens.
 5. Cold blue-grey dusk, one single picture, no text, no fire.
 6. (advice) Faces show the written feeling.
@@ -19,7 +19,7 @@ CLIP_Q="""You check ONE short clip for a children's animated film. Judge only ag
 1. The right characters; faces, hair, clothes and colours stay the same from beginning to end.
 2. Everything under MUST SHOW really happens, done by the right character.
 3. Bodies are natural: nothing melts, twists, doubles; nobody walks off or turns into the lens.
-4. Lighthouse, pier lamp, lunchbox and boat go from START PROPS to END PROPS; nothing appears from nowhere.
+4. Props keep their shape and place and the lamps do what is written; nothing appears from nowhere.
 5. The written lines are heard complete, in order, by the right character; no other words, no music. If the plan has no lines, nobody speaks. (If you cannot hear sound write: 5. NOT CHECKABLE)
 6. One continuous picture without a cut, cold blue-grey dusk, no fire, no text.
 7. (advice) The camera travels as written.

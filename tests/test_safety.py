@@ -4,7 +4,7 @@ import base64, copy, io, json, os, subprocess, sys, tempfile, unittest, urllib.e
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,ROOT+"/scripts")
 for k in ("GITHUB_ACTIONS","GITHUB_TOKEN","GITHUB_REPOSITORY"): os.environ.pop(k,None)
 os.environ.update(GEMINI_API_KEY="x",OPENAI_API_KEY="x",MANUS_API_KEY="x")
-import api, checks, critics, finish_episode, guard, make_episode as me, manus_critic, script_lint
+import api, checks, critics, finish_episode, guard, make_episode as me, manus_critic, render_script, script_lint
 from PIL import Image, ImageDraw
 REAL_CALL=api.call
 class Ledger:
@@ -57,13 +57,13 @@ class Safety(unittest.TestCase):
     def report(self): return open("store/REPORT.md").read()
     def videos(self): return self.w.paid.count("video")
     def test_everything_good_makes_the_film_and_unlocks_upload(self):
-        self.assertTrue(self.go()); self.assertEqual(self.videos(),11); self.assertAlmostEqual(finish_episode.dur("store/episode1_final.mp4"),59,delta=1)
+        self.assertTrue(self.go()); self.assertEqual(self.videos(),13); self.assertAlmostEqual(finish_episode.dur("store/episode1_final.mp4"),60,delta=1)
         self.assertTrue(os.path.exists("store/episode1_final.ok.json")); self.assertLess(self.l.d["approve-1"]["spent"],10)
         n=len(self.w.paid); m=self.l.d["approve-1"]["spent"]; self.go(); self.assertLess(self.l.d["approve-1"]["spent"]-m,0.01); self.assertEqual(len(self.w.paid),n,"a second start must not buy anything again")
     def test_dry_run_buys_nothing(self):
         self.assertTrue(me.run({"dry_run":"yes"})); self.assertEqual(self.w.paid,[])
     def test_failed_picture_never_reaches_video(self):
-        self.w.gem=lambda q: bad(3); self.assertFalse(self.go()); self.assertEqual(self.videos(),0); self.assertLess(self.l.d["approve-1"]["spent"],0.4)
+        self.w.gem=lambda q: bad(3); self.assertFalse(self.go()); self.assertEqual(self.videos(),0); self.assertLess(self.l.d["approve-1"]["spent"],0.8)
     def test_still_camera_pictures_are_caught_free(self):
         self.w.still=True; self.assertFalse(self.go()); self.assertEqual(self.videos(),0); self.assertIn("camera has not moved",self.report())
     def test_bad_clip_stops_after_two_tries_in_one_shot(self):
@@ -77,7 +77,7 @@ class Safety(unittest.TestCase):
         self.w.gem=self.w.gpt=self.w.man=g; self.w.gpt=lambda q: GOOD; self.w.man=lambda q: bad(2) if len(seen)<=1 and "ONE short clip" in q else GOOD
         self.assertTrue(self.go(first=1,last=1)); self.assertEqual(self.videos(),2)
     def test_next_run_continues_from_failed_shot(self):
-        self.w.gem=self.w.man=lambda q: bad(2) if "flickers and then" in q and "ONE short clip" in q else GOOD
+        self.w.gem=self.w.man=lambda q: bad(2) if "flickers twice" in q and "ONE short clip" in q else GOOD
         self.assertFalse(self.go()); v=self.videos(); self.assertEqual(v,4)   # shots 1, 2 good, shot 3 twice
         self.w.gem=self.w.man=lambda q: GOOD; self.assertTrue(self.go("approve-2",first=1,last=3)); self.assertEqual(self.videos(),v+1)
     def test_dead_critics_are_never_a_pass(self):
@@ -98,7 +98,7 @@ class Safety(unittest.TestCase):
             with self.assertRaises(guard.Stop): guard.Guard("approve-9",c,"x",Ledger())
         with self.assertRaises(guard.Stop): guard.Guard("none","5","x",Ledger())
     def test_a_shot_it_cannot_afford_is_not_started(self):
-        self.assertFalse(self.go(ceiling="1.00")); self.assertIn("was not started",self.report()); self.assertEqual(self.w.paid.count("image"),3+2)   # 3 references, 2 pictures of shot 1
+        self.assertFalse(self.go(ceiling="1.30")); self.assertIn("was not started",self.report()); self.assertEqual(self.w.paid.count("image"),8+2)   # 8 references, 2 pictures of shot 1
     def test_ledger_down_means_no_spending(self):
         self.l.broken=True; self.assertFalse(self.go()); self.assertEqual(self.w.paid,[])
         with self.assertRaises(guard.Stop): me.run(dict(approval_id="approve-1",ceiling="5",dry_run="no"))   # no ledger access at all
@@ -127,15 +127,15 @@ class Safety(unittest.TestCase):
                 self.assertEqual(len(n),want)
         finally: u.urlopen=real
     def test_changed_script_makes_old_results_invalid(self):
-        self.go(last=1); v=self.videos(); ep=json.load(open(script_lint.EP)); ep["shots"][0]["emotion"]="deep curiosity"
-        json.dump(ep,open(script_lint.EP,"w")); open(script_lint.MD,"w").write(script_lint.markdown(ep)); self.go("approve-2",last=1); self.assertEqual(self.videos(),v+1)
+        self.go(last=1); v=self.videos(); ep=json.load(open("pipeline/episode1.json")); ep["shots"][0]["emotion"]="deep curiosity"
+        json.dump(ep,open("pipeline/episode1.json","w")); render_script.main() if hasattr(render_script,"main") else open("docs/SCRIPT_EP1.md","w").write(render_script.render("pipeline/episode1.json")); self.go("approve-2",last=1); self.assertEqual(self.videos(),v+1)
     def test_contradicting_script_blocks_the_run(self):
         def broken(f):
-            e=json.load(open(script_lint.EP)); f(e["shots"]); return script_lint.lint(e)
+            e=json.load(open("pipeline/episode1.json")); f(e["shots"]); json.dump(e,open("t.json","w")); return script_lint.lint("t.json",md="none")
         self.assertEqual(broken(lambda s:None),[])
-        for f in (lambda s:s[3]["state_start"].update(lighthouse="lit"),lambda s:s[1].update(cam_start="x"),lambda s:s[3]["characters"].remove("SANA"),lambda s:s[3]["lines"][1].update(start=1.0),
-                  lambda s:s[0].update(seconds=12),lambda s:s[2].update(lighting="golden glow"),lambda s:s[5].pop("must_show"),lambda s:s[0]["lines"][1].update(end=3.5)): self.assertTrue(broken(f))
-        e=json.load(open(script_lint.EP)); e["shots"][1]["cam_start"]="x"; json.dump(e,open(script_lint.EP,"w"))
+        for f in (lambda s:s[3].update(light_state="Lighthouse lit."),lambda s:s[1].update(cam_start="x"),lambda s:s[3]["characters"].remove("SAFIA"),lambda s:s[3]["lines"][1].update(start=1.0),lambda s:s[0].update(seconds=12),
+                  lambda s:s[5].pop("event"),lambda s:s[6]["props"].remove("LUNCHBOX"),lambda s:s[6].update(cam_end=s[6]["cam_start"]),lambda s:s[4].update(makeup="Goggles down."),lambda s:s[0]["lines"][0].update(end=3.55)): self.assertTrue(broken(f))
+        e=json.load(open("pipeline/episode1.json")); e["shots"][1]["cam_start"]="x"; json.dump(e,open("pipeline/episode1.json","w"))
         with self.assertRaises(guard.Stop): self.go()
         self.assertEqual(self.w.paid,[])
     def test_upload_locked_without_final_pass(self):

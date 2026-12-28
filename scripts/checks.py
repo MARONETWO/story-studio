@@ -4,6 +4,7 @@ import os, subprocess, tempfile
 from PIL import Image, ImageChops, ImageStat
 MIN_MOVE=12.0   # START and END pictures closer than this gave a still camera (shots 2, 4 and 5 on Dec 28 were 3, 8 and 10)
 MAX_START=10.0  # first frame against START picture (good clips: about 3)
+REFERENCE={'bright':0.48,'sat':0.28,'warm':-0.03}   # shot 1 look of Dec 28
 FRANTIC=8.0     # middle frame-to-frame change (good clips 1 to 6; the broken shot 3 was 9)
 def _im(p,w=90,h=160): return Image.open(p).convert("RGB").resize((w,h))
 def diff(a,b): return sum(ImageStat.Stat(ImageChops.difference(a,b)).mean)/3

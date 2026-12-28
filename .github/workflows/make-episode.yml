@@ -10,7 +10,7 @@ on:
       dry_run: { description: "yes = free check only", required: true, default: "yes", type: choice, options: ["yes", "no"] }
       pictures_only: { description: "yes = pictures, no video", required: true, default: "no", type: choice, options: ["no", "yes"] }
       first: { description: "first shot", required: true, default: "1" }
-      last: { description: "last shot", required: true, default: "11" }
+      last: { description: "last shot", required: true, default: "13" }
 permissions:
   contents: write
 concurrency:
@@ -41,6 +41,7 @@ jobs:
       - name: Make the episode
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          CHECK_LEDGER: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           MANUS_API_KEY: ${{ secrets.MANUS_API_KEY }}

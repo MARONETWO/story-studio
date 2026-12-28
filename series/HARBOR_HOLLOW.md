@@ -31,20 +31,8 @@ Series promise line (end of every episode, narrator): "Come back tomorrow, Harbo
 ## FASTER CAST ENTRY (replaces the later schedule below)
 Ep 1 Safia, Rashad, Sana, Captain Barnaby. Ep 2 Mr. Vane's shadow and the V button. Ep 3 MEI LIN joins. Ep 5 Vane on screen. Ep 6 AMARA joins. Ep 9 NEEL joins. Ep 12 TALA joins. By Ep 12 the full team of seven is together, each with their own arc running through the next 18 episodes.
 
-## EPISODE 1 — "THE NIGHT THE LIGHT WENT OUT" (about 55 s, 10 shots x about 5.5 s, one action each; sharp version)
-Bulb moment: a shiny surface bounces light; a line of mirrors can carry light around fog and corners.
-1. Dusk, fog over the harbour. The striped lighthouse beam sweeps. KEEPER (narrator): "In the town of Harbor Hollow, one light kept every boat safe." Sana, hugging a silver lunchbox: "Is it food?" Rashad: "It's a lighthouse, Sana." Sana: "...Then I'm hungry."
-2. The beam flickers and dies. The foghorn moans. KEEPER: "Then, one foggy night, the light went out."
-3. Far out, a tiny lantern wobbles. CAPTAIN BARNABY (faint): "Ahoy! Where's the shore?" Safia: "He's lost in the fog!"
-4. Rashad (goggles down): "A lantern alone is useless, fog scatters it. Technically, we need to bounce it." Sana lifts her lunchbox lid: it shines. Sana: "Is it a mirror?" Rashad: "Sana. That's genius."
-5. Hand mirror, goggles, lunchbox lid tied to three pier posts. Safia lights the lantern: "Let's light it up."
-6. The light bounces from mirror to mirror, a bright path across the fog. KEEPER: "Remember this: shiny things bounce light, and a line of mirrors can carry it round corners."
-7. The boat turns and follows the path. Barnaby climbs onto the pier. Barnaby: "Lost? Never. I was only looking for my hat." Sana: "It's on your head." Barnaby: "...Found it!"
-8. The kids race up the spiral stairs to the lamp room.
-9. The giant lens is gone, only an empty brass frame. Sana finds a small silver button, bites it. Sana: "Ow. Not food."
-10. Safia reads the engraved V. Far below, headlights glide away into the fog. KEEPER: "Someone had taken Harbor Hollow's light. And the children meant to get it back. Come back tomorrow, Harbor Hollow is waiting."
-Laughs: "Is it food?... then I'm hungry", "Technically...", the hat on the head, "Ow. Not food", Barnaby "Lost? Never."
-Cost estimate (estimates only): Veo Lite 720p about $0.05/s, so about $2.75 raw plus retries; narrator track extra, small. No spend without Mohammed's yes naming the amount.
+## EPISODE 1
+The only current script is docs/SCRIPT_EP1.md (printed from pipeline/episode1.json). The earlier hand-mirror and goggles version is cancelled.
 
 ## EPISODE 2 PREVIEW — "THE BUTTON CLUE" (about 50 s)
 KEEPER recap: "Last time, the light vanished, and a silver button was left behind." The V button leads to a tailor's shop; a tape-measure chase; a shadowy figure in a plum coat; cliffhanger: the tailor says "I only sew for ONE gentleman... Mr. Vane."
