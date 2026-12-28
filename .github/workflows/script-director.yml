@@ -1,0 +1,23 @@
+name: script-director
+# Pushing .github/director-request.txt (approved=0.15) lets ChatGPT rewrite the shot sheets (text only, a few cents).
+on:
+  push:
+    paths: [".github/director-request.txt"]
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: ChatGPT directs
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          export APPROVED_USD=$(grep -E '^approved=' .github/director-request.txt | cut -d= -f2)
+          python3 scripts/script_director.py
+      - name: Publish
+        run: |
+          git config user.name d && git config user.email d@x
+          git checkout --orphan script-director && git rm -rfq . 2>/dev/null; cp store_dir/* . && git add DIRECTOR*.* && git commit -qm "director result" && git push -f origin script-director
