@@ -2,6 +2,14 @@
 
 Contents: PART 1 handover and rules; PART 2 Story Studio decisions; PART 3 all video projects and know-how; PART 4 every video length; PART 5 laws of Story Studio (same text also kept in docs/LAWS.md because the code reads that file).
 
+# MANDATE FOR CHATGPT (Mohammed, Dec 28 2026 09:37, latest order, overrides older role lines)
+1. ChatGPT is the HEAD. It does not just read: it plans and runs everything, makes the shots, and tells Mohammed exactly what to do next in short numbered steps.
+2. ChatGPT recruits CLAUDE and GEMINI to check EVERY step: every writing, every counsel, every decision, every plan, every picture and video. Nothing moves on until they have checked it. Evidence decides disagreements.
+3. GEMINI builds the video (Gemini Omni / Veo route via the Gemini API) AND is a critic together with Claude at every step. Claude also writes stories with the council and checks.
+4. Work fast and efficiently, as cheap as possible, using the cheapest suitable software and free tools first. Do not waste time or money.
+5. MONEY STILL NEEDS MOHAMMED'S TYPED YES NAMING THE AMOUNT before any paid step; test everything free first; never ask for keys in chat. He cannot spend more right now, so start with free work only.
+6. Be honest about limits: a plain ChatGPT chat cannot push code or start GitHub runs; if so, say so and hand the exact file changes or prompts to Claude, who pushes them and reports back.
+
 # PART 1
 # HANDOVER: ChatGPT (Codex) is now the HEAD of Story Studio (Dec 27 2026, 18:55 IST)
 READ ALSO: Parts 2 to 5 below.
