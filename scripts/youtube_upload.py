@@ -3,6 +3,12 @@
 import json, os, sys, urllib.request, urllib.parse, urllib.error
 f, title, desc = sys.argv[1], sys.argv[2], sys.argv[3]
 privacy = sys.argv[4] if len(sys.argv) > 4 else "private"
+import hashlib
+try: ok=json.load(open(f[:-4]+".ok.json"))["sha256"]==hashlib.sha256(open(f,"rb").read()).hexdigest()
+except Exception: ok=False
+if not ok: print("::error title=Upload locked::this exact video has not passed the whole-episode check"); sys.exit(1)
+kids=os.environ.get("MADE_FOR_KIDS","")
+if kids not in ("yes","no"): print("::error title=Upload locked::made for kids must be yes or no"); sys.exit(1)
 for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
     if not os.environ.get(k): print(f"::error title=missing secret::{k} is not set"); sys.exit(1)
 def post(url, data, headers):
@@ -14,7 +20,7 @@ try:
         "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode(),
         {"Content-Type": "application/x-www-form-urlencoded"}))["access_token"]
     meta = {"snippet": {"title": title[:100], "description": desc, "categoryId": "23", "defaultLanguage": "en"},
-            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": kids=="yes", "containsSyntheticMedia": True}}
     data = open(f, "rb").read()
     h = {"Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8",
          "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))}

@@ -30,7 +30,7 @@ def main():
     written=[]
     for f in out.get("files",[]) or []:
         p=f.get("path","").lstrip("/")
-        if not p or ".." in p or p.startswith((".github","scripts/gemini_agent")) or p.startswith(".git"): print("skipped",p); continue
+        if ".." in p or not p.startswith(("ideas/","series/")): print("skipped",p); continue   # ideas and stories only: never programs, rules or money files
         os.makedirs(os.path.dirname(p) or ".",exist_ok=True); open(p,"w",encoding="utf-8").write(f.get("content","")); written.append(p)
     stamp=time.strftime("%Y%m%d-%H%M%S",time.gmtime())
     os.makedirs("gemini_replies",exist_ok=True)

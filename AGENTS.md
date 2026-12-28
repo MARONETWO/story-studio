@@ -15,7 +15,7 @@ GOAL: Story Studio (`s.py`, one Python file) makes AI-dramatised story videos FU
 - Never ask him to paste keys/tokens in chat. Keys only in GitHub Settings > Secrets (GEMINI_API_KEY, CF_API_TOKEN, WAVESPEED_API_KEY; CF_ACCOUNT_ID is hardcoded in the workflow). Repo is public: never commit keys.
 
 ## Sanaeline (see `mini()` in s.py, workflow `.github/workflows/make-film.yml`)
-- Free test: touch `.github/test-run.txt` (limit $0). Paid run: touch `.github/go.txt` (limit $5) — ONLY after his explicit yes.
+- Old film line. It starts only by hand (Run workflow, confirm = yes, limit typed). The old push triggers are gone.
 - STORYBOARD FIRST (his order, 24 Dec): make one still picture per shot, he reviews and lists what is wrong, fix only those, THEN make video from approved pictures (image-to-video). Do not go to paid video before he approves the pictures.
 - Faces via Cloudflare flux (free), voices via Edge-TTS, critics via Gemini (vision+audio), video via WaveSpeed Wan 3.0 (r2v/i2v, ~$0.045/s at 480p). Vertical 9:16, 720x1280.
 - Each shot starts from the last frame of the previous shot. Every picture is checked twice before video.
@@ -85,8 +85,10 @@ Publishing: see docs/PUBLISHING.md. NEVER upload without Mohammed's explicit yes
 
 ## Writers' room (27 Dec 11:00): ideas and scripts come from Claude + Gemini + ChatGPT debating (max 3 rounds, rubric decides), then Mohammed approves. See docs/CONTINUITY.md step 0.
 
-## PIPELINE (27 Dec 2026, built after API tests)
-Video model: gemini-omni-1.2-flash via Interactions API (Veo is gone from the API). About 0.07 USD per second at 720p. Shot sheets: pipeline/episode1.json, cast and frozen voice text: pipeline/cast.json. Workflow make-shot (one shot per run, needs approved_usd >= estimate, dry_run=yes is free), critic = Gemini (gemini-3.8-flash) automatically, ChatGPT video critic still to build. Clips saved on branch ep1-clips. join-episode workflow joins them (free). Narrator (TTS model gemini-3.8-flash-tts) and one music track are the next to build. Laws in docs/CONTINUITY.md: staging, point of view and scale, emotion, one feeling per shot, same faces and voices. No paid run without Mohammed's yes naming the amount.
-KEYFRAME METHOD (Mohammed 27 Dec 14:23): per shot make a START picture and an END picture first (Nano Banana 3, gemini-nano-banana-3, about 0.034 USD each), critics (Gemini + ChatGPT) check and fix them up to 3 tries, then the video model animates start to end (Omni first-frame/last-frame input). The END picture of shot N is the START picture of shot N+1. Character reference sheets are made once and passed to every image. Workflows: make-keyframes, then make-shot.
+## PIPELINE v3 (28 Dec 2026; replaces every older pipeline line in this file and in docs/)
+- scripts/make_episode.py runs everything. scripts/guard.py is the ONLY door to money. scripts/critics.py = Gemini, ChatGPT, Manus. scripts/checks.py = free checks. scripts/script_lint.py = script checker, scripts/render_script.py prints docs/SCRIPT_EP1.md. tests/test_safety.py = break-it-on-purpose tests.
+- Paid run ONLY after Mohammed types an amount: put a NEW approval_id, ceiling and dry_run=no in .github/make-episode-request.txt on main. Never invent an approval.
+- Every change must pass python3 tests/test_safety.py. Never weaken a test, a limit or a check to make something pass. Never add a paid call outside guard.py.
+- Old workflows make-shot, make-keyframes, veo-test, join-episode, calibrate and script-director are gone on purpose. Do not bring them back.
 
-## Build order (Dec 28 22:55): remaining work is in docs/BUILD_SLICES.md. Give the builder ONE slice at a time, check it, then the next. Free tests before anything else: scripts/script_lint.py and scripts/rehearse.py. The Episode 1 script is v3, 13 shots; older shot rules above that ask for many camera beats are history.
+## Build order (Dec 28 22:55): remaining work is in docs/BUILD_SLICES.md. Give the builder ONE slice at a time, check it, then the next. Free tests before anything else: scripts/script_lint.py and tests/test_safety.py. The Episode 1 script is v3, 13 shots; older shot rules above that ask for many camera beats are history.

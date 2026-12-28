@@ -2,6 +2,7 @@ name: chatgpt-critic
 # Push to .github/chatgpt-request.txt (or Run workflow) to ask ChatGPT. Text only for now. Cost: cents, capped by the key's $10 limit.
 on:
   push:
+    branches: [main]
     paths: [".github/chatgpt-request.txt"]
   workflow_dispatch:
     inputs:

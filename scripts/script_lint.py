@@ -22,6 +22,11 @@ def lint(path="pipeline/episode1.json",cast_path="pipeline/cast.json",md="docs/S
         if '"' in s.get("action",""): say("action holds spoken words; put them in lines or keeper_lines")
         if len(re.findall(r"\d-\d|\d–\d",s.get("cam_move","")))>0 or not s.get("cam_move","").startswith("One slow"): say("needs exactly ONE slow camera move")
         if "KEEPER" in s.get("pov","").upper() or "NARRATOR" in s.get("pov","").upper(): say("pov uses the narrator as a view")
+        if s["cam_start"]==s["cam_end"]: say("starts and ends on the same framing, so the camera stands still")
+        if n>1 and s.get("chain") and s["place"].split(".")[0]!=S[i-1]["place"].split(".")[0]: say("is in another place than shot %d but is chained to it"%(n-1))
+        for w,p in (("lunchbox","LUNCHBOX"),("lamp hood","PIER_LAMP"),("empty ring","LENS_RING"),("empty brass ring","LENS_RING"),("silver button","V_BUTTON")):
+            if w in (s["action"]+s["cam_start"]+s["cam_end"]).lower() and p not in s["props"]: say("shows %s but does not list it in props"%p)
+        if n>1 and "DARK" in S[i-1]["light_state"] and "DARK" not in s["light_state"]: say("lights the lighthouse again")
         if n>1 and s.get("chain") and s["cam_start"]!=S[i-1]["cam_end"]: say("does not start where shot %d ended"%(n-1))
         if n>1 and not s.get("chain") and not s.get("chain_exception"): say("is not chained and gives no reason")
         for ch in s.get("characters",[]):

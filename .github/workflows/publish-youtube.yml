@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       file:
-        description: "Video file on the films branch, e.g. RUBBER_BAND_RAGHU_EP1.mp4"
+        description: "Video file, e.g. episode1_final.mp4"
         required: true
       title:
         description: "YouTube title"
@@ -12,6 +12,11 @@ on:
       description:
         description: "YouTube description (say it is AI-made)"
         required: true
+      made_for_kids:
+        description: "Is this made for kids? Harbor Hollow = yes"
+        required: true
+        type: choice
+        options: ["yes", "no"]
       approve:
         description: "Type YES to upload this video to YouTube (private)"
         required: true
@@ -19,19 +24,20 @@ permissions:
   contents: read
 jobs:
   upload:
-    if: github.event.inputs.approve == 'YES'
+    if: github.event.inputs.approve == 'YES' && github.run_attempt == '1'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: films
+          ref: ep1-clips
           path: films
       - name: Upload (private, AI-declared)
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          MADE_FOR_KIDS: ${{ github.event.inputs.made_for_kids }}
           F: ${{ github.event.inputs.file }}
           T: ${{ github.event.inputs.title }}
           D: ${{ github.event.inputs.description }}

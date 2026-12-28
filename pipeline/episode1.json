@@ -688,7 +688,8 @@
     "SAFIA"
    ],
    "props": [
-    "LENS_RING"
+    "LENS_RING",
+    "V_BUTTON"
    ],
    "action": "Far below, one small covered truck drives away along the cliff road and its headlights vanish into the fog. Safia's jaw sets.",
    "event": "The headlights are visible from about 2.4 s and gone by 3.8 s.",

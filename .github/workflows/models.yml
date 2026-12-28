@@ -2,6 +2,7 @@ name: models
 # Free: lists the models this key can see. Triggered by a push to .github/models-request.txt
 on:
   push:
+    branches: [main]
     paths: [".github/models-request.txt"]
 permissions:
   contents: read

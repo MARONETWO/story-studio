@@ -1,6 +1,7 @@
 name: gemini-diag
 on:
   push:
+    branches: [main]
     paths: [".github/gemini-diag.txt"]
 permissions:
   contents: read

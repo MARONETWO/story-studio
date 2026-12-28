@@ -2,6 +2,7 @@ name: chatgpt-check
 # Free check (no OpenAI call): is the OPENAI_API_KEY secret present? Push to .github/chatgpt-check.txt to run.
 on:
   push:
+    branches: [main]
     paths: [".github/chatgpt-check.txt"]
   workflow_dispatch:
 jobs:
