@@ -18,7 +18,7 @@
    ],
    "action": "Sana, hugging her silver lunchbox, looks up at the lighthouse and says warmly: \"Is it food?\" Pause. Rashad, beside her, says: \"It's a lighthouse, Sana.\" Pause. Sana, hungry and unembarrassed, says: \"...Then I'm hungry.\" Safia stands a little apart at the pier edge, silently watching the sea with a worried, tender face.",
    "faces": "Sana: innocent, hopeful, hungry, then cheerfully unashamed. Rashad: patient, amused, slightly exasperated, a small smile. Safia: quietly worried and tender, bright wet eyes, gently biting her lip.",
-   "sound": "gentle waves lapping the pier, soft wind, faint distant foghorn, creaking boards, medium-loud natural level under the voices",
+   "sound": "calm waves lapping the pier piles, a soft steady sea breeze, a distant gentle foghorn once, gulls far away; boots shifting on wooden planks, the creak of old boards, nylon rustle of Safia's raincoat, a tiny rattle of Sana's silver lunchbox as she hugs it, the soft hum and sweep of the lighthouse beam",
    "summary": "Dusk at the harbour. Sana asked if the lighthouse is food; Rashad told her it is a lighthouse; she said then she is hungry.",
    "keeper": "In the town of Harbor Hollow, one light kept every boat safe.",
    "beat": "ordinary life and hook",
@@ -27,7 +27,13 @@
    "cam_end": "chest-height medium three-shot of Sana, Rashad and Safia, faces about 45 percent of the frame height, the lit lighthouse behind them",
    "cam_move": "slow smooth rise and dolly-in: the camera lifts from ankle height up and around to chest height, closing from the full bodies to the three faces",
    "light_state": "The lighthouse is LIT: bright beam sweeping over the sea.",
-   "distance": ""
+   "distance": "",
+   "camera_beats": "0-3 s: ankle-height low-angle wide, slow rise begins; boots, pier planks and three whole bodies against the glowing tower. 3-7 s: the camera climbs and glides in, circling a few degrees to Sana's side as she asks 'Is it food?'; 7-9 s: reverse feel, a drifting push-in on Rashad's amused face, then back to Sana's hungry face. 9-10 s: eases to a held three-shot as Safia, apart, looks worried at the sea (a held moment of thought).",
+   "lighting": "Blue hour. Deep cool blue sky, the red-and-white lighthouse warm and glowing, its beam slowly sweeping through light mist and throwing a soft golden shaft across the children as a rim light on hair and raincoat edges. Faces lit softly from the left by the beam; warm lantern glints on the sea. Backlit mist, long soft shadows.",
+   "ambience": "calm waves lapping the pier piles, a soft steady sea breeze, a distant gentle foghorn once, gulls far away",
+   "foley": "boots shifting on wooden planks, the creak of old boards, nylon rustle of Safia's raincoat, a tiny rattle of Sana's silver lunchbox as she hugs it, the soft hum and sweep of the lighthouse beam",
+   "music": "soft solo accordion, warm and barely there, a gentle waltz feeling of home; bar 1 only a single held note; swells slightly on 'Is it food?' then stays low",
+   "transition_out": "the music thins and the light begins to flicker as the cut to shot 2 comes"
   },
   {
    "n": 2,
@@ -45,7 +51,7 @@
    ],
    "action": "The lighthouse beam flickers and goes out. Sana, Rashad and Safia all turn their heads sharply toward the lighthouse. Nobody speaks.",
    "faces": "Sana: eyes wide, mouth open in shock. Rashad: eyebrows raised, alarmed. Safia: gasps, hand to her mouth, eyes wide and shining with fear.",
-   "sound": "the low foghorn moans once, waves, wind rising slightly, a tense creak",
+   "sound": "waves keep lapping, wind rises a little, the low foghorn moans once and long; a sharp electric buzz and two clicks as the lamp flickers, a soft heavy THUNK as it dies, three quick gasps, a creak of boards as they step back",
    "summary": "The lighthouse beam flickered and died; the children stared up, alarmed.",
    "keeper": "Then, one foggy night, the light went out.",
    "beat": "the wrong",
@@ -54,7 +60,13 @@
    "cam_end": "low-angle wide shot: the three children in the lower foreground in three-quarter view, faces frightened and looking up, the tall lighthouse above them now completely dark, no beam, no glow",
    "cam_move": "smooth tilt-up and slow pull-back following their gaze up to the lighthouse as the beam flickers twice and dies",
    "light_state": "The beam flickers twice and the lighthouse goes completely DARK; it stays dark at the end.",
-   "distance": ""
+   "distance": "",
+   "camera_beats": "0-1.5 s: starts on the held three-shot, then a fast gentle tilt-up as all faces turn; 1.5-3 s: pulls back and keeps rising, following their gaze up the tower; 3-4 s: holds one frightened moment on the dark lamp and the three small frightened faces below.",
+   "lighting": "The beam flickers twice (bright, dim, bright, dim) then the lamp dies; colour drains from warm to cold blue-grey; the golden rim light on the children disappears and only dim cold sky light remains. Last frame: the tower is a dark silhouette in fog.",
+   "ambience": "waves keep lapping, wind rises a little, the low foghorn moans once and long",
+   "foley": "a sharp electric buzz and two clicks as the lamp flickers, a soft heavy THUNK as it dies, three quick gasps, a creak of boards as they step back",
+   "music": "the accordion stops mid-phrase; a low sustained cello note holds under the foghorn",
+   "transition_out": "the cello note continues into shot 3"
   },
   {
    "n": 3,
@@ -71,7 +83,7 @@
    ],
    "action": "Safia first glances at the far boat, then turns her face to Rashad, points toward the boat and says, looking at Rashad: \"He's lost in the fog!\" Pause. Rashad looks at the boat, then turns to Safia and answers her, looking at her: \"Then we need a light he can see.\"",
    "faces": "Safia: frightened and worried for the lost sailor, wide shining eyes, raised worried eyebrows, trembling lip. Rashad: alarmed then determined, eyebrows pulled together, tense jaw, a sharp thinking look as an idea forms. Expressions change visibly line to line.",
-   "sound": "ocean waves lapping the pier all the way through, one loud deep long foghorn at the start and another at the end, lonely wind, tense creaking, a faint far shout \"Ahoy!\" from the boat",
+   "sound": "waves lapping all the way through, lonely wind, one long deep foghorn at the start and another at the end; the creak of the pier, a hand pointing (sleeve rustle), a faint far shout 'Ahoy!' from the boat, small wet sniff from Safia",
    "summary": "Fog thick, lighthouse dark. Safia pointed out a tiny lantern far out at sea: a boat lost in the fog. Rashad said they need a light he can see.",
    "keeper": "",
    "beat": "the challenge",
@@ -80,7 +92,13 @@
    "cam_end": "high wide shot from above and behind the pier end: dark foggy sea fills the frame with waves rolling toward us, ONE TINY fishing boat with a pinpoint lantern very far away near the horizon (smaller than a thumbnail), the children small in the lower foreground in three-quarter view, worried faces still readable, lighthouse dark",
    "cam_move": "smooth crane move: the camera swings down from the dark lighthouse, glides round the children as Safia points and Rashad answers, then rises up and forward to the high wide view over the sea, waves clearly moving",
    "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "The fishing boat is VERY FAR AWAY: a tiny dot with a pinpoint lantern near the horizon, never close."
+   "distance": "The fishing boat is VERY FAR AWAY: a tiny dot with a pinpoint lantern near the horizon, never close.",
+   "camera_beats": "0-2 s: low crane swinging down from the dark lighthouse to the children; 2-5 s: glides round them as Safia points and Rashad answers (cut-in feel on Safia's trembling lip, then Rashad's thinking eyes); 5-8 s: rises up and forward to a high wide view over the pier and the dark foggy sea, waves rolling toward us, the tiny lantern boat far away. Safia's point of view: her worry makes the sea dark and wide.",
+   "lighting": "Deep blue-grey night fog, no lighthouse light at all. The only warm point is one tiny pinprick lantern on the far boat. Faint cold sky glow on the children's faces, wet shine in their eyes.",
+   "ambience": "waves lapping all the way through, lonely wind, one long deep foghorn at the start and another at the end",
+   "foley": "the creak of the pier, a hand pointing (sleeve rustle), a faint far shout 'Ahoy!' from the boat, small wet sniff from Safia",
+   "music": "sparse lonely cello, one note every two seconds, a faint rising hopeful note under 'a light he can see'",
+   "transition_out": "the cello holds as the camera rests on the far lantern"
   },
   {
    "n": 4,
@@ -98,7 +116,7 @@
    ],
    "action": "Rashad pulls his goggles down over his eyes and says briskly: \"A lantern alone is useless, the fog scatters it. Technically, we need to bounce it.\" Sana lifts the lid of her silver lunchbox and its shiny inside catches the light. Sana says: \"Is it a mirror?\" Rashad says, delighted: \"Sana. That's genius.\"",
    "faces": "Rashad: excited, focused, eyes bright behind the goggles. Sana: curious then proud. Safia: hopeful, watching them.",
-   "sound": "waves, foghorn far away, wind, a small bright metallic clink as the lunchbox lid opens",
+   "sound": "waves, a far foghorn, steady wind; goggles snapping on, a small bright metallic clink as the lunchbox lid opens, a squeak of the hinge, a whoosh of imagined light streaks",
    "summary": "Rashad pulled his goggles down and said the lantern light must be bounced; Sana's shiny lunchbox lid became the idea; Rashad called Sana a genius.",
    "keeper": "",
    "beat": "the idea",
@@ -107,7 +125,13 @@
    "cam_end": "chest-height medium shot: Rashad with goggles down over his eyes, delighted; Sana holding the open silver lunchbox whose shiny lid catches light; Safia between them hopeful; faces about 45 percent of frame height; lighthouse dark in the fog behind",
    "cam_move": "smooth crane down and dolly in from the high wide view to eye level",
    "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "If the boat is visible it is still VERY FAR away, tiny."
+   "distance": "If the boat is visible it is still VERY FAR away, tiny.",
+   "camera_beats": "0-2 s: starts high over the dark sea, drifts down behind the pier to Rashad's goggles; 2-4 s: snap-zoom feel to the goggles sliding over his eyes as he talks 'bounce it'; 4-6 s: camera whips gently across to Sana lifting her lunchbox lid, close on the shiny inside catching a spark of lantern light; 6-8 s: Rashad's delighted face, then a slow orbit around the three as the idea lands. Rashad's imagination: light bouncing, drawn as soft golden streaks across the fog.",
+   "lighting": "Still night fog, cold blue-grey. The only highlights: the distant lantern glimmer and the silver shine inside the lunchbox lid, which flashes a tiny cold spark on Sana's delighted face. No daylight, no warm key light.",
+   "ambience": "waves, a far foghorn, steady wind",
+   "foley": "goggles snapping on, a small bright metallic clink as the lunchbox lid opens, a squeak of the hinge, a whoosh of imagined light streaks",
+   "music": "the cello gets a plucked playful pizzicato as the idea forms, small, curious, quiet",
+   "transition_out": "pizzicato continues"
   },
   {
    "n": 5,
@@ -125,7 +149,7 @@
    ],
    "action": "Safia lights the lantern in her hands and holds it up toward the first mirror. She says firmly: \"Let's light it up.\"",
    "faces": "Safia: brave, set jaw, eyes shining. Rashad and Sana: tense, watching with hope.",
-   "sound": "waves, wind, the soft scratch of a match, a warm glow starting",
+   "sound": "waves, soft wind, the foghorn far off; the soft scratch of a match, a small warm flare, a gentle whoosh as the lantern wick catches, the creak of the lantern handle",
    "summary": "Three mirrors tied to pier posts; Safia lit the lantern and said let's light it up.",
    "keeper": "",
    "beat": "the plan in action",
@@ -134,7 +158,13 @@
    "cam_end": "low wide shot along the pier at knee height: Safia in the foreground holding up a small lit lantern toward the first of three mirrors tied to pier posts, the mirrors and posts receding into the fog toward the sea, Rashad and Sana beside her determined",
    "cam_move": "camera tracks sideways and pulls back low along the pier, following the lantern towards the mirrors",
    "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "If the boat is visible it is still very far away, tiny."
+   "distance": "If the boat is visible it is still very far away, tiny.",
+   "camera_beats": "0-1.5 s: slow push to Safia's hands as a match scratches; 1.5-3.5 s: the camera rises with the lantern as she lifts it toward the first mirror; 3.5-5 s: drifts forward past her shoulder and keeps travelling toward the first mirror, the lantern glow filling the frame warmly. Safia's point of view: the mirror hope.",
+   "lighting": "A warm golden lantern glow grows slowly from Safia's hands, lighting her face and the nearest children; everything else stays cold blue fog, so the warmth is the hero of the frame. The three mirrors (hand mirror, goggles, lunchbox lid) glint as tiny white-gold stars on the posts.",
+   "ambience": "waves, soft wind, the foghorn far off",
+   "foley": "the soft scratch of a match, a small warm flare, a gentle whoosh as the lantern wick catches, the creak of the lantern handle",
+   "music": "a warm held string note rises from the cello; one quiet rising piano figure on 'Let's light it up'",
+   "transition_out": "the string note swells into shot 6"
   },
   {
    "n": 6,
@@ -152,7 +182,7 @@
    ],
    "action": "A bright path of light travels from mirror to mirror across the fog. The three children stare at it, amazed. Nobody speaks.",
    "faces": "All three: mouths open, eyes wide and glowing with wonder, then a smile.",
-   "sound": "a rising shimmering chime of light only as a natural sound, waves, soft wind, a gentle sigh from the children",
+   "sound": "waves, soft wind, a gentle sigh from the children; a rising shimmering chime of light on each bounce, three glassy ting notes, a soft whoosh along the path",
    "summary": "The light bounced mirror to mirror across the fog and made a bright path.",
    "keeper": "Remember this: shiny things bounce light, and a line of mirrors can carry it round corners.",
    "beat": "the win and bulb moment",
@@ -161,7 +191,13 @@
    "cam_end": "high wide view from above the pier looking out to sea: a bright path of light bouncing from mirror to mirror across the fog toward the tiny far boat, the three children in the lower foreground with faces turned up in amazement, lighthouse still dark",
    "cam_move": "smooth crane up and back, revealing the light path across the fog",
    "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "The boat is tiny and very far away at the end of the light path."
+   "distance": "The boat is tiny and very far away at the end of the light path.",
+   "camera_beats": "0-5 s: the camera rides the light: starts at the first mirror, flies along the golden path from mirror to mirror across the fog, turns a corner with the light, then lifts to a wide reveal of the whole bright path over the sea with the children tiny and amazed at the end. Only for the last 0.7 s a held moment of wonder on the three faces. Keeper's imagination: the light drawn as a magical ribbon.",
+   "lighting": "One bright golden ribbon of light bounces mirror to mirror across the thick blue fog; every mirror flashes a star; warm gold on the children's amazed faces and a gold shimmer on the water; the lighthouse stays dark.",
+   "ambience": "waves, soft wind, a gentle sigh from the children",
+   "foley": "a rising shimmering chime of light on each bounce, three glassy ting notes, a soft whoosh along the path",
+   "music": "the full wonder moment: strings and a gentle harp glissando, a hopeful theme, medium level",
+   "transition_out": "the theme resolves warm into shot 7"
   },
   {
    "n": 7,
@@ -180,7 +216,7 @@
    ],
    "action": "Captain Barnaby climbs from the boat onto the pier and says loudly: \"Lost? Never. I was only looking for my hat.\" Sana points at his head and says: \"It's on your head.\" Barnaby feels his cap and says: \"...Found it!\" In the last second the three children turn together and run toward the open lighthouse door beside them.",
    "faces": "Barnaby: proud, bluster, then comically surprised. Sana: dry and amused. Safia and Rashad: relieved smiles.",
-   "sound": "waves, wood bump of the boat on the pier, relaxed wind, a warm foghorn",
+   "sound": "waves, relaxed wind, a warm friendly foghorn; a wooden bump of the boat on the pier, a heavy boot on planks, a rope thrown and caught, a cap being patted, quick children's running footsteps on boards",
    "summary": "Captain Barnaby arrived safely and said he was only looking for his hat; Sana said it was on his head.",
    "keeper": "",
    "beat": "comic relief",
@@ -189,7 +225,13 @@
    "cam_end": "wide shot at the open lighthouse door: the three children arrive at the door from the pier, looking up the dark stairs, excited and eager; Captain Barnaby small behind on the pier by his boat",
    "cam_move": "smooth descent and push-in to Barnaby and Sana at the pier edge with the boat bumping the pier behind, then a fast pan following the three children as they run to the open lighthouse door in the last second",
    "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": "The boat has now arrived and is close at the pier."
+   "distance": "The boat has now arrived and is close at the pier.",
+   "camera_beats": "0-3 s: low camera on the pier edge as the boat nudges in, Barnaby's boot lands on the boards; 3-6 s: swings round him as he booms 'looking for my hat' and Sana points; 6-7 s: close push to Barnaby feeling his cap, 'Found it!'; 7-8 s: whips round with the three children as they turn and run toward the open lighthouse door. Sana's point of view: she is the one who notices the hat.",
+   "lighting": "The fog is thinner, a soft silver moon glow breaks through; the golden mirror path fades on the water behind; the boat lantern is a warm friendly light on Barnaby's weathered face. The lighthouse is still dark.",
+   "ambience": "waves, relaxed wind, a warm friendly foghorn",
+   "foley": "a wooden bump of the boat on the pier, a heavy boot on planks, a rope thrown and caught, a cap being patted, quick children's running footsteps on boards",
+   "music": "a light jolly accordion fragment on the hat joke, then it drops to a tense low note as the children run",
+   "transition_out": "the tense low note carries into the stairs"
   },
   {
    "n": 8,
@@ -207,7 +249,7 @@
    ],
    "action": "The three children race up the spiral stairs one behind another, out of breath. Nobody speaks.",
    "faces": "Safia: fierce and focused. Rashad: puffing, worried. Sana: determined with her lunchbox bouncing.",
-   "sound": "fast echoing footsteps on iron stairs, heavy breathing, a hollow draught",
+   "sound": "a hollow draught, echo of the stair well, sea far below; fast echoing footsteps on iron stairs, heavy breathing, a hand sliding on the cold rail, the lunchbox rattling on every step",
    "summary": "The children raced up the lighthouse stairs.",
    "keeper": "",
    "beat": "the bigger challenge",
@@ -216,7 +258,13 @@
    "cam_end": "wide shot at the top step before the lamp-room doorway: the three children out of breath, faces tired, thrilled and a little afraid",
    "cam_move": "the camera follows them upward, rising and slowly spiralling up the stair",
    "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": ""
+   "distance": "",
+   "camera_beats": "0-1 s: a low look up through the open door; 1-3 s: the camera follows right behind the children, spiralling up the stair with them; 3-4 s: keeps climbing, looking up the endless spiral to the dim top step. Never still. Sana's point of view: breathless, her silver lunchbox swinging.",
+   "lighting": "Dim old stair, a single cold bluish window slit on each turn throwing a pale stripe over their faces and then dark again; the beat of light-dark-light as they climb. No warm light.",
+   "ambience": "a hollow draught, echo of the stair well, sea far below",
+   "foley": "fast echoing footsteps on iron stairs, heavy breathing, a hand sliding on the cold rail, the lunchbox rattling on every step",
+   "music": "a quiet racing heartbeat pulse, low strings, no melody",
+   "transition_out": "the pulse stops the instant they reach the lamp room"
   },
   {
    "n": 9,
@@ -234,7 +282,7 @@
    ],
    "action": "The giant lens is gone, only an empty brass frame. Sana finds a small silver button on the floor and bites it. She winces and says: \"Ow. Not food.\"",
    "faces": "Safia and Rashad: stunned, staring. Sana: curious, then comic pain.",
-   "sound": "echoing empty room, wind through a gap, a small tiny clink of the button",
+   "sound": "an empty echoing room, wind through a gap, a faint far foghorn; a tiny clink as the button rolls, a small tooth tap as she bites it, a short 'ow' wince",
    "summary": "The lens was stolen from the lamp room; Sana found a silver button and bit it.",
    "keeper": "",
    "beat": "the twist",
@@ -243,7 +291,13 @@
    "cam_end": "medium-wide shot inside the lamp room: Sana holding the small silver button and wincing, Safia and Rashad staring at the empty brass frame where the lens should be, cold blue light",
    "cam_move": "slow push-in through the doorway, then a gentle orbit to face the children",
    "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": ""
+   "distance": "",
+   "camera_beats": "0-1.5 s: enters the lamp room behind Sana through the doorway; 1.5-3 s: drifts across the empty brass frame where the lens should be; 3-4 s: down to Sana's hand finding the silver button on the floor, close-up; 4-5 s: back up to her face as she bites it and winces. Sana's point of view throughout.",
+   "lighting": "Cold moonlight streams through the empty frame in long pale shafts across the floor; deep shadows; the small silver button glints. Wind-blown dust sparkles in the shafts.",
+   "ambience": "an empty echoing room, wind through a gap, a faint far foghorn",
+   "foley": "a tiny clink as the button rolls, a small tooth tap as she bites it, a short 'ow' wince",
+   "music": "almost silent: one cold high held note, then silence under the 'Ow'",
+   "transition_out": "the cold note carries into the last shot"
   },
   {
    "n": 10,
@@ -261,7 +315,7 @@
    ],
    "action": "Safia reads the engraved V on the button and looks up. Far below through the window, headlights glide away into the fog. Safia says quietly: \"V.\"",
    "faces": "Safia: serious, brave, narrowed eyes. Rashad and Sana: worried but resolved.",
-   "sound": "faint car engine far below, wind, a low hollow hum",
+   "sound": "wind, a faint car engine far below, a low hollow hum, the sea; the button being turned in fingers, a car door far below, tyres on gravel fading",
    "summary": "The button has a V on it; headlights drove away into the fog.",
    "keeper": "Someone had taken Harbor Hollow's light. And the children meant to get it back. Come back tomorrow, Harbor Hollow is waiting.",
    "beat": "the mini-cliffhanger and promise",
@@ -270,7 +324,13 @@
    "cam_end": "medium close-up of Safia holding the silver button engraved with a V, her face frightened and determined, the window behind her showing two tiny car headlights gliding far away into the fog",
    "cam_move": "slow push-in to Safia's face",
    "light_state": "The lighthouse lamp is completely DARK, no beam, no glow, in every frame.",
-   "distance": ""
+   "distance": "",
+   "camera_beats": "0-2 s: close on Safia's fingers turning the button, the engraved V; 2-4 s: the camera follows her gaze to the window and flies through it, down to the headlights far below gliding away into the fog; 4-5 s: slow pull back to the empty lamp room with the three silhouettes at the window as Safia says 'V.' The Keeper's closing view then a final push-in on Safia's determined face.",
+   "lighting": "Cold silver moonlight, the three children dark silhouettes against the window, two small warm headlights far below moving away into fog; a last tiny gleam on the button.",
+   "ambience": "wind, a faint car engine far below, a low hollow hum, the sea",
+   "foley": "the button being turned in fingers, a car door far below, tyres on gravel fading",
+   "music": "a mysterious sustained low string chord and one soft piano note on 'V.', then it resolves unfinished to make people return; the Keeper's last line over silence",
+   "transition_out": "ends on an unresolved note for the cliffhanger"
   }
  ]
 }

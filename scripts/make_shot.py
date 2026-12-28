@@ -28,6 +28,11 @@ def move_text(s):
       "POINT OF VIEW: %s. The picture follows that person's imagination and feelings; what the narrator says: %s. DIRECTOR STYLE: Ridley Scott (epic atmospheric wide frames, backlit fog, shafts of cold light, deep layered depth, slow confident camera). "
       "FACE LAW: every face shows a strong clear emotion in EVERY frame, also while silent and after a line ends; the feeling stays on the face (fear, joy, worry, hope, sweat, a trembling lip, a smile); no face is ever neutral.")%(
       s["cam_start"],s["cam_end"],s["cam_move"],s.get("distance") or "keep every distance true to the story.",s.get("light_state",""),s["pov"],s.get("keeper") or s["summary"])
+def script_text(s):
+    """The SCRIPT LAYER: beat-by-beat camera, lighting, ambience, foley (music is mixed later, never in the clip)."""
+    if not s.get("lighting"): return ""
+    return ("SCRIPT - CAMERA BEATS (second by second, the camera never rests): %s LIGHTING: %s AMBIENCE: %s FOLEY (every action makes its real sound): %s "
+            "NO MUSIC in this clip (the music cue is added later: %s).")%(s.get("camera_beats",""),s["lighting"],s["ambience"],s["foley"],s.get("music",""))
 def build_prompt(ep,cast,n):
     s=ep["shots"][n-1]; c=cast["common"]
     chars=" ".join(cast["cast"][k]+"." for k in s["characters"])
@@ -36,7 +41,7 @@ def build_prompt(ep,cast,n):
       "STORY BEAT: %s. MOOD TRACK: %s.\nPoint of view: %s. Shot size: %s. Camera: %s.\nEMOTION OF THIS SHOT: %s. Everything in the frame, the light, the colour and every sound serves this one feeling.\n"
       "Action and dialogue (speak each line in the voice given): %s\nVoices: %s\nFace acting: %s\nSound: %s.\n%s %s %s The clip is exactly %d seconds.") % (
       c["style"],c["world"],n,prev,s["place"],chars,s["beat"],s["mood_track"],s["pov"],s["shot_size"],s["camera"],s["emotion"],s["action"],
-      "; ".join("%s speaks %s"%(k,cast["voices"][k]) for k in s["characters"]),s["faces"],s["sound"],sound_order(s),c["always"],move_text(s)+" ",s["seconds"])
+      "; ".join("%s speaks %s"%(k,cast["voices"][k]) for k in s["characters"]),s["faces"],s["sound"],sound_order(s),c["always"],move_text(s)+" "+script_text(s)+" ",s["seconds"])
 def last_frame(mp4,png):
     subprocess.run(["ffmpeg","-v","error","-sseof","-0.15","-i",mp4,"-frames:v","1","-y",png],check=True)
 def critic(mp4,prev_png,s):
@@ -67,8 +72,8 @@ def plan_text(ep,n):
     nb=("PREVIOUS SHOT %d ends framed as: %s. "%(n-1,S[n-2].get("cam_end","")) if n>1 else "This is the first shot. ")+("NEXT SHOT %d starts framed as: %s. "%(n+1,S[n].get("cam_start","")) if n<len(S) else "This is the last shot: it must show the story's cliffhanger. ")
     return ("=== THE PLAN (read this first; judge only against it) ===\nSTORY OF THE EPISODE: "+story+"\n"+cast["common"]["world"]+"\n"
             "CAMERA MOVES ALL THE TIME (pauses only for a held moment of thought). POINT OF VIEW RULE: story action is shown from the CHARACTER'S point of view (what they see, think, imagine, feel); only while the Keeper speaks is the view his. Director style: Ridley Scott. THIS SHOT'S POV: "+s["pov"]+"\n"
-            "THIS SHOT %d (beat: %s, %d seconds): ACTION: %s | START framing: %s | END framing: %s | CAMERA MOVE: %s | LIGHT: %s | DISTANCE: %s | FACES: %s | NARRATOR SAYS: %s | SOUND: %s\n%s\n=== END OF PLAN ===\n")%(
-            n,s["beat"],s["seconds"],s["action"],s.get("cam_start",""),s.get("cam_end",""),s.get("cam_move",""),s.get("light_state",""),s.get("distance",""),s["faces"],s.get("keeper",""),s["sound"],nb)
+            "THIS SHOT %d (beat: %s, %d seconds): ACTION: %s | START framing: %s | END framing: %s | CAMERA MOVE: %s | LIGHT: %s | DISTANCE: %s | FACES: %s | NARRATOR SAYS: %s | SOUND: %s | SCRIPT: %s\n%s\n=== END OF PLAN ===\n")%(
+            n,s["beat"],s["seconds"],s["action"],s.get("cam_start",""),s.get("cam_end",""),s.get("cam_move",""),s.get("light_state",""),s.get("distance",""),s["faces"],s.get("keeper",""),s["sound"],script_text(s),nb)
 HARD={1,3,4,5,6,7,9,11}
 def hard_ok(txt):
     """PASS unless a HARD item (first frame match, required action, believable bodies, identical faces, colour grade, no fire/floating, distances and light) is marked FAIL. Soft items are reported only."""
