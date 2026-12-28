@@ -1,214 +1,193 @@
 # Gemini review
-### TOP PROBLEMS
+### MANDATORY PER-SHOT AUDIT (Mohammed Dec 28 Rules)
 
-#### Problem 1 (Shot 2): Direct Script Contradiction Between Narration Header and Action Text
-* **Violation:** The shot header establishes `KEEPER: Then, one foggy night, the light went out.` and the timing reserves 0.0–2.1 s for speech followed by 2.1–3.1 s of pure ambience. However, the `ACTION` line begins with the contradictory sentence: `No narration or dialogue.` This will cause the voice generation pipeline to omit the Keeper's line or create desynchronisation across audio/video render layers.
-
-#### Problem 2 (Shot 1): 3-Second Retention Hook Failure
-* **Violation:** FILMCRAFT Section 1 mandates that 50–60% of drop-off occurs in the first 3 seconds and requires an immediate curiosity gap or audio hook ("Is it food?"). Shot 1 assigns 0.0–2.2 s to a slow Keeper narration, followed by 1.0 s of mandatory silence (2.2–3.2 s). Sana’s audio hook does not land until 3.2 s, leaving the critical 2.2–3.0 s drop-off window in total dead air over an unmoving lunchbox. The Keeper line must be compressed to under 1.2 s so Sana's hook lands firmly inside the 3-second threshold.
-
-#### Problem 3 (Shot 4 & Shot 5): Flawed Optical Reflection Geometry
-* **Violation:** In Shot 4 and Shot 5, the script specifies: `hinge seaward, and raises the child-facing edge in one broad movement. The mirror-polished exterior stops at 45 degrees beneath the hood.` Basic optics dictates that light falling vertically from an overhead hood onto an exterior surface angled 45° toward the children will reflect **backwards into the children's faces**, not horizontally out to sea. To reflect light seaward toward the boat, the mirror must angle upward and seaward (hinge pier-side/toward children, seaward edge propped upward, or box placed facing seaward).
-
-#### Problem 4 (Shot 4): Character POV and Framing Inconsistency
-* **Violation:** The `POV` line claims: `POV: Rashad recognises the lantern's physical limitation...` Yet `CAM_START` is framed as `Rear three-quarter behind Safia's left shoulder. Safia left, Rashad centre...` Seeing Rashad in the frame from behind Safia's shoulder is Safia's point of view, not Rashad's. Under the POINT OF VIEW LAW, the POV must match the camera anchor (Safia watching Rashad's frustration and Sana's breakthrough).
-
-#### Problem 5 (Shot 6 & Shot 7): Repetitive Full-Frame Obstruction Wipe Cuts (AI Hallucination Risk)
-* **Violation:** Shot 6 ends with a pier timber filling 100% of the frame to hide time passage. Shot 7 immediately repeats the exact same trick: ending on a black upright filling 100% of the frame to jump to the lighthouse stairs in Shot 8. Back-to-back full-frame occlusion cuts are visually repetitive. More critically, an AI video model (Veo) fed a keyframe of 100% featureless dark wood grain has zero character/scene anchors, causing extreme interpolation distortion and artifacting on the transition.
-
-#### Problem 6 (Shot 8): High AI Generation Failure Risk on Multi-Character Stair Locomotion
-* **Violation:** In a 4-second clip, Shot 8 requires the camera to perform a vertical crane move past an iron newel while Sana stands and two other characters (Rashad and Safia) actively climb stairs, plant their feet, and settle physical momentum through knees, hips, and shoulders. Generating complex multi-character stair climbing and sudden deceleration in a short AI clip reliably causes sliding feet, rubbery limb deformation, and structural tearing. Characters must already be planted on the landing at second 0.
-
-#### Problem 7 (Shot 3 & Shot 4): Check (A) Inconsistency at Cut Boundary
-* **Violation:** Shot 3 `CAM_END` states: `Safia's arm lowers toward the fixed downward hood ABOVE the rail shelf.` The motion finishes in Shot 3. Yet Shot 4 `CAM_START` resets her arm to mid-action (`Safia's arm lowers toward...`), while Shot 4 `ACTION` states her hand is already resting beside the switch. Under Check (A), `CAM_START` at second 0 must match the exact resting physical state left by Shot 3's final frame.
-
-#### Problem 8 (Shot 10): Pacing Collision in Narration and Promise Line
-* **Violation:** Shot 10 is 8 seconds long. Keeper line 1 ends at 2.8 s; silence lasts until 3.8 s; headlights appear at 4.4 s. The Keeper's closing promise line ("Come back tomorrow, Harbor Hollow is waiting.") is crammed between 5.0 s and 7.9 s (2.9 s duration) while the camera pushes into Safia's face. This rushes the deep British storytelling delivery and violates natural speech decay before the clip cut at 8.0 s.
+* **SHOT 1**:
+  * **(A) CAM_START / CAM_END**: Start (0.0 s: over Sana’s right shoulder, light streak hits lunchbox) and End (10.0 s: rear medium over Rashad, boat dipping) depict exact staging. *Fails Law 1 continuity requirement: missing previous scene summary tag.*
+  * **(B) Speech Spacing**: Keeper finishes at 2.2 s; Sana speaks at 3.2 s. Exactly 1.0 s silence observed. **PASS**.
+  * **(C) Character POV & Staging**: Sana’s POV. Characters face seaward; no turning toward lens or each other. **PASS**.
+  * **(D) Ridley Scott Style**: Practical sweeping beam, wet timber, backlit maritime haze, layered silhouettes. Present.
+* **SHOT 2**:
+  * **(A) CAM_START / CAM_END**: Start (0.0 s: rear medium over Rashad) matches Shot 1 End. End (4.0 s: tight rear shoulder on dark tower) captures extinction. Missing scene summary tag.
+  * **(B) Speech Spacing**: Keeper finishes at 2.4 s; silence 2.4–3.4 s; Safia exhale at 3.4 s. No character dialogue. **PASS**.
+  * **(C) Character POV & Staging**: Rashad’s POV. Eyelines locked ahead-left without turning. **PASS**.
+  * **(D) Ridley Scott Style**: Monolithic dark silhouette against cold haze after practical beam cuts; slow long-lens push. Present.
+* **SHOT 3**:
+  * **(A) CAM_START / CAM_END**: Start (0.0 s: tight rear shoulder on dark tower) matches Shot 2 End. End (6.0 s: Safia hand at switch, unlit hood above shelf) captures mechanical setup. Missing scene summary tag.
+  * **(B) Speech Spacing**: No narrator. Dialogue enters at 1.0 s. **PASS**.
+  * **(C) Character POV & Staging**: Safia’s POV. Characters look toward pitching boat; bodies stay seaward. **PASS**.
+  * **(D) Ridley Scott Style**: Low-key silver sky rim light on mustard fabric, layered sea fog, motivated distant boat lantern. Present.
+* **SHOT 4**:
+  * **(A) CAM_START / CAM_END**: Start (0.0 s: rear three-quarter behind Safia) matches Shot 3 End. End (6.0 s: low oblique across shelf, lid at 45°, sky reflection) locks the mechanical arrangement. Missing scene summary tag.
+  * **(B) Speech Spacing**: No narrator. Dialogue starts at 0.2 s. **PASS**.
+  * **(C) Character POV & Staging**: Safia’s POV. Eyelines drop to fixed hood and lunchbox lid without facing each other. **PASS**.
+  * **(D) Ridley Scott Style**: Weathered brass and specular cold-sky highlight against dense maritime mist. Present.
+* **SHOT 5**:
+  * **(A) CAM_START / CAM_END**: Start (0.0 s: low oblique across shelf) matches Shot 4 End. End (5.0 s: close over Safia shoulder, vertical beam hitting lid and bouncing horizontally) proves light redirection. Missing scene summary tag.
+  * **(B) Speech Spacing**: No narrator. Safia speaks at 0.8 s. **PASS**.
+  * **(C) Character POV & Staging**: Safia’s POV. Bodies aligned to equipment and sea; no eye contact between characters. **PASS**.
+  * **(D) Ridley Scott Style**: Motivated practical shaft slicing through local haze, specular rim on wet brass. Present.
+* **SHOT 6**:
+  * **(A) CAM_START / CAM_END**: Start (0.0 s: close over Safia shoulder) matches Shot 5 End. End (5.0 s: outer timber post fills frame with distinct wet vertical grain and knot). Missing scene summary tag.
+  * **(B) Speech Spacing**: Keeper finishes at 2.3 s; silence 2.3–3.3 s; distant answering flashes at 3.4 s. No character dialogue. **PASS**.
+  * **(C) Character POV & Staging**: Safia’s POV. Attention fixed on offshore vessel; no camera-facing turns. **PASS**.
+  * **(D) Ridley Scott Style**: Foreground frame occlusion via wet weathered timber post, layered depth through fog. Present.
+* **SHOT 7**:
+  * **(A) CAM_START / CAM_END**: Start (0.0 s: outer timber post fills frame) matches Shot 6 End. End (7.0 s: Safia three-quarter silhouette against dark tower). Missing scene summary tag.
+  * **(B) Speech Spacing**: No narrator. Barnaby speaks at 0.8 s. **PASS**.
+  * **(C) Character POV & Staging**: Sana’s POV. Pier characters face seaward; Barnaby faces outward from boat. **PASS**.
+  * **(D) Ridley Scott Style**: Shielded boat practical creating warm rim against cold blue maritime mist, deep layered silhouettes. Present.
+* **SHOT 8**:
+  * **(A) CAM_START / CAM_END**: Start (0.0 s: low angle behind boots on iron landing) **FAILS CHAINING**. It does not match Shot 7 CAM_END (Safia looking at exterior tower). Missing scene summary tag.
+  * **(B) Speech Spacing**: No narrator or character lines. **PASS**.
+  * **(C) Character POV & Staging**: Sana’s POV. Children planted facing open dark doorway; no turns. **PASS**.
+  * **(D) Ridley Scott Style**: Raking cold window backlight cutting across textured industrial iron and damp clothing. Present.
+* **SHOT 9**:
+  * **(A) CAM_START / CAM_END**: Start (0.0 s: rear three-quarter at doorway) matches Shot 8 End. End (5.0 s: tight oblique macro on raised rim hiding button face). Missing scene summary tag.
+  * **(B) Speech Spacing**: No narrator. Sana speaks at 2.7 s. **PASS**.
+  * **(C) Character POV & Staging**: Sana’s POV. Eyelines fixed on stripped pedestal and glint. **PASS**.
+  * **(D) Ridley Scott Style**: Monumental silhouette of stripped lens mounting, cold raking dusk illumination. Present.
+* **SHOT 10**:
+  * **(A) CAM_START / CAM_END**: Start (0.0 s: tight oblique macro on raised rim) matches Shot 9 End. End (8.0 s: tight portrait of Safia looking through glass at cliff road). **FAILS COMPLETION**: Script is truncated mid-word. Missing scene summary tag.
+  * **(B) Speech Spacing**: Keeper ends first sentence at 1.8 s; silence 1.8–2.8 s; Safia recognition at 2.8 s (silent); closing Keeper line 4.8–7.7 s. **PASS**.
+  * **(C) Character POV & Staging**: Safia’s POV. Eyeline moves from brass rim to cliff road; no turns. **PASS**.
+  * **(D) Ridley Scott Style**: **MISSING/TRUNCATED** in script text. Needs explicit specification of practical headlights cutting cold mist and window reflections.
 
 ---
 
-### EXACT REPLACEMENT TEXT
+### TOP PROBLEMS & EXACT REPLACEMENT TEXT
 
-#### Fix 1 (Shot 2): Correct Action Text and Keeper Sync
+#### 1. SHOT 10 — SCRIPT TRUNCATION AND MISSING TECHNICAL METRICS
+* **Problem**: Shot 10 cuts off mid-word (`LIGHTING: Identical dusk exposure to shot 9. Rising above the r`), completely dropping LIGHTING, AMBIENCE, FOLEY, MUSIC, and RIDLEY_SCOTT. The episode climax cannot be approved or generated with missing technical metadata.
+* **Exact Replacement Text**:
 ```text
-## SHOT 2 (4 s)
-POV: Rashad's disbelief as the familiar revolving beam breaks its rhythm and fails to return.
-KEEPER: Then, one foggy night, the light went out.
-ACTION: Keeper 0.0–1.8 s: "Then, one foggy night, the light went out." Environmental ambience alone 1.8–2.8 s. The revolving beam stutters at 0.6 s, returns weakly at 1.3 s and dies completely at 2.2 s. Rashad stiffens, tightening his satchel strap before 2.8 s. Sana presses the closed lunchbox to her chest. Safia flinches, holding her breath. Their weight settles through shoulders, hips, knees and planted feet. All watch the dark tower ahead-left without turning. The distant fishing boat continues pitching in cold fog. A distant foghorn begins at 2.8 s.
+LIGHTING: Identical dusk exposure to shot 9. Rising above the brass rim illuminates the engraved silver initial "V" under cold sky bounce. Distant vehicle headlights cast two moving ivory beams cutting through cold cliffside mist. No artificial lifts.
+AMBIENCE: Continuous interior masonry resonance, faint coastal wind rattling window panes, distant ocean swell far below.
+FOLEY: Damp sleeve rustles as Safia leans forward, boots settle on iron deck, distant engine whine hums faintly at 3.5–4.8 s, rain-mist drafts through frame edges.
+MUSIC: Post-mix only: sustained low cello beneath the engraved clue; thin out for headlights, entering full unresolved minor progression beneath the Keeper's closing promise line.
+RIDLEY_SCOTT: Ridley Scott method: deep layered interior-to-exterior depth; raking silver backlight catches the engraved metallic edge, while sharp practical tungsten headlights pierce dense maritime haze on the distant cliff road.
 ```
 
-#### Fix 2 (Shot 1): Compress Narration to Land Sana's Hook Inside 3 Seconds
+#### 2. SHOT 7 TO SHOT 8 — BROKEN CHAINING AND PIPELINE DISCONTINUITY (LAW 1)
+* **Problem**: Shot 7 CAM_END leaves the camera outside on the pier behind Safia looking up at the lighthouse tower. Shot 8 CAM_START abruptly cuts to a low-angle boot view inside the iron landing. Law 1 requires exact end-to-start frame chaining (`Plan the END picture first, chain end to next start`). A hard visual jump breaks the keyframe-to-video workflow.
+* **Exact Replacement Text**:
+*For Shot 7 CAM_END:*
 ```text
-## SHOT 1 (10 s)
-POV: Sana's fascination with the brilliant streak racing across her lunchbox. Her hungry excitement gives way to curiosity about the sweeping light.
-KEEPER: Harbor Hollow had one light.
-ACTION: The lighthouse beam races across Sana's closed silver lunchbox from frame zero. Keeper 0.0–1.2 s: "Harbor Hollow had one light." Ambience alone 1.2–2.2 s. Sana 2.2–3.2 s: "Is it food?" Rashad 3.8–5.3 s: "It's a lighthouse, Sana." Sana 6.0–7.5 s: "...Then I'm hungry." Safia notices a tiny fishing boat pitching offshore. Safia left, Rashad centre, Sana right, all behind the end rail facing seaward. The fixed brass electric lantern above the rail shelf is off. The striped lighthouse sweeps ahead-left. Nobody turns to speak.
+CAM_END: Lateral glide passes Safia, pushing directly into the heavy arched iron threshold of the dark lighthouse base. The dense black doorway fills the vertical frame, flanked by wet granite masonry.
+```
+*For Shot 8 CAM_START:*
+```text
+CAM_START: [PREVIOUS SCENE: Safia spotted the extinguished tower from the pier, prompting the children to enter.] Dense black arched threshold matching Shot 7 CAM_END, clearing forward and upward across the enclosed iron landing behind Sana's planted boots. Iron railing left; Safia and Rashad stationary beyond.
 ```
 
-#### Fix 3 & Fix 4 (Shot 4): Correct Physical Optical Geometry and POV Staging
+#### 3. SHOTS 1–10 — MISSING PREVIOUS SCENE SUMMARIES (LAW 1)
+* **Problem**: Law 1 mandates: *"Each shot starts from the previous shot's end picture and carries a short summary of the previous scene."* Every `CAM_START` field in Shots 1–7 and 9–10 omits this mandatory bracketed continuity summary, creating context drop-offs for model prompting.
+* **Exact Replacement Text** *(apply across all respective CAM_START blocks)*:
 ```text
-## SHOT 4 (6 s)
-POV: Safia watches Rashad's frustration turn to hope as Sana's angled lunchbox catches the sky.
-ACTION: Rashad studies the bolted bracket and rigid downward hood. Rashad 0.2–1.8 s: "It's fixed. It only shines down!" Sana places her unlatched box on the broad shelf, hinge toward herself, and tilts the mirror-polished lid open 45 degrees upward and seaward beneath the hood. Sana 2.8–3.8 s: "Is it a mirror?" A sharp sliver of cold sky reflection angles forward across the tin. Rashad's jaw relaxes into a wide grin. Rashad 4.6–5.6 s: "Sana. That's genius." Safia rests her palm beside the large electric switch housing. Rashad's forehead goggles remain untouched.
-CAM_START: Rear three-quarter behind Safia's left shoulder. Safia left, Rashad centre, Sana right holding unlatched lunchbox. Safia's hand rests beside the switch housing beneath the downward hood. Tiny boat pitching upper right.
-CAM_END: Low oblique across rail shelf. Fixed hood above polished lid exterior. Hinge child-side, lid propped 45 degrees upward facing seaward. Reflected angle points out to sea. Safia's hand poised beside switch; Rashad delighted above.
-```
-
-#### Fix 5 (Shot 5): Correct Reflection Ray Dynamics
-```text
-## SHOT 5 (5 s)
-POV: Safia trusts the improvised mirror and commits to the rescue, watching the reflected light clear the end of the pier.
-ACTION: Sana braces the box on the broad shelf, maintaining the polished exterior lid angled 45 degrees upward and seaward directly beneath the rigid hood. Safia 0.8–2.2 s: "Let's light it up." At 2.5 s Safia presses the large electric switch. Neutral-white light falls vertically onto the lid and bounces cleanly forward over the rail toward the distant boat. Rashad watches the beam alignment. The bolted lantern cannot swivel; only the angled lid redirects its light seaward. All three remain safely behind the rail, bodies oriented toward equipment and sea.
-```
-
-#### Fix 6 (Shot 7 & Shot 8): Eliminate Redundant Wipe and Anchor Landing Generation
-```text
-## SHOT 7 (7 s)
-CAM_END: Lateral tracking frame beside Safia's urgent profile looking back toward the dark lighthouse tower on the shore. Barnaby and Sana framed in the lower background. No full-frame obstruction wipe.
-
-## SHOT 8 (4 s)
-POV: Sana's breathless anticipation as she faces the dark doorway of a room that should be blazing with light.
-ACTION: All three children are already securely planted on the enclosed upper iron landing at frame zero, catching their breath. Sana stands foremost, closed lunchbox tucked beneath her left arm; Rashad and Safia stand close behind her right shoulder. Their momentum is already stationary. All three stare forward into the open, dark lamp-room doorway. A faint curved brass support emerges beyond
+SHOT 1 CAM_START: [PREVIOUS SCENE: Episode opening; the children stand at the foggy pier rail as the sweeping lighthouse protects the harbor.] 9:16 close over Sana's right shoulder...
+SHOT 2 CAM_START: [PREVIOUS SCENE: Sana asked if the beam was food while Saf
 
 # ChatGPT vote
-OBJECT: The story is strong, but the merged revisions introduce a physical reflection error, continuity conflicts and several contradictory production instructions. Apply these exact corrections before locking.
+OBJECT: The merged changes improve the story, but six corrections are required before script lock.
 
-### 1. SHOT 1 — `action`
-Restore natural narration speed and preserve the lunchbox's initial state.
+### 1. SHOT 4 — Dialogue timing and lid stability
+**Problem:** Rashad's opening line is too long for 1.6 seconds. The lid also needs a believable mechanism to remain at exactly 45 degrees.
 
-**CORRECTED TEXT:**
-> The lighthouse beam races across Sana's closed, already-unlatched silver lunchbox from frame zero. Keeper 0.0–2.2 s: "One light kept Harbor Hollow safe." Ambience alone 2.2–3.2 s. Sana 3.2–4.2 s: "Is it food?" Rashad 4.6–6.1 s: "It's a lighthouse, Sana." Sana 6.6–8.1 s: "...Then I'm hungry."
+**Replace with:**
+- **0.2–1.9 s — Rashad:** “It's fixed. Straight down!”
+- **2.2–3.4 s — Sana:** “I'm having a biscuit.”
+- Sana raises the lid by its outer rim. Its stiff friction hinge holds it at exactly 45 degrees, hinge seaward, reflective exterior facing upward and seaward.
+- **4.2–5.8 s — Rashad:** “Sana, hold it right there!”
 
-Retain the remaining original action and camera beats. The moving reflection provides the immediate visual hook without rushing the Keeper.
+Establish the friction hinge in the frozen lunchbox reference.
 
-### 2. SHOT 2 — `action`, `camera_beats`, `lighting`, `ambience`, `foley`, `music`
+### 2. SHOT 5 — Synchronise switch timing
+**Problem:** The merged ACTION specifies 2.4 seconds, while CAMERA_BEATS and FOLEY still specify 2.5 seconds.
 
-Keep the restored Keeper narration, but synchronise every field.
+**Correction:** Lock the toggle movement, physical click, vertical illumination and horizontal reflection to **2.4 seconds** across every field.
 
-**CORRECTED TIMELINE:**
-- **0.0–2.4 s:** Keeper: "Then, one foggy night, the light went out."
-- **0.6 s:** Beam stutters.
-- **1.3 s:** Beam returns weakly.
-- **Before 2.3 s:** Rashad tightens his satchel strap.
-- **2.3 s:** Beam dies completely, synchronised with "out."
-- **2.4–3.4 s:** Environmental ambience alone. No music, foreground foley or speech.
-- **3.4 s:** Distant foghorn rises gently.
-- **3.4–4.0 s:** Safia releases her held breath.
+### 3. SHOT 6 — Answering flashes
+**Problem:** The camera instructions begin capturing the flashes at 3.5 seconds, but the first flash occurs at 3.4 seconds.
 
-Remove all conflicting timings from the other fields.
+**Replace CAMERA_BEATS with:**
+- **0–1.2 s:** Lateral glide along Safia's shoulder and the redirected light path.
+- **1.2–2.3 s:** Follow the reflected shaft through local sea spray.
+- **2.3–3.3 s:** Settle on the distant boat during the ambience-only second.
+- **3.3–4.2 s:** Capture two distinct answering flashes at 3.4 and 3.9 seconds. The distant hull begins turning toward the signal.
+- **4.2–5.0 s:** Track right until the broad wet timber post completely occludes the frame.
 
-### 3. SHOT 3 — `cam_end`
+### 4. SHOTS 7–8 — Impossible camera travel
+**Problem:** The camera cannot physically travel from the pier end into the shore-side lighthouse entrance in 0.8 seconds. Emerging from the lower entrance directly onto the upper landing also breaks geography.
 
-The revised action establishes Safia's hand before Shot 4. The end picture must reflect that.
+**SHOT 7 — Replace CAMERA_BEATS 6.2–7.0 s:**
 
-**CORRECTED TEXT:**
-> Rear three-quarter behind Safia's left shoulder. Safia left, Rashad centre, Sana right holding her closed, already-unlatched lunchbox. Safia's hand rests firmly beside the large electric switch housing. The fixed downward-facing brass hood hangs above the broad rail shelf. Tiny boat upper right.
+> Follow Safia's lifted eyeline toward the extinguished lighthouse ahead-left. Continue laterally behind the broad, dark timber post beside her until deep blue-black shadow completely fills the frame. Conceal an elapsed-time and location cut within the darkness.
 
-Copy this exact end picture into Shot 4 `cam_start`.
+**SHOT 7 — CAM_END / TRANSITION_OUT:**
 
-### 4. SHOT 4 — `action` — CRITICAL PHYSICS CORRECTION
+> Full-frame deep blue-black timber shadow. Motivated darkness match cut to the enclosed upper lighthouse landing. Sea ambience gradually becomes muffled through masonry.
 
-The merged revision reverses the mirror geometry. Raising the seaward edge redirects vertically descending light **back toward the children**, not toward the boat.
+**SHOT 8 — Replace CAMERA_BEATS 0–1.0 s:**
 
-The original geometry was correct.
+> Begin in matching deep blue-black shadow behind the upper landing's iron doorway jamb. Glide clear of the jamb and rise behind Sana's already-planted boots. The children have completed the climb during the concealed time cut.
 
-**CORRECTED TEXT:**
-> Sana places her unlatched box on the broad shelf, hinge seaward, and raises the child-facing edge until the mirror-polished exterior rests at 45 degrees to the horizontal beneath the unlit hood. The polished exterior faces upward and seaward. Sana 2.8–3.8 s: "Is it a mirror?" A narrow sliver of cold sky reflects across the polished surface. Rashad's jaw relaxes into a wide grin.
+**SHOT 8 — Replace CAMERA_BEATS 3.2–4.0 s:**
 
-Retain the remaining revised action.
+> Frame the stationary trio staring into the dark lamp room. Reveal only a faint curved brass support. Preserve the full missing-lens revelation for Shot 9.
 
-**Permanent geometry lock:**
-- Hinge: seaward.
-- Raised edge: child-facing.
-- Lid: 45 degrees above horizontal.
-- Reflective exterior: upward and seaward.
-- Incident light: vertically downward.
-- Reflected light: horizontally seaward.
+### 5. SHOT 7 — Remove superseded hat action
+**Problem:** The merged ACTION eliminates hand-to-head contact, but the original REACTIONS and FOLEY retain the cap pat.
 
-### 5. SHOT 5 — `action`
+**Replace REACTIONS with:**
 
-**CORRECTED OPENING:**
-> Sana braces the box on the broad shelf, hinge seaward and child-facing edge raised, maintaining the mirror-polished exterior at exactly 45 degrees to the horizontal directly beneath the rigid downward hood. Safia 0.8–2.2 s: "Let's light it up." At 2.5 s Safia presses the large electric switch. Neutral-white light falls vertically onto the lid and reflects horizontally over the rail toward the distant boat.
+> Sana's deadpan answer lifts Barnaby's eyes toward his blue brim. His cheeks puff in sheepish recognition before a broad toothy grin appears. Both hands remain firmly gripping the gunwale. Rashad suppresses a laugh. Safia's warning extinguishes their amusement.
 
-Apply the same geometry to Shots 4–6, including every start picture, end picture and generation prompt.
+**Replace FOLEY with:**
 
-### 6. SHOT 7 — `camera_beats`, `cam_end`, `transition_out`
+> Hull rubbing against fenders, rope tension, deck creak, fingers tightening against wet timber, lunchbox handle shifting, restrained laughter and Barnaby's sheepish exhale. No cap pat.
 
-Remove "looking back." It risks violating the camera-moves-not-people law.
+### 6. SHOT 10 — Keeper delivery and cliffhanger timing
+**Problem:** “Someone took Harbor Hollow's light” in 1.2 seconds is too rushed for the Keeper's warm, deep storytelling voice.
 
-**CORRECTED CAMERA BEATS:**
-> 5.2–6.5 s: The camera travels beside Safia's urgent profile as her eyes lift toward the dark lighthouse ahead-left. Her body and feet remain planted along the established forward axis.  
-> 6.5–7.0 s: Continue a restrained drift onto Safia's tense silhouette against the dark tower, with Barnaby and Sana framed in the lower background. No full-frame occlusion.
+**Replace ACTION timing with:**
 
-**CAM_END:**
-> Safia's tense three-quarter silhouette against the dark striped lighthouse ahead-left. Barnaby and Sana remain in the lower background. Cold blue-grey dusk, lighthouse completely extinguished.
+- **0.0–0.6 s:** Rising camera reveals the engraved silver V.
+- **0.6–2.5 s — Keeper:** “Someone took Harbor Hollow's light.”
+- **2.5–3.5 s:** Environmental ambience alone. Safia silently recognises the initial.
+- **3.5–4.8 s:** Paired headlights round the cliff-road bend and disappear into fog.
+- **4.8–7.7 s — Keeper:** “Come back tomorrow, Harbor Hollow is waiting.”
+- **7.7–8.0 s:** Natural voice decay over Safia's determined expression.
 
-**TRANSITION_OUT:**
-> Motivated hard location cut from the dark lighthouse exterior to its enclosed upper landing. Carry the continuous sea bed across the cut, progressively filtering it through masonry. This is an explicitly authorised elapsed-time location cut, not a continuous-action picture match.
+Retain the merged lighting instructions.
 
-### 7. SHOT 8 — `cam_start`, `reactions`, `foley`
+---
 
-The revised action correctly removes difficult climbing animation, but the original supporting fields still describe arrivals.
+### Mandatory global synchronisation
 
-**CAM_START:**
-> Low-angle view across the enclosed iron landing behind Sana's already-planted boots. Iron railing left. Rashad and Safia are already stationary behind her right shoulder. Cold silver window light crosses the iron floor.
+Propagate every merged change into the corresponding ACTION, FACES, REACTIONS, CAMERA_BEATS, CAM_START, CAM_END, LIGHTING, FOLEY, MUSIC and TRANSITION_OUT fields. Remove all superseded dialogue, timings and physical actions. Add explicit transition instructions to every shot sheet.
 
-**REACTIONS:**
-> Sana stiffens at the unexpected darkness. Rashad and Safia remain securely planted behind her, their breathing gradually slowing. Rashad's jaw tightens as the curved brass support becomes visible. Safia's brows lift slightly. All three remain oriented toward the doorway.
+Correct the episode header from **62 seconds to 60 seconds**. The ten shot durations already total exactly 60 seconds.
 
-**FOLEY:**
-> Controlled breathlessness, subtle coat movement, a softly settling satchel buckle, faint lunchbox rattle and natural iron-room resonance. No climbing footsteps or arriving footfalls.
+### Council verdict
 
-Retain the revised action and rising jib.
-
-### 8. SHOT 10 — Synchronise all timing fields
-
-The new action conflicts with the existing camera, ambience and music timings.
-
-**CORRECTED `camera_beats`:**
-> 0.0–0.6 s: Begin one rising diagonal glide above the brass rim, revealing the stationary engraved V.  
-> 0.6–1.8 s: Drift gently across the readable engraving during the Keeper's narration.  
-> 1.8–2.8 s: Continue upward through the ambience-only second.  
-> 2.8–3.4 s: Retain the V below Safia's profile as silent recognition registers.  
-> 3.4–3.5 s: Follow her lifting eyeline toward the window.  
-> 3.5–4.8 s: Reveal paired headlights rounding the cliff bend and disappearing into fog.  
-> 4.8–7.8 s: Approach Safia's determined three-quarter expression during the promise line.  
-> 7.8–8.0 s: Deliberate emotional hold.
-
-**CORRECTED `ambience`:**
-> Continuous window wind and distant sea. Environmental ambience alone 1.8–2.8 s. A faint distant vehicle engine recedes with the headlights. Sea and wind decay naturally from 7.5–8.0 s.
-
-**CORRECTED `music`:**
-> Post-mix only. Withdraw completely for 1.8–2.8 s. One questioning piano note at recognition, unresolved low cello beneath the promise, fading gently into the sea. No music in clip.
-
-### 9. GLOBAL — Runtime and production fields
-
-- Correct the screenplay heading from **62 seconds** to **60 seconds**.
-- Confirm shot durations: **10 + 4 + 6 + 6 + 5 + 5 + 7 + 4 + 5 + 8 = 60 seconds**.
-- Add explicit `story_beat`, `emotion`, `cam_move`, `dialogue` and `transition_out` fields to every shot sheet before keyframe generation.
-- Use the latest camera-moves-not-people law throughout. The Keeper is exclusively a voice.
-- Keeper narration and music remain separate post-production tracks.
-- Preserve the exact closing promise: **"Come back tomorrow, Harbor Hollow is waiting."**
-
-## Final verdict
-
-| Category | Assessment |
+| Criterion | Status |
 |---|---|
 | Opening hook | PASS |
-| Story structure | PASS |
-| Character humour | PASS |
+| Character personalities | PASS |
 | Emotional progression | PASS |
-| Educational bulb moment | PASS after physics correction |
-| Mirror geometry | FAIL until corrected |
-| Camera staging | PASS after corrections |
-| Audio synchronisation | PASS after corrections |
-| Continuity | PASS after corrections |
-| Cliffhanger | PASS |
-| Runtime | 60 seconds |
+| Relatable stakes | PASS |
+| Comedy and callbacks | PASS |
+| Educational bulb moment | PASS |
+| Reflection physics | PASS with correction |
+| Camera geography | FIX REQUIRED |
+| Dialogue timing | FIX REQUIRED |
+| Continuity | FIX REQUIRED |
+| Mystery and cliffhanger | PASS |
+| Runtime | PASS — 60 seconds |
 
-**Current merged script: 9.0/10.**  
-**After these corrections: 9.7/10 — APPROVE FOR SCRIPT LOCK.**
+**Current score: 9.4/10.**  
+**Projected score after corrections: 9.8/10.**
 
-No additional story rewrite is necessary. Preserve the ten shots, characters, rescue, comedy, missing lens, engraved V and closing promise. Complete these corrections before council sign-off or any paid generation.
+**SCRIPT LOCK: PENDING THE SIX CORRECTIONS.**  
+**PAID GENERATION: NOT APPROVED.**
 
 spent_estimate_usd=0.10
