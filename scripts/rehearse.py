@@ -41,6 +41,9 @@ M["critic"]="FAIL"; o,r=go(REDO_VIDEO="1,2,3"); check("stops after 2 failed shot
 o,r=go(REDO_VIDEO="1,2,3",SHOT_CAP="0.10"); check("stops when one shot costs too much","SHOT CAP" in r and N["vid"]==2)
 M["critic"]="DOWN"; o,r=go(REDO_VIDEO="1,2,3",SHOT_CAP="9"); check("dead critics never count as a pass, never buy a second try",N["vid"]==2 and "CIRCUIT BREAKER" in r)
 M["critic"]="PASS"; go(REDO_VIDEO=""); check("clip made while critics were down is checked, not bought again",N["vid"]==1)
+keep=kf.critics; kf.critics=lambda *a,**k:[("Gemini","VERDICT: FAIL FIX: x")]; o,r=go(REDO="5"); kf.critics=keep
+check("failed pictures: no video bought, run stops","PICTURES FAILED: shot 5" in r and N["vid"]==0)
+go(REDO=""); check("after a picture failure the next run repairs and finishes",N["vid"]==1)
 d=json.load(open("pipeline/episode1.json")); d["shots"][-1]["faces"]+=" Changed."; json.dump(d,open("pipeline/episode1.json","w"))
 go(); check("changed page: only that shot is remade",N["vid"]==1 and os.path.isdir("store/old"))
 os.chdir("/"); shutil.rmtree(W); print("REHEARSAL:", "OK" if not bad else "FAILED"); sys.exit(1 if bad else 0)

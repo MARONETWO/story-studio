@@ -22,9 +22,12 @@ on:
       last_shot:
         description: "last shot number"
         required: true
-        default: "10"
+        default: "13"
 permissions:
   contents: write
+concurrency:
+  group: paid-episode-run
+  cancel-in-progress: false
 jobs:
   episode:
     runs-on: ubuntu-latest
@@ -45,8 +48,10 @@ jobs:
           R=$(grep '^redo=' .github/make-episode-request.txt | cut -d= -f2); RV=$(grep '^redo_video=' .github/make-episode-request.txt | cut -d= -f2)
           PO=$(grep '^pictures_only=' .github/make-episode-request.txt | cut -d= -f2); echo "PICTURES_ONLY=${PO:-no}" >> $GITHUB_ENV; echo "REDO=$R" >> $GITHUB_ENV; echo "REDO_VIDEO=$RV" >> $GITHUB_ENV
           D=$(echo "$D" | tr 'A-Z' 'a-z')
-          echo "CEILING_USD=$C" >> $GITHUB_ENV; echo "FIRST=${F:-1}" >> $GITHUB_ENV; echo "LAST=${L:-10}" >> $GITHUB_ENV
+          echo "CEILING_USD=$C" >> $GITHUB_ENV; echo "FIRST=${F:-1}" >> $GITHUB_ENV; echo "LAST=${L:-13}" >> $GITHUB_ENV
           if [ "$D" = "yes" ]; then echo "DRY_RUN=1" >> $GITHUB_ENV; else echo "DRY_RUN=0" >> $GITHUB_ENV; fi
+      - name: Free checks first (a failure here stops everything before any money)
+        run: python3 scripts/script_lint.py && python3 scripts/rehearse.py && python3 tests/safety_check.py
       - name: Fetch stored files
         run: |
           git fetch origin ep1-clips:ep1-clips 2>/dev/null && git worktree add store ep1-clips || mkdir store
@@ -62,4 +67,5 @@ jobs:
           git config user.name "story-studio-bot"; git config user.email "bot@users.noreply.github.com"
           mkdir -p /tmp/keep && cp -r store/. /tmp/keep/ && rm -rf /tmp/keep/.git
           git worktree remove --force store 2>/dev/null || true
+          git push origin refs/remotes/origin/ep1-clips:refs/heads/ep1-clips-backup-${{ github.run_number }} 2>/dev/null || git push origin ep1-clips:refs/heads/ep1-clips-backup-${{ github.run_number }} 2>/dev/null || true
           git checkout --orphan ep1-clips-new && git rm -rf . -q && git clean -fdxq && cp -r /tmp/keep/. . && git add -A && git commit -qm "Episode 1 run" && git push -f origin ep1-clips-new:ep1-clips

@@ -1,4 +1,4 @@
-ceiling=5.50
-dry_run=no
+ceiling=0
+dry_run=yes
 first=1
-last=10
+last=13

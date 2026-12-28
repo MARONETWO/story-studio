@@ -80,11 +80,15 @@ def readable(txt):
     """A critic only counts if it really answered (at least 6 numbered PASS/FAIL lines)."""
     import re
     return len(re.findall(r"(?mi)^\W*\d+[.)]?\W+.{0,12}(PASS|FAIL)",txt.replace("**","")))>=6
+def nums(txt):
+    import re
+    return {int(x) for x in re.findall(r"(?mi)^\W*(\d+)[.)]?\W+.{0,12}(?:PASS|FAIL)",txt.replace("**",""))}
 def hard_ok(txt):
     """PASS unless a HARD item (first frame match, required action, believable bodies, identical faces, colour grade, no fire/floating, distances and light) is marked FAIL. Soft items are reported only."""
     import re
     bad=[int(m.group(1)) for m in re.finditer(r"(?m)^\W*(\d+)[.)]?\W+(?:\*\*)?\W*FAIL",txt.replace("**","")) if int(m.group(1)) in HARD]
-    return (not bad),bad
+    seen={int(x) for x in re.findall(r"(?mi)^\W*(\d+)[.)]?\W+.{0,12}(?:PASS|FAIL)",txt.replace("**",""))}
+    return (not bad and HARD<=seen),bad   # a missing hard item means "not checked", never a pass
 def critic2(mp4,start_png,end_png,s):
     """Strict check by BOTH critics: they get the START picture, the END picture, six frames and (Gemini) the video itself."""
     q=(plan_text(json.load(open("pipeline/episode1.json")),s["n"])+"You are the strict critic of a children's animated series. The FIRST image is the intended START picture, the SECOND image is the intended END picture, then six frames of the new shot in time order. "
@@ -105,7 +109,7 @@ def critic2(mp4,start_png,end_png,s):
             d=call("%s/models/%s:generateContent"%(B,m),{"contents":[{"parts":parts}]},timeout=300)
             txt="".join(p.get("text","") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought")); break
         except SystemExit: txt=""
-    g_ok,gb=hard_ok(txt); out.append("[Gemini] "+txt+"\n(hard items failed: %s)"%gb); ob=[]; has_o=False
+    t=""; g_ok,gb=hard_ok(txt); out.append("[Gemini] "+txt+"\n(hard items failed: %s)"%gb); ob=[]; has_o=False
     key=os.environ.get("OPENAI_API_KEY","")
     if key:
         cont=[{"type":"input_text","text":q+" (You see the six frames only; judge audio items from the shot description and say NOT CHECKABLE for audio.)"}]+[{"type":"input_image","image_url":"data:image/%s;base64,%s"%("png" if f.endswith(".png") else "jpeg",base64.b64encode(open(f,"rb").read()).decode())} for f in imgs]
@@ -120,6 +124,7 @@ def critic2(mp4,start_png,end_png,s):
     if not readable(txt) and not has_o: return False,"\n\n".join(out)+"\n\nNOT CHECKED: no critic answered. FINAL VERDICT: FAIL"
     both=set(gb)&set(ob) if has_o and readable(txt) else set(gb)|set(ob)
     final_bad=sorted((set(gb)|set(ob))-({4,6}-both))   # body/face items (4, 6) fail only when BOTH critics agree (tilt clips fooled one critic)
+    if (not readable(txt) or not HARD<=nums(txt)) and not (has_o and HARD<=nums(t)): return False,"\n\n".join(out)+"\n\nNOT CHECKED: no critic gave a complete answer. FINAL VERDICT: FAIL"
     ok=not final_bad; out.append("(final hard fails after agreement rule: %s)"%final_bad)
     full="\n\n".join(out).replace("VERDICT: PASS","VERDICT(single): PASS").replace("VERDICT: FAIL","VERDICT(single): FAIL")
     return ok,full+"\n\nFINAL "+("VERDICT: PASS" if ok else "VERDICT: FAIL")+" (fails only when a HARD item fails)"

@@ -63,23 +63,24 @@ def critics(img,refs,what,emotion,staging):
         if d: out.append(("ChatGPT",t or "chatgpt no text "+json.dumps(d)[:200]))
     return out
 PLAN=""
-def passed(rs): return all("VERDICT: PASS" in t.upper().replace("**","") for _,t in rs)
+def passed(rs): return bool(rs) and all("VERDICT: PASS" in t.upper().replace("**","") for _,t in rs)
 def fixes(rs):
     f=[]
     for n,t in rs:
         if "FIX:" in t: f.append(t.split("FIX:")[-1].strip()[:400])
     return " ".join(f)
 def make(label,prompt,refs,out,what,emotion,staging):
-    p=prompt; log=[]
+    p=prompt; log=[]; good=False
     for attempt in (1,2):
         gen_image(p,refs,out)
         rs=critics(out,refs,what,emotion,staging)
         for n,t in rs: log.append("[%s try %d] %s"%(n,attempt,t))
         note("%s try %d"%(label,attempt)," || ".join("%s: %s"%(n,t[-350:]) for n,t in rs))
-        if passed(rs): note(label,"PASSED both critics on try %d"%attempt); break
+        if passed(rs): note(label,"PASSED both critics on try %d"%attempt); good=True; break
         p=prompt+" CORRECTIONS REQUIRED FROM THE CRITICS: "+fixes(rs)
-    else: note(label,"still not passed after 2 tries; best picture kept, Mohammed decides")
+    else: note(label,"still not passed after 2 tries; picture kept for review, no video will be bought for it")
     open(out.replace(".png","_critics.txt"),"w").write("\n\n".join(log))
+    return good
 def main():
     global approved
     n=int(os.environ["SHOT"]); approved=float(os.environ.get("APPROVED_USD","0") or 0)
