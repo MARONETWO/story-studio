@@ -25,7 +25,7 @@ Owner: Mohammed (non-technical, phone only, India). He decided: ChatGPT is the h
 
 ## WHAT EXISTS (all in this repo, runs on GitHub Actions)
 - Series bible: series/HARBOR_HOLLOW.md ("The Last Light of Harbor Hollow", 30 daily 45-60 s vertical episodes, kids ~10, premium Pixar-like 3D).
-- Laws: docs/LAWS.md (read it all). Cast: pipeline/cast.json. Episode 1 shot sheets: pipeline/episode1.json (10 shots, camera plan cam_start/cam_end/cam_move, light_state, distance).
+- Laws: docs/LAWS.md (read it all). Cast: pipeline/cast.json. Episode 1 shot sheets: pipeline/episode1.json (13 shots, camera plan cam_start/cam_end/cam_move, light_state, distance).
 - Pipeline: scripts/make_episode.py (council -> start/end pictures via Nano Banana 3 -> video via Gemini Omni 1.2 Flash between the two pictures -> two critics (Gemini + ChatGPT) -> join_episode.py -> finish_episode.py: narrator TTS + sea bed + mix). make_keyframes.py, make_shot.py (critic2, plan_text, hard_ok), grade_check.py (free brightness/colour check vs shot 1).
 - Trigger a paid run ONLY by pushing .github/make-episode-request.txt (ceiling=, dry_run=, first=, last=, redo=, redo_video=). Free test: push a new number to .github/preflight.txt.
 - Results are on branch ep1-clips (files at its root; also REPORT.md). Shots 1-3 clips exist there (made with the OLD staging: children facing camera).
@@ -99,8 +99,8 @@ Story craft rules: each story has a spine (theme, what characters fight for, a c
 - Run 3 (strict new critics, no plan given): 3 shots, all marked FAIL because the intended tilt looked like "legs only"; about $4.45 wasted. Fix pushed (plan to critics, hard vs advisory items, 2 tries) but NOT yet proven in a paid run.
 - Mohammed's feeling now: frustrated by wasted money; wants ChatGPT to lead and wants everything verified for free first.
 
-## 7. EPISODE 1 STORY (10 shots, about 62 s, details in pipeline/episode1.json)
-1 Dusk at the harbour: Sana asks if the lighthouse is food (comedy); keeper: "In the town of Harbor Hollow, one light kept every boat safe." 2 The beam flickers and dies; keeper: "Then, one foggy night, the light went out." 3 Safia sees a lantern far out at sea: a lost boat; Rashad: they need a light he can see. 4 Rashad pulls goggles down, light must be bounced; Sana's shiny lunchbox lid is the idea. 5 Three mirrors on pier posts; Safia lights the lantern: "Let's light it up." 6 Light bounces mirror to mirror across the fog (bulb moment keeper line: shiny things bounce light, mirrors carry it round corners). 7 Captain Barnaby arrives: "I was only looking for my hat" ("It's on your head"); the children run to the lighthouse. 8 They race up the spiral stairs. 9 The lens is stolen; Sana finds a silver button and bites it ("Ow. Not food."). 10 The button is engraved V; headlights glide away in the fog; keeper: "Someone had taken Harbor Hollow's light... Come back tomorrow, Harbor Hollow is waiting." His humour feedback on the Ep 1 lines is still unanswered.
+## 7. EPISODE 1 STORY
+Script v3 (Dec 28 2026): 13 shots, 60 s, one action and one camera move per shot. Read docs/SCRIPT_EP1.md. Any older Episode 1 wording elsewhere in this file is history, not instruction. A full run needs last=13.
 
 ## 8. OPEN ITEMS
 Finish Episode 1 (ONE complete 1-minute video with all characters, natural, realistic, continuous, last shot showing the cliffhanger) once he allows spending; free critic calibration first; music track (free licence); real video+audio ChatGPT critic; YouTube upload (private first) and "Story Studio Code" install page update; delete/rotate old keys; Jan 20 OpenAI key reminder; check commercial/watermark terms for any tool used.

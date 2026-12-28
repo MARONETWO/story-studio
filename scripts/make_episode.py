@@ -31,7 +31,7 @@ def council(n,ep,cast,ledger):
     ctx=ms.plan_text(ep,n)+("MOHAMMED\'S OWN WORDS:\n%s\n\nSERIES BIBLE:\n%s\n\nLAWS:\n%s\n\nWHOLE EPISODE:\n%s\n\nCONTINUITY LEDGER SO FAR:\n%s\n\nCURRENT SHOT %d:\n%s\n\nNEXT SHOT:\n%s\n")%(
         read("docs/MOHAMMED_WORDS.md",7000),read("series/HARBOR_HOLLOW.md",7000),read("docs/LAWS.md",16000),story,json.dumps(ledger)[:3000],n,json.dumps(s),json.dumps(nxt) if nxt else "none (last shot)")
     ask=ctx+("\nYou are on the director council of a children's animated serial. Think about the WHOLE shot and the story so far: colour and light, size and framing, point of view, geography, props (what is new, what is gone, where each is), "
-      "which characters are present, their faces and emotions, background, sound, music mood and the feeling to carry into the next shot. Plan the LAST INSTANT of the current shot (the END picture). "
+      "which characters are present, their faces and emotions, background, sound, music mood and the feeling to carry into the next shot. Plan the LAST INSTANT of the current shot (the END picture). The shot sheet is LOCKED: do not add actions, words, props, light changes or camera moves that it does not contain. "
       "Also use the TIMELINE: this shot runs from %d s to %d s of the %d s episode, so the mood, light and fog must sit correctly on the story curve. Reply in plain text with these headed lines: START_STATE (only needed if this shot does NOT continue from the previous shot's end picture: 2-4 sentences, exact first instant), END_STATE (2-4 sentences: exact pose, gaze, faces, props, light, fog, background at the last instant), "
       "PROPS_AND_PLACE (list what exists in the scene now and where), EMOTION_CARRY (the feeling at the end that flows into the next shot), MUSIC_MOOD (one line, following the beat's mood track), BEAT_CHECK (does this shot do its beat's job and change the mood from the previous beat?), RISKS (continuity dangers to avoid).")%(sum(x["seconds"] for x in ep["shots"][:n-1]),sum(x["seconds"] for x in ep["shots"][:n]),sum(x["seconds"] for x in ep["shots"]))
     a=gtext(ask); b=otext(ask)
@@ -48,7 +48,11 @@ def keyframes(n,ep,cast,s,brief):
         p="%s/refs/%s.png"%(st,k)
         if not os.path.exists(p):
             kf.gen_image("Character reference sheet for an animated family film: %s. Show the same character three times side by side on a plain light grey background: front view, three-quarter view, side view, full body, neutral friendly expression, premium 3D animated feature-film look, soft natural muted colours."%cast["cast"][k],[],p)
-    refs=[("REFERENCE of %s:"%k,"%s/refs/%s.png"%(st,k)) for k in s["characters"]]
+    for k in s.get("props",[]):
+        p="%s/refs/%s.png"%(st,k)
+        if not os.path.exists(p):
+            kf.gen_image("Prop reference picture for an animated family film: %s. The object alone on a plain light grey background, premium 3D animated feature-film look, soft natural muted colours, no people, no fire."%cast["props"][k],[],p)
+    refs=[("REFERENCE of %s:"%k,"%s/refs/%s.png"%(st,k)) for k in s["characters"]+s.get("props",[])]
     stag="POV: %s. Start framing: %s. End framing: %s. Camera: %s."%(s["pov"],s.get("cam_start",s["shot_size"]),s.get("cam_end",s["shot_size"]),s["camera"])
     s=dict(s); s["shot_size_end"]=s.get("cam_end",s["shot_size"]); s["shot_size"]=s.get("cam_start",s["shot_size"])
     base=("%s %s Vertical 9:16 single frame, one picture only (not a collage, no panels, no text). Place and light: %s. Characters, exactly as in the reference pictures: %s. Point of view: %s. Shot size: %s. Story beat: %s. Mood track: %s. Emotion of the picture: %s; every element, colour and light serves that one feeling. Face acting: %s. No fire, no flames, no smoke.")%(
@@ -56,6 +60,7 @@ def keyframes(n,ep,cast,s,brief):
     sp="%s/shot%d_start.png"%(st,n); prev="%s/shot%d_end.png"%(st,n-1)
     if s["chain"] and n>1 and os.path.exists(prev): open(sp,"wb").write(open(prev,"rb").read())
     else: kf.make("Shot %d START"%n,base+" This is the FIRST instant of the action, before anyone speaks. COUNCIL PLAN FOR THE START PICTURE: "+(brief.split("START_STATE")[1].split("END_STATE")[0][:700] if "START_STATE" in brief else ""),refs,sp,"start of shot %d: %s"%(n,s["action"]),s["emotion"],stag)
+    base=base.replace("Shot size: "+s["shot_size"],"Shot size: "+s["shot_size_end"])
     e=("%s Edit the first picture into the LAST instant of the same shot: same place, same characters; but the CAMERA HAS MOVED: the end picture is framed as: %s (camera move: %s). Light state: %s Distances: %s Pose, gaze and faces change as the council plan says; every face shows strong emotion. COUNCIL PLAN FOR THE END PICTURE: %s")%(base,s["shot_size_end"],s["camera"],s.get("light_state",""),s.get("distance",""),brief)
     kf.make("Shot %d END"%n,e,[("START PICTURE (keep everything the same except what the plan changes):",sp)]+refs,"%s/shot%d_end.png"%(st,n),"end of shot %d: %s"%(n,s["action"]),s["emotion"],stag)
 def video(n,ep,cast,s,brief,carry):
@@ -86,10 +91,10 @@ def video(n,ep,cast,s,brief,carry):
             kf.charge(0.08,"video critics"); okc,txt=ms.critic2(mp4,sp,epg,s)
         except SystemExit: okc,txt=False,"critic failed VERDICT: FAIL"
         # Manus watches and listens too (subscription credits, no API money); a Manus error never blocks the run
-        if os.environ.get("MANUS_API_KEY"):
+        if os.environ.get("MANUS_API_KEY") and "NOT CHECKED" not in txt:
             try:
                 import manus_critic as mc
-                mtxt=mc.ask(ms.plan_text(ep,n)+"\nWatch and listen to the attached clip of THIS shot and judge it against the plan above and the script standard (reactions, makeup, continuity of time, colour, brightness, camera, speech, natural sounds only). Numbered problems, then VERDICT: PASS or FAIL and FIX.",title="Ep1 shot %d critic"%n,files=[mp4],wait=900)
+                mtxt=mc.ask(ms.plan_text(ep,n)+"\nWatch and listen to the attached clip of THIS shot and judge it against the plan above and the script standard (reactions, makeup, continuity of time, colour, brightness, camera, speech, natural sounds only). Numbered problems, then VERDICT: PASS or FAIL and FIX. FAIL only for a serious error: wrong person or face, wrong action or words, impossible body, a cut or jump inside the clip, a prop that changes, daylight, fire, or a missing voice. List small things (a faint creak, a few tenths of a second, small framing differences) as notes only.",title="Ep1 shot %d critic"%n,files=[mp4],wait=900)
                 import re as _re
                 reply=" ".join(_re.findall(r'"content": "(.*?)", "delivery_kind": "result"',mtxt)) or mtxt
                 mfail="VERDICT: FAIL" in reply.upper().replace("**","")
@@ -99,8 +104,33 @@ def video(n,ep,cast,s,brief,carry):
         open("%s/shot%d_critic.txt"%(st,n),"w").write(txt); res.append("attempt %d: %s"%(attempt,txt[-600:]))
         kf.note("Shot %d video try %d"%(n,attempt),txt[-900:])
         if okc: return True,res
+        if "NOT CHECKED" in txt: res.append("stopped: a new clip is not bought when no critic could check this one"); break
         fix=" PROBLEMS FOUND IN THE LAST TRY, FIX THEM: "+txt[:900]
     return False,res
+
+def sheet_hashes(ep,cast):
+    """One fingerprint per shot. A changed page (or a changed page before it in the chain) changes the fingerprint."""
+    import hashlib; out={}; prev=""
+    for s in ep["shots"]:
+        h=hashlib.sha256((json.dumps(s,sort_keys=True)+json.dumps(cast,sort_keys=True)+(prev if s.get("chain") else "")).encode()).hexdigest()[:16]
+        out[s["n"]]=prev=h
+    return out
+def retire_old(ep,cast,ledger):
+    """Pictures, plans and clips made from an OLDER script are moved to store/old/ so they are never reused with the new one. Free."""
+    import glob, shutil
+    H=sheet_hashes(ep,cast); fp="store/script_hashes.json"; have=json.load(open(fp)) if os.path.exists(fp) else {}
+    nums=sorted({int(x) for f in glob.glob("store/shot*") for x in __import__("re").findall(r"shot(\d+)[._]",os.path.basename(f))}|{int(k[4:]) for k in ledger if k.startswith("shot")})
+    gone=[]
+    for n in nums:
+        if have.get(str(n))==H.get(n) and n in H: continue
+        od="store/old/%s"%(have.get(str(n)) or "before_v3"); os.makedirs(od,exist_ok=True)
+        for f in glob.glob("store/shot%d.*"%n)+glob.glob("store/shot%d_*"%n)+glob.glob("store/keeper%d*"%n): shutil.move(f,os.path.join(od,os.path.basename(f)))
+        ledger.pop("shot%d"%n,None); gone.append(n)
+    if gone:
+        for f in ("episode1_raw.mp4","episode1_final.mp4","FINAL_CHECK.txt"):
+            if os.path.exists("store/"+f): os.makedirs("store/old",exist_ok=True); shutil.move("store/"+f,"store/old/"+f)
+        kf.note("Old files retired","script changed, so shots %s will be made fresh"%gone)
+    json.dump({str(k):v for k,v in H.items()},open(fp,"w"),indent=1)
 
 def preflight():
     import shutil
@@ -128,11 +158,13 @@ def preflight():
     if not kf.OK: bad.append("OPENAI_API_KEY missing")
     if not os.path.exists("docs/LAWS.md"): bad.append("docs/LAWS.md missing")
     if bad: kf.err("PREFLIGHT FAILED, nothing was charged"," ; ".join(bad))
-    kf.note("Preflight","all free checks passed: tools, models, keys, all 10 shot sheets")
+    kf.note("Preflight","all free checks passed: tools, models, keys, every shot sheet")
 
 def main():
     ceiling=float(os.environ.get("CEILING_USD","0") or 0); a=int(os.environ.get("FIRST","1")); b=int(os.environ.get("LAST","10"))
     ep=json.load(open("pipeline/episode1.json")); cast=json.load(open("pipeline/cast.json"))
+    b=min(b,len(ep["shots"]))
+    if b<len(ep["shots"]): kf.note("WARNING","this run stops at shot %d; the script has %d shots, so the cliffhanger will be missing"%(b,len(ep["shots"])))
     shots=ep["shots"][a-1:b]; secs=sum(x["seconds"] for x in shots)
     exp=secs*RATE+len(shots)*0.35
     kf.note("Episode plan","shots %d-%d, %d s of video. Expected about %.2f USD (video %.2f + pictures, critics, council). Ceiling %.2f USD"%(a,b,secs,exp,secs*RATE,ceiling))
@@ -141,6 +173,7 @@ def main():
     kf.approved=ceiling; os.makedirs("store",exist_ok=True)
     lp="store/ledger.json"; ledger=json.load(open(lp)) if os.path.exists(lp) else {}
     import glob
+    retire_old(ep,cast,ledger)
     for x in [int(v) for v in os.environ.get("REDO","").split(",") if v.strip()]:
         for f in glob.glob("store/shot%d.*"%x)+glob.glob("store/shot%d_*"%x): os.remove(f)
         ledger.pop("shot%d"%x,None); kf.note("Redo","shot %d cleared, will be remade"%x)
@@ -162,6 +195,7 @@ def main():
             ok=False; res=[]
             if os.path.exists(mp4):
                 if not os.path.exists("store/shot%d_last.png"%n): ms.last_frame(mp4,"store/shot%d_last.png"%n)
+                if os.path.exists(cf) and "NOT CHECKED" in open(cf).read(): os.remove(cf)   # critics were down last time: check the clip we already paid for
                 if not os.path.exists(cf):
                     kf.charge(0.08,"critic of existing clip"); open(cf,"w").write(ms.critic2(mp4,sp_,ep_,s)[1])
                 t=open(cf).read(); ok="VERDICT: PASS" in t.upper().replace("**","")
@@ -190,7 +224,7 @@ def main():
         try:
             kf.charge(0.10,"whole-episode check")
             q=("You are the strict critic of a children's animated series. Watch AND listen to this whole episode. Answer PASS or FAIL with one short reason for each: 1 same dusk look and colours in every shot; 2 characters keep identical faces and outfit colours; "
-               "3 sound order: narrator first, then sea ambience, then actors; no sudden sound starts or silent gaps; 4 bodies move as a whole, nothing upside down or turned backwards; 5 everything seen from one consistent observer view; 6 the last shot shows the story's cliffhanger. Then list the shot numbers to redo.")
+               "3 sound order: narrator first, then sea ambience, then actors; no sudden sound starts or silent gaps; 4 bodies move as a whole, nothing upside down or turned backwards; 5 the camera never crosses to the sea side and props keep the same shape and place; 6 the last shot shows the story's cliffhanger. Then list the shot numbers to redo.")
             parts=[{"text":q},{"inline_data":{"mime_type":"video/mp4","data":base64.b64encode(open(fin,"rb").read()).decode()}}]
             d=ms.call("%s/models/%s:generateContent"%(ms.B,os.environ.get("VIDEO_CRITIC_MODEL","gemini-pro-latest")),{"contents":[{"parts":parts}]},timeout=300)
             t="".join(p.get("text","") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought")); open("store/FINAL_CHECK.txt","w").write(t); kf.note("Whole-episode check",t[:1200])

@@ -27,10 +27,16 @@ def main(src="store/episode1_raw.mp4",dst="store/episode1_final.mp4",only=None):
         mp=("store/shot%d.mp4"%s["n"])
         if not os.path.exists(mp): continue
         d=dur(mp)
-        if s.get("keeper") and (only is None or s["n"] in only):
-            w="store/keeper%d.wav"%s["n"]
-            if not os.path.exists(w): tts(s["keeper"],w)
-            inputs.append(w); delays.append(int((t+0.3)*1000)); note("Keeper line %d"%s["n"],"%.1f s of speech at %.1f s"%(dur(w),t+0.3))
+        for i,k in enumerate(s.get("keeper_lines",[])):
+            if only is not None and s["n"] not in only: break
+            import hashlib
+            w="store/keeper%d_%d_%s.wav"%(s["n"],i,hashlib.sha256((VOICE+k["text"]).encode()).hexdigest()[:8])   # new words always get a new recording
+            if not os.path.exists(w): tts(k["text"],w)
+            slot=k["end"]-k["start"]; f=dur(w)/slot
+            if f>1.02:   # spoken too slowly for its place: speed up gently, never more than 20 percent, so the silence after it survives
+                w2=w.replace(".wav","_fit.wav"); subprocess.run(["ffmpeg","-v","error","-y","-i",w,"-af","atempo=%.3f"%min(1.2,f),w2],check=True); w=w2
+            if dur(w)>slot+0.15: print("::warning title=Keeper too long::shot %d line %d is %.1f s for a %.1f s place"%(s["n"],i+1,dur(w),slot))
+            inputs.append(w); delays.append(int((t+k["start"])*1000)); note("Keeper line shot %d"%s["n"],"%.1f s of speech at %.1f s"%(dur(w),t+k["start"]))
         t+=d
     if not inputs: note("Finish","no keeper lines found"); return
     vd=dur(src); narr_end=max(delays[i]/1000+dur(inputs[i]) for i in range(len(inputs)))

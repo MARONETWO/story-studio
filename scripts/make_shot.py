@@ -16,34 +16,26 @@ def call(url,body=None,raw=False,timeout=900):
         x=urllib.request.urlopen(r,timeout=timeout); return x.read() if raw else json.load(x)
     except urllib.error.HTTPError as e: err("API HTTP %s"%e.code,e.read().decode()[:900])
 def sound_order(s):
-    kw=len((s.get("keeper") or "").split())
-    if not kw: return "SOUND ORDER: soft ambience of the place under everything; characters speak only their written lines, in turn, never over each other."
-    ks=min(s["seconds"]-1.5,kw/2.5+0.7+1.0)
-    if '"' not in s["action"]: return "SOUND ORDER: only soft ambience (sea, wind); NO character speaks in this clip, the narrator speaks on a separate track."
-    return ("SOUND ORDER: for the first %.1f seconds only soft ambience (sea, wind) is heard and NO character speaks: the narrator speaks on a separate track and then there is a full second of silence; the characters stay facing what they look at, lips closed. "
-            "Then, from %.1f seconds, the characters speak their lines in turn. Sound never starts suddenly: ambience is already there at second 0 and fades smoothly.")%(ks,ks)
+    """Exact speech for the clip. The Keeper's words are NEVER written here, so the video model cannot make a character say them."""
+    q=[(k["start"],k["end"]) for k in s.get("keeper_lines",[])]
+    out="SPEECH: "
+    if s.get("lines"): out+=" ".join('At %.1f s %s says, %s: "%s"'%(l["start"],l["who"].title(),l["how"],l["text"]) for l in s["lines"])+" Nobody says anything else."
+    else: out+="nobody speaks in this clip; all lips stay closed."
+    if q: out+=" Lips stay closed and only soft ambience is heard "+" and ".join("from %.1f to %.1f s"%x for x in q)+"."
+    return out
 def move_text(s):
-    if not s.get("cam_start"): return ""
-    return ("CAMERA MOVES (this is essential, the camera must visibly travel the whole shot): it starts framed as: %s. It ends framed as: %s. The move: %s. The camera keeps moving all the time and pauses only for a short held moment of thought or emotion. Waves, fog and background keep moving. DISTANCE: %s LIGHTHOUSE: %s "
-      "POINT OF VIEW: %s. The picture follows that person's imagination and feelings; what the narrator says: %s. DIRECTOR STYLE: Ridley Scott (epic atmospheric wide frames, backlit fog, shafts of cold light, deep layered depth, slow confident camera). "
-      "FACE LAW: every face shows a strong clear emotion in EVERY frame, also while silent and after a line ends; the feeling stays on the face (fear, joy, worry, hope, sweat, a trembling lip, a smile); no face is ever neutral.")%(
-      s["cam_start"],s["cam_end"],s["cam_move"],s.get("distance") or "keep every distance true to the story.",s.get("light_state",""),s["pov"],s.get("keeper") or s["summary"])
+    return "CAMERA, one move only, slow and smooth for the whole clip: %s Starts on: %s Ends on: %s"%(s["cam_move"],s["cam_start"],s["cam_end"])
 def script_text(s):
-    """The SCRIPT LAYER: beat-by-beat camera, lighting, ambience, foley (music is mixed later, never in the clip)."""
-    if not s.get("lighting"): return ""
-    return ("SCRIPT - CAMERA BEATS (second by second, the camera never rests): %s LIGHTING: %s AMBIENCE: %s FOLEY (every action makes its real sound): %s "
-            "NO MUSIC in this clip (the music cue is added later: %s). "
-            "EMOTIONAL INTERPLAY (how each person reacts while another speaks and after): %s MAKEUP AND LOOK (identical in every shot unless stated): %s CONTINUITY (time of day, colour grade, brightness, speech, story, camera link): %s "
-            "NATURAL SOUNDS ONLY: the place's ambience, the sound of every visible movement (boots, boards, fabric, hinges, breath, water, wind) and the voices; no extra, invented or unexplained sounds.")%(s.get("camera_beats",""),s["lighting"],s["ambience"],s["foley"],s.get("music",""),s.get("reactions",""),s.get("makeup",""),s.get("continuity",""))
+    """Extra script detail for the critics (not sent to the video model)."""
+    return "KEY MOMENT: %s %s OTHERS REACT: %s LOOK: %s CONTINUITY: %s MUSIC IS ADDED LATER, never in the clip."%(s["event"],sound_order(s),s["reactions"],s["makeup"],s["continuity"])
 def build_prompt(ep,cast,n):
+    """SHORT on purpose: one action, one camera move, exact words. The old 2,000-word prompt gave still cameras and jump cuts."""
     s=ep["shots"][n-1]; c=cast["common"]
-    chars=" ".join(cast["cast"][k]+"." for k in s["characters"])
-    prev=ep["shots"][n-2]["summary"] if n>1 else "This is the first shot of the episode."
-    return ("%s %s\nSHOT %d. Previous moment: %s\nPlace and light: %s.\nCharacters: %s\n"
-      "STORY BEAT: %s. MOOD TRACK: %s.\nPoint of view: %s. Shot size: %s. Camera: %s.\nEMOTION OF THIS SHOT: %s. Everything in the frame, the light, the colour and every sound serves this one feeling.\n"
-      "Action and dialogue (speak each line in the voice given): %s\nVoices: %s\nFace acting: %s\nSound: %s.\n%s %s %s The clip is exactly %d seconds.") % (
-      c["style"],c["world"],n,prev,s["place"],chars,s["beat"],s["mood_track"],s["pov"],s["shot_size"],s["camera"],s["emotion"],s["action"],
-      "; ".join("%s speaks %s"%(k,cast["voices"][k]) for k in s["characters"]),s["faces"],s["sound"],sound_order(s),c["always"],move_text(s)+" "+script_text(s)+" ",s["seconds"])
+    return "\n".join([c["style"],c["world"],"PLACE: "+s["place"]+".","WHO: "+" ".join(cast["cast"][k]+"." for k in s["characters"]),
+      "ONE ACTION: "+s["action"]+" "+s["event"],move_text(s),sound_order(s),
+      "VOICES: "+"; ".join("%s speaks %s"%(k.title(),cast["voices"][k]) for k in dict.fromkeys(l["who"] for l in s["lines"]))+"." if s["lines"] else "",
+      "FACES: %s %s"%(s["faces"],s["reactions"]),"LIGHT: %s %s"%(s["light_state"],s["lighting"]),"DISTANCE: "+s["distance"],
+      "SOUND, natural only: "+s["sound"],c["always"],"The clip is exactly %d seconds."%s["seconds"]])
 def last_frame(mp4,png):
     subprocess.run(["ffmpeg","-v","error","-sseof","-0.15","-i",mp4,"-frames:v","1","-y",png],check=True)
 def critic(mp4,prev_png,s):
@@ -80,10 +72,14 @@ def plan_text(ep,n):
     story=" ".join("(%d) %s"%(x["n"],x["summary"]) for x in S)
     nb=("PREVIOUS SHOT %d ends framed as: %s. "%(n-1,S[n-2].get("cam_end","")) if n>1 else "This is the first shot. ")+("NEXT SHOT %d starts framed as: %s. "%(n+1,S[n].get("cam_start","")) if n<len(S) else "This is the last shot: it must show the story's cliffhanger. ")
     return (context_card()+"=== THE PLAN (read this first; judge only against it) ===\nSTORY OF THE EPISODE: "+story+"\n"+cast["common"]["world"]+"\n"
-            "CAMERA MOVES ALL THE TIME (pauses only for a held moment of thought). POINT OF VIEW RULE: story action is shown from the CHARACTER'S point of view (what they see, think, imagine, feel); only while the Keeper speaks is the view his. Director style: Ridley Scott. THIS SHOT'S POV: "+s["pov"]+"\n"
-            "THIS SHOT %d (beat: %s, %d seconds): ACTION: %s | START framing: %s | END framing: %s | CAMERA MOVE: %s | LIGHT: %s | DISTANCE: %s | FACES: %s | NARRATOR SAYS: %s | SOUND: %s | SCRIPT: %s | CHANGES IN THIS SCRIPT VERSION (judge against the new plan, not the old clip): %s\n%s\n=== END OF PLAN ===\n")%(
-            n,s["beat"],s["seconds"],s["action"],s.get("cam_start",""),s.get("cam_end",""),s.get("cam_move",""),s.get("light_state",""),s.get("distance",""),s["faces"],s.get("keeper",""),s["sound"],script_text(s),s.get("changes_v2","none"),nb)
+            "CAMERA MOVES ALL THE TIME (pauses only for a held moment of thought). POINT OF VIEW RULE: story action is shown from the CHARACTER'S point of view (what they see, think, imagine, feel); the narrator is only a voice, never a view. Director style: Ridley Scott. THIS SHOT'S POV: "+s["pov"]+"\n"
+            "THIS SHOT %d (beat: %s, %d seconds): ACTION: %s | START framing: %s | END framing: %s | CAMERA MOVE: %s | LIGHT: %s | DISTANCE: %s | FACES: %s | NARRATOR SAYS: %s | SOUND: %s | SCRIPT: %s\n%s\n=== END OF PLAN ===\n")%(
+            n,s["beat"],s["seconds"],s["action"],s.get("cam_start",""),s.get("cam_end",""),s.get("cam_move",""),s.get("light_state",""),s.get("distance",""),s["faces"],s.get("keeper",""),s["sound"],script_text(s),nb)
 HARD={1,3,4,5,6,7,9,11}
+def readable(txt):
+    """A critic only counts if it really answered (at least 6 numbered PASS/FAIL lines)."""
+    import re
+    return len(re.findall(r"(?mi)^\W*\d+[.)]?\W+.{0,12}(PASS|FAIL)",txt.replace("**","")))>=6
 def hard_ok(txt):
     """PASS unless a HARD item (first frame match, required action, believable bodies, identical faces, colour grade, no fire/floating, distances and light) is marked FAIL. Soft items are reported only."""
     import re
@@ -98,7 +94,7 @@ def critic2(mp4,start_png,end_png,s):
        "4 bodies and heads are physically believable: no head turned backwards, no twisted neck or limbs, nothing upside down, mirrored or morphing; 5 the children's bodies face the sea (or the lighthouse), eye-lines and pointing go to things in front of them that the camera can see, never back toward the camera; "
        "6 faces and outfits stay identical through all frames; 7 light, colour grade and time of day match the previous shot (cold blue-grey dusk, no daylight); 8 faces show the right emotion; "
        "9 no fire, smoke, floating lights or objects appearing and vanishing; 10 the CAMERA visibly moves from the START framing to the END framing as written, with no cut; 11 distances are true (the far boat stays tiny and far) and the lighthouse is dark exactly when it should be; 12 every face shows a clear emotion in every frame, also when silent, never neutral. "
-       "THE CAMERA MOVES ON PURPOSE: start framing: "+str(s.get("cam_start",""))+"; end framing: "+str(s.get("cam_end",""))+"; move: "+str(s.get("cam_move",""))+". Bodies or faces cut off by the frame edge at the start or end of a tilt, crane or pan are NOT errors and NOT identity problems; judge only what is in frame. Items 2, 5, 8, 10 and 12 are advisory. Be strict about the real errors: if unsure about items 1, 3, 4, 6, 7, 9 or 11, FAIL. End with exactly one line: VERDICT: PASS or VERDICT: FAIL, then one line FIX: the exact corrections for the next try.")%(s["beat"],s["emotion"],s["action"],s["faces"],s["sound"])
+       "THE CAMERA MOVES ON PURPOSE: start framing: "+str(s.get("cam_start",""))+"; end framing: "+str(s.get("cam_end",""))+"; move: "+str(s.get("cam_move",""))+". Bodies or faces cut off by the frame edge at the start or end of a tilt, crane or pan are NOT errors and NOT identity problems; judge only what is in frame. Items 2, 5, 8, 10 and 12 are advisory. TIMING: an event within 0.8 s of its written time is correct. Be strict about the real errors: if unsure about items 1, 3, 4, 6, 7, 9 or 11, FAIL. End with exactly one line: VERDICT: PASS or VERDICT: FAIL, then one line FIX: the exact corrections for the next try.")%(s["beat"],s["emotion"],s["action"],s["faces"],s["sound"])
     imgs=[start_png,end_png]+frames(mp4)
     out=[]; ok=True
     parts=[{"text":q}]+[{"inline_data":{"mime_type":"image/%s"%("png" if f.endswith(".png") else "jpeg"),"data":base64.b64encode(open(f,"rb").read()).decode()}} for f in imgs]
@@ -119,9 +115,10 @@ def critic2(mp4,start_png,end_png,s):
             for o in d.get("output",[]):
                 for c in o.get("content",[]) or []:
                     if c.get("type") in ("output_text","text"): t+=c.get("text","")
-        except Exception as e: t="ChatGPT critic failed: %r VERDICT: PASS"%e
-        o_ok,ob=hard_ok(t); has_o=True; out.append("[ChatGPT] "+t+"\n(hard items failed: %s)"%ob)
-    both=set(gb)&set(ob) if has_o else set(gb)
+        except Exception as e: t="ChatGPT critic did not answer: %r"%e
+        o_ok,ob=hard_ok(t); has_o=readable(t); out.append("[ChatGPT] "+t+"\n(hard items failed: %s)"%ob)
+    if not readable(txt) and not has_o: return False,"\n\n".join(out)+"\n\nNOT CHECKED: no critic answered. FINAL VERDICT: FAIL"
+    both=set(gb)&set(ob) if has_o and readable(txt) else set(gb)|set(ob)
     final_bad=sorted((set(gb)|set(ob))-({4,6}-both))   # body/face items (4, 6) fail only when BOTH critics agree (tilt clips fooled one critic)
     ok=not final_bad; out.append("(final hard fails after agreement rule: %s)"%final_bad)
     full="\n\n".join(out).replace("VERDICT: PASS","VERDICT(single): PASS").replace("VERDICT: FAIL","VERDICT(single): FAIL")
