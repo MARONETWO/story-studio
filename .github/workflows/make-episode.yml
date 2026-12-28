@@ -54,6 +54,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MANUS_API_KEY: ${{ secrets.MANUS_API_KEY }}
         run: python3 scripts/make_episode.py
       - name: Save to branch ep1-clips
         if: ${{ always() && env.DRY_RUN == '0' }}

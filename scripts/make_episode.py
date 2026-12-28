@@ -85,6 +85,17 @@ def video(n,ep,cast,s,brief,carry):
         try:
             kf.charge(0.08,"video critics"); okc,txt=ms.critic2(mp4,sp,epg,s)
         except SystemExit: okc,txt=False,"critic failed VERDICT: FAIL"
+        # Manus watches and listens too (subscription credits, no API money); a Manus error never blocks the run
+        if os.environ.get("MANUS_API_KEY"):
+            try:
+                import manus_critic as mc
+                mtxt=mc.ask(ms.plan_text(ep,n)+"\nWatch and listen to the attached clip of THIS shot and judge it against the plan above and the script standard (reactions, makeup, continuity of time, colour, brightness, camera, speech, natural sounds only). Numbered problems, then VERDICT: PASS or FAIL and FIX.",title="Ep1 shot %d critic"%n,files=[mp4],wait=900)
+                import re as _re
+                reply=" ".join(_re.findall(r'"content": "(.*?)", "delivery_kind": "result"',mtxt)) or mtxt
+                mfail="VERDICT: FAIL" in reply.upper().replace("**","")
+                kf.note("Manus shot %d"%n,reply[:1400]); txt+="\nMANUS: "+reply[:1200]
+                if mfail: okc=False
+            except BaseException as _e: kf.note("Manus shot %d"%n,"skipped: %r"%_e)
         open("%s/shot%d_critic.txt"%(st,n),"w").write(txt); res.append("attempt %d: %s"%(attempt,txt[-600:]))
         kf.note("Shot %d video try %d"%(n,attempt),txt[-900:])
         if okc: return True,res
