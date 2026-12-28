@@ -1,5 +1,6 @@
-ceiling=3.50
+ceiling=1.80
 dry_run=no
 first=1
-last=5
-redo=1,2,3,4,5
+last=10
+redo=1,2,3,4,5,6,7,8,9,10
+pictures_only=yes
