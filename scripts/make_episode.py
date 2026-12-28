@@ -40,6 +40,9 @@ class Studio:
     def inputs(self,s,what):
         a=[fsha(self.path(s["n"],"_start.png"))]
         return sha("".join(a+([fsha(self.path(s["n"],"_end.png"))] if what=="clip" else [])))
+    def waiting(self,s):
+        """A paid clip that the critics have not answered on yet."""
+        return self.valid(s,"end") and self.st["shot%d"%s["n"]].get("waiting")==[fsha(self.path(s["n"],"_waiting.mp4")),self.inputs(s,"clip")]
     def mark(self,s,what,f):
         r=self.st.setdefault("shot%d"%s["n"],{})
         if r.get("finger")!=self.finger(s): r.clear(); r["finger"]=self.finger(s)
@@ -115,7 +118,7 @@ class Studio:
         n=s["n"]; sp,ep=self.path(n,"_start.png"),self.path(n,"_end.png"); tmp=self.path(n,"_try.mp4"); fx=""
         wait=self.path(n,"_waiting.mp4"); r=self.st["shot%d"%n]; done=0
         while True:
-            if r.get("waiting") and r["waiting"]==[fsha(wait),self.inputs(s,"clip")]: self.say("Shot %d: a paid clip was still waiting for its critics, nothing is bought again"%n)
+            if self.waiting(s): self.say("Shot %d: a paid clip was still waiting for its critics, nothing is bought again"%n)
             else:
                 if done>=VIDEO_TRIES: raise Stop("shot %d did not pass in %d tries. Shots before it are kept; the next run continues here"%(n,VIDEO_TRIES))
                 done+=1; self.g.charge(s["seconds"]*USD["video_second"],"video shot %d try %d"%(n,done))
@@ -130,7 +133,7 @@ class Studio:
             self.g.charge(USD["clip_check"],"clip critics"); ok,rep,fx=critics.clip(wait,checks.frames(wait),refs,self.clip_plan(s),"Shot %d check"%n)
             open(self.path(n,"_critic.txt"),"w").write(rep)
             if ok is None: raise Stop("shot %d: fewer than 2 critics gave a complete answer. The clip is kept and waits for them"%n)
-            r.pop("waiting")
+            r.pop("waiting",None)
             if ok:
                 os.replace(wait,self.path(n,".mp4")); checks.last_frame(self.path(n,".mp4"),self.path(n,"_last.png")); self.mark(s,"clip",self.path(n,".mp4")); self.say("Shot %d video PASSED"%n); return
             os.replace(wait,self.path(n,"_rejected.mp4")); self.say("Shot %d video, try %d: critics said no: %s"%(n,done,fx))
@@ -186,7 +189,7 @@ def run(req,ledger=None):
         for s in S:
             x.g.shot(s["n"])
             if x.valid(s,"start") and x.valid(s,"end") and x.valid(s,"clip"): x.say("Shot %d already passed, kept"%s["n"]); continue
-            need=0 if only else s["seconds"]*USD["video_second"]+USD["clip_check"]
+            need=0 if only else USD["clip_check"]+(0 if x.waiting(s) else s["seconds"]*USD["video_second"])
             if not x.valid(s,"end"): need+=(1 if s["chain"] else 2)*(USD["image"]+USD["picture_check"])
             if need>x.g.room(): raise Stop("shot %d needs about %.2f USD to finish and only %.2f is left, so it was not started"%(s["n"],need,max(0,x.g.room())))
             refs=x.pictures(s)
