@@ -13,7 +13,11 @@ def err(t,m): print("::error title=%s::%s"%(t,str(m).replace("\n"," | ")[:1500])
 def post(url,body,headers,timeout=300):
     r=urllib.request.Request(url,data=json.dumps(body).encode(),headers=headers)
     try: return json.load(urllib.request.urlopen(r,timeout=timeout))
-    except urllib.error.HTTPError as e: err("API HTTP %s"%e.code,e.read().decode()[:700])
+    except urllib.error.HTTPError as e:
+        body_=e.read().decode()[:700]
+        if "openai.com" in url and ("spend_limit" in body_ or "insufficient_quota" in body_):
+            print("::warning title=OpenAI limit::ChatGPT skipped, Gemini and Manus keep checking"); return {}
+        err("API HTTP %s"%e.code,body_)
 def b64(p): return base64.b64encode(open(p,"rb").read()).decode()
 def charge(x,what):
     global spent
@@ -56,7 +60,7 @@ def critics(img,refs,what,emotion,staging):
         for o in d.get("output",[]):
             for c in o.get("content",[]) or []:
                 if c.get("type") in ("output_text","text"): t+=c.get("text","")
-        out.append(("ChatGPT",t or "chatgpt no text "+json.dumps(d)[:200]))
+        if d: out.append(("ChatGPT",t or "chatgpt no text "+json.dumps(d)[:200]))
     return out
 PLAN=""
 def passed(rs): return all("VERDICT: PASS" in t.upper().replace("**","") for _,t in rs)
