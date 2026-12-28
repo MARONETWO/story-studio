@@ -157,6 +157,8 @@ def main():
                 brief=council(n,ep,cast,ledger); json.dump(ledger,open(lp,"w"),indent=1)
             sp_="store/shot%d_start.png"%n; ep_="store/shot%d_end.png"%n; mp4="store/shot%d.mp4"%n; cf="store/shot%d_critic.txt"%n
             if not (os.path.exists(sp_) and os.path.exists(ep_)): keyframes(n,ep,cast,s,brief)
+            if os.environ.get("PICTURES_ONLY","no").lower()=="yes":
+                report.append("SHOT %d: PICTURES ONLY (no video made)\nspent so far %.2f USD\n"%(n,kf.spent)); continue
             ok=False; res=[]
             if os.path.exists(mp4):
                 if not os.path.exists("store/shot%d_last.png"%n): ms.last_frame(mp4,"store/shot%d_last.png"%n)
@@ -171,6 +173,8 @@ def main():
     except SystemExit:
         report.append("RUN STOPPED EARLY (ceiling or an API error). Spent %.2f USD."%kf.spent); ok_all=False
     open("store/REPORT.md","w").write("# Episode 1 run report\n\n"+"\n".join(report)+"\nTOTAL SPENT (upper estimate): %.2f USD\n"%kf.spent)
+    if os.environ.get("PICTURES_ONLY","no").lower()=="yes":
+        kf.note("PICTURES ONLY FINISHED","start and end pictures made for shots %d-%d; spent about %.2f USD"%(a,b,kf.spent)); return
     done=[x for x in range(a,b+1) if os.path.exists("store/shot%d.mp4"%x)]
     if len(done)>=2 or (len(done)==1 and a==b):
         import subprocess; subprocess.run([sys.executable,"scripts/join_episode.py"])

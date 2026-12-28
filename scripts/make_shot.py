@@ -18,9 +18,9 @@ def call(url,body=None,raw=False,timeout=900):
 def sound_order(s):
     kw=len((s.get("keeper") or "").split())
     if not kw: return "SOUND ORDER: soft ambience of the place under everything; characters speak only their written lines, in turn, never over each other."
-    ks=min(s["seconds"]-1.5,kw/2.5+0.7)
+    ks=min(s["seconds"]-1.5,kw/2.5+0.7+1.0)
     if '"' not in s["action"]: return "SOUND ORDER: only soft ambience (sea, wind); NO character speaks in this clip, the narrator speaks on a separate track."
-    return ("SOUND ORDER: for the first %.1f seconds only soft ambience (sea, wind) is heard and NO character speaks, because the narrator is speaking on a separate track; the characters stand still, listening, lips closed. "
+    return ("SOUND ORDER: for the first %.1f seconds only soft ambience (sea, wind) is heard and NO character speaks: the narrator speaks on a separate track and then there is a full second of silence; the characters stay facing what they look at, lips closed. "
             "Then, from %.1f seconds, the characters speak their lines in turn. Sound never starts suddenly: ambience is already there at second 0 and fades smoothly.")%(ks,ks)
 def move_text(s):
     if not s.get("cam_start"): return ""
@@ -81,8 +81,8 @@ def plan_text(ep,n):
     nb=("PREVIOUS SHOT %d ends framed as: %s. "%(n-1,S[n-2].get("cam_end","")) if n>1 else "This is the first shot. ")+("NEXT SHOT %d starts framed as: %s. "%(n+1,S[n].get("cam_start","")) if n<len(S) else "This is the last shot: it must show the story's cliffhanger. ")
     return (context_card()+"=== THE PLAN (read this first; judge only against it) ===\nSTORY OF THE EPISODE: "+story+"\n"+cast["common"]["world"]+"\n"
             "CAMERA MOVES ALL THE TIME (pauses only for a held moment of thought). POINT OF VIEW RULE: story action is shown from the CHARACTER'S point of view (what they see, think, imagine, feel); only while the Keeper speaks is the view his. Director style: Ridley Scott. THIS SHOT'S POV: "+s["pov"]+"\n"
-            "THIS SHOT %d (beat: %s, %d seconds): ACTION: %s | START framing: %s | END framing: %s | CAMERA MOVE: %s | LIGHT: %s | DISTANCE: %s | FACES: %s | NARRATOR SAYS: %s | SOUND: %s | SCRIPT: %s\n%s\n=== END OF PLAN ===\n")%(
-            n,s["beat"],s["seconds"],s["action"],s.get("cam_start",""),s.get("cam_end",""),s.get("cam_move",""),s.get("light_state",""),s.get("distance",""),s["faces"],s.get("keeper",""),s["sound"],script_text(s),nb)
+            "THIS SHOT %d (beat: %s, %d seconds): ACTION: %s | START framing: %s | END framing: %s | CAMERA MOVE: %s | LIGHT: %s | DISTANCE: %s | FACES: %s | NARRATOR SAYS: %s | SOUND: %s | SCRIPT: %s | CHANGES IN THIS SCRIPT VERSION (judge against the new plan, not the old clip): %s\n%s\n=== END OF PLAN ===\n")%(
+            n,s["beat"],s["seconds"],s["action"],s.get("cam_start",""),s.get("cam_end",""),s.get("cam_move",""),s.get("light_state",""),s.get("distance",""),s["faces"],s.get("keeper",""),s["sound"],script_text(s),s.get("changes_v2","none"),nb)
 HARD={1,3,4,5,6,7,9,11}
 def hard_ok(txt):
     """PASS unless a HARD item (first frame match, required action, believable bodies, identical faces, colour grade, no fire/floating, distances and light) is marked FAIL. Soft items are reported only."""
