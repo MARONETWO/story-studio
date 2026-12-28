@@ -26,7 +26,7 @@ def o(q):
             if c.get("type") in ("output_text","text"): t+=c.get("text","")
     return t or "(openai error) "+str(d)[:300]
 R=lambda p,n: open(p).read()[:n]
-ctx="FILMCRAFT:\n%s\n\nLAWS:\n%s\n\nSERIES:\n%s\n\nSCREENPLAY (Episode 1, 62 s vertical, 10 shots):\n%s\n"%(R("docs/FILMCRAFT.md",7000),R("docs/LAWS.md",9000),R("series/HARBOR_HOLLOW.md",3000),R("docs/SCRIPT_EP1.md",16000))
+ctx="FILMCRAFT:\n%s\n\nLAWS:\n%s\n\nSERIES:\n%s\n\nSCREENPLAY (Episode 1, 62 s vertical, 10 shots):\n%s\n"%(R("docs/FILMCRAFT.md",7000),R("docs/LAWS.md",9000),R("series/HARBOR_HOLLOW.md",3000),R("docs/SCRIPT_EP1.md",30000))
 ask=ctx+("\nYou are on the script council of a children's animated YouTube Shorts series. Review ONLY the SCRIPT (not the technology). Check: 1 hook in the first 3 s, 2 story clarity and emotional curve per beat, 3 dialogue (short, natural, funny, in character), 4 character-POV camera and constant movement, 5 lighting continuity, 6 sound layers and foley, 7 music cues, 8 cliffhanger and promise line, 9 anything impossible or risky for an AI video model in 4-10 s clips. "
  "Reply with: TOP PROBLEMS (max 8, each with shot number) and EXACT REPLACEMENT TEXT for each fix, then SCORE out of 10. Be strict, no praise.")
 a=g(ask); b=o(ask)
