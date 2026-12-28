@@ -14,7 +14,12 @@ def check():
     if not K: print("::error::MANUS_API_KEY missing"); return False
     s,d=call("GET","/task.list?limit=1"); print("::notice title=Manus key check::HTTP %s %s"%(s,str(d)[:500]))
     return s==200
+RAW="https://raw.githubusercontent.com/MARONETWO/story-studio/main/"
+BRIEF=("You are the CRITIC (sometimes the builder) in Story Studio, a solo founder's automated factory for story videos. FIRST read these public files completely, they hold the whole idea, rules, script and data: "
+ +" ".join(RAW+f for f in ("docs/MASTER_BRIEF.md","docs/FILMCRAFT.md","docs/LAWS.md","docs/SCRIPT_EP1.md","pipeline/cast.json","pipeline/episode1.json"))
+ +" . Judge only against those documents. Be strict, name exact shot numbers and give exact replacement text. Never ask for or show any key or password. End with VERDICT: PASS or FAIL.\n\nYOUR TASK:\n")
 def ask(prompt,title="critic",profile="standard",wait=900):
+    prompt=BRIEF+prompt
     s,d=call("POST","/task.create",{"message":{"content":prompt},"title":title,"agent_profile":profile,"share_visibility":"private"})
     if s!=200: return "(manus error %s) %s"%(s,d)
     tid=d["task_id"]; t0=time.time()

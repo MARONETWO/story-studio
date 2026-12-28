@@ -65,12 +65,19 @@ def frames(mp4,k=6):
         t=max(0.0,min(dur-0.1,dur*(i+0.5)/k)); f=tempfile.mktemp(suffix=".jpg")
         subprocess.run(["ffmpeg","-v","error","-y","-ss","%.2f"%t,"-i",mp4,"-frames:v","1","-vf","scale=360:-1",f],check=True); out.append(f)
     return out
+def context_card():
+    """Short briefing every agent (Gemini, ChatGPT, Manus, Claude, Codex) reads first: what this is, the goal, the rules, who does what."""
+    return ("=== BRIEFING CARD (same for every agent) ===\nWHAT: Story Studio, a solo founder's (Mohammed, India) automated factory for social-media story videos of every length (15 s to 30 min); main series The Last Light of Harbor Hollow: 30 daily 45-60 s vertical 9:16 YouTube episodes, premium Pixar-like 3D, kid cast (Safia, Rashad, Sana, Captain Barnaby, Mr Crispin Vane), narrator The Keeper. "
+      "GOAL: a professional enterprise that mass-produces videos as his livelihood; quality first, money is tight, nothing is wasted. "
+      "WHO: ChatGPT/Codex = head and builder; Gemini = video and pictures and critic; Manus = critic at every step and sometimes builder (research, story scraping); Claude = script council, GitHub pushes, reads results. Evidence decides disagreements. "
+      "RULES: script first (docs/FILMCRAFT.md); camera moves all the time; character point of view; Ridley Scott style; body moves as a whole; faces always show emotion; narrator speaks first then characters; locked outfits, geography (sea ahead, lighthouse left) and light; no fire; no spending without Mohammed's typed yes naming the amount; never put keys in the repo or chat. "
+      "FULL KNOWLEDGE (public repo, read it): https://github.com/MARONETWO/story-studio -> docs/MASTER_BRIEF.md, docs/FILMCRAFT.md, docs/LAWS.md, docs/SCRIPT_EP1.md, pipeline/cast.json, pipeline/episode1.json.\n=== END CARD ===\n")
 def plan_text(ep,n):
     """The full PLAN every critic reads BEFORE judging: story, geography, narrator view, this shot's sheet, neighbours."""
     cast=json.load(open("pipeline/cast.json")); S=ep["shots"]; s=S[n-1]
     story=" ".join("(%d) %s"%(x["n"],x["summary"]) for x in S)
     nb=("PREVIOUS SHOT %d ends framed as: %s. "%(n-1,S[n-2].get("cam_end","")) if n>1 else "This is the first shot. ")+("NEXT SHOT %d starts framed as: %s. "%(n+1,S[n].get("cam_start","")) if n<len(S) else "This is the last shot: it must show the story's cliffhanger. ")
-    return ("=== THE PLAN (read this first; judge only against it) ===\nSTORY OF THE EPISODE: "+story+"\n"+cast["common"]["world"]+"\n"
+    return (context_card()+"=== THE PLAN (read this first; judge only against it) ===\nSTORY OF THE EPISODE: "+story+"\n"+cast["common"]["world"]+"\n"
             "CAMERA MOVES ALL THE TIME (pauses only for a held moment of thought). POINT OF VIEW RULE: story action is shown from the CHARACTER'S point of view (what they see, think, imagine, feel); only while the Keeper speaks is the view his. Director style: Ridley Scott. THIS SHOT'S POV: "+s["pov"]+"\n"
             "THIS SHOT %d (beat: %s, %d seconds): ACTION: %s | START framing: %s | END framing: %s | CAMERA MOVE: %s | LIGHT: %s | DISTANCE: %s | FACES: %s | NARRATOR SAYS: %s | SOUND: %s | SCRIPT: %s\n%s\n=== END OF PLAN ===\n")%(
             n,s["beat"],s["seconds"],s["action"],s.get("cam_start",""),s.get("cam_end",""),s.get("cam_move",""),s.get("light_state",""),s.get("distance",""),s["faces"],s.get("keeper",""),s["sound"],script_text(s),nb)
