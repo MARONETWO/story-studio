@@ -1,0 +1,25 @@
+name: script-council
+# Pushing .github/council-request.txt (approved=0.10) runs the text-only script council. Costs a few cents; refuses below 0.10.
+on:
+  push:
+    paths: [".github/council-request.txt"]
+permissions:
+  contents: write
+jobs:
+  council:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run council
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          export APPROVED_USD=$(grep -E '^approved=' .github/council-request.txt | cut -d= -f2)
+          python3 scripts/script_council.py
+      - name: Publish result
+        run: |
+          git config user.name council && git config user.email c@x
+          git checkout --orphan script-council && git rm -rfq . && cp store_council/SCRIPT_COUNCIL.md . && git add SCRIPT_COUNCIL.md
+          git commit -qm "script council result" && git push -f origin script-council
