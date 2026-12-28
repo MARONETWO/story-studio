@@ -1,2 +1,2 @@
 approved=0.10
-round=6 review of v5
+round=7 final check of v6
