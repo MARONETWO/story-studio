@@ -106,7 +106,7 @@ Total 61 s. Music is mixed later; clips carry ambience and foley only.
 - Lighting: Cold moonlight streams through the empty frame in long pale shafts across the floor; deep shadows; the small silver button glints. Wind-blown dust sparkles in the shafts.
 - Ambience: an empty echoing room, wind through a gap, a faint far foghorn
 - Foley: a tiny clink as the button rolls, a small sniff from Sana
-- Music cue: almost silent: one cold high held note, then silence under the 'Ow'
+- Music cue: almost silent: one cold high held note, then silence under 'Not food.'
 - Transition out: the cold note carries into the last shot
 
 ## Shot 10 (8 s) - the mini-cliffhanger and promise
