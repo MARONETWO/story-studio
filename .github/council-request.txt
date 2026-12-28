@@ -1,2 +1,2 @@
 approved=0.10
-round=4 review of ChatGPT script v3 (fixed: reads v3 text)
+round=5 review of v4 with image-level checks

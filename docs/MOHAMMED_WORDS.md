@@ -28,3 +28,10 @@ Solo non-technical founder in India, only an Android phone. Wants a professional
 
 ## What went wrong before (never repeat)
 Critics judged without the plan; camera was still; children faced the camera; shots 4-5 turned to daylight; sound cut to silence; narrator was used as a viewpoint; money was spent before testing on real clips. Test everything FREE first.
+
+## Dec 28 15:24 (Mohammed, to ALL critics and ChatGPT)
+- Critics checking is important at SCRIPT level and at IMAGE level. Everything is solved at script stage.
+- The FIRST and LAST picture of every shot must show exactly what is happening in the story at that second (a 5 s or 8 s shot: the last picture is the story at second 5 or 8, not a generic pose). cam_start = story at t=0, cam_end = story at t=last second.
+- A clear gap (about 1 s) between the narrator's voice and any character speaking.
+- Every visual is from a CHARACTER's point of view; the camera travels, characters keep facing what they look at.
+- It must look natural, like real films. Apply RIDLEY SCOTT's method on every shot (a lived-in real world, practical light and haze, backlight and shafts of light through fog, long lenses, slow deliberate camera, silhouettes, motivated light sources, a human eyeline leading every frame). He said it was forgotten: name how each shot uses it.
