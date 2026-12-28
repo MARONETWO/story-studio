@@ -113,23 +113,27 @@ class Studio:
         return refs
     def video(self,s,refs):
         n=s["n"]; sp,ep=self.path(n,"_start.png"),self.path(n,"_end.png"); tmp=self.path(n,"_try.mp4"); fx=""
-        for t in range(1,VIDEO_TRIES+1):
-            self.g.charge(s["seconds"]*USD["video_second"],"video shot %d try %d"%(n,t))
-            body={"model":VIDEO,"store":False,"input":[{"type":"image","data":critics.b64(p),"mime_type":"image/png"} for p in (sp,ep)]+[{"type":"text","text":self.video_prompt(s)+(" CORRECT THIS FROM THE LAST TRY: "+fx if fx else "")}],
-                  "response_format":{"type":"video","aspect_ratio":"9:16","resolution":"720p","duration":"%ds"%s["seconds"]}}
-            d=api.call(api.G+"/interactions",body,api.gkey(),900)
-            v=next((c["data"] for x in d.get("steps",[]) for c in (x.get("content") or []) if c.get("type")=="video" and c.get("data")),None)
-            if not v: fx=""; self.say("Shot %d try %d: no video came back"%(n,t)); continue
-            open(tmp,"wb").write(base64.b64decode(v)); bad=checks.clip(tmp,sp,s["seconds"],self.ref if s["place"].startswith("end of the wooden pier") else {"bright":0.6,"warm":0.0})
-            if bad: fx="; ".join(bad); self.say("Shot %d video, try %d: free check said no: %s"%(n,t,fx)); os.replace(tmp,self.path(n,"_rejected.mp4")); continue
-            self.g.charge(USD["clip_check"],"clip critics"); ok,rep,fx=critics.clip(tmp,checks.frames(tmp),refs,self.clip_plan(s),"Shot %d check"%n)
+        wait=self.path(n,"_waiting.mp4"); r=self.st["shot%d"%n]; done=0
+        while True:
+            if r.get("waiting") and r["waiting"]==[fsha(wait),self.inputs(s,"clip")]: self.say("Shot %d: a paid clip was still waiting for its critics, nothing is bought again"%n)
+            else:
+                if done>=VIDEO_TRIES: raise Stop("shot %d did not pass in %d tries. Shots before it are kept; the next run continues here"%(n,VIDEO_TRIES))
+                done+=1; self.g.charge(s["seconds"]*USD["video_second"],"video shot %d try %d"%(n,done))
+                body={"model":VIDEO,"store":False,"input":[{"type":"image","data":critics.b64(p),"mime_type":"image/png"} for p in (sp,ep)]+[{"type":"text","text":self.video_prompt(s)+(" CORRECT THIS FROM THE LAST TRY: "+fx if fx else "")}],
+                      "response_format":{"type":"video","aspect_ratio":"9:16","resolution":"720p","duration":"%ds"%s["seconds"]}}
+                d=api.call(api.G+"/interactions",body,api.gkey(),900)
+                v=next((c["data"] for x in d.get("steps",[]) for c in (x.get("content") or []) if c.get("type")=="video" and c.get("data")),None)
+                if not v: fx=""; self.say("Shot %d try %d: no video came back"%(n,done)); continue
+                open(tmp,"wb").write(base64.b64decode(v)); bad=checks.clip(tmp,sp,s["seconds"],self.ref if s["place"].startswith("end of the wooden pier") else {"bright":0.6,"warm":0.0})
+                if bad: fx="; ".join(bad); self.say("Shot %d video, try %d: free check said no: %s"%(n,done,fx)); os.replace(tmp,self.path(n,"_rejected.mp4")); continue
+                os.replace(tmp,wait); r["waiting"]=[fsha(wait),self.inputs(s,"clip")]; self.save()
+            self.g.charge(USD["clip_check"],"clip critics"); ok,rep,fx=critics.clip(wait,checks.frames(wait),refs,self.clip_plan(s),"Shot %d check"%n)
             open(self.path(n,"_critic.txt"),"w").write(rep)
+            if ok is None: raise Stop("shot %d: fewer than 2 critics gave a complete answer. The clip is kept and waits for them"%n)
+            r.pop("waiting")
             if ok:
-                os.replace(tmp,self.path(n,".mp4")); checks.last_frame(self.path(n,".mp4"),self.path(n,"_last.png")); self.mark(s,"clip",self.path(n,".mp4")); self.say("Shot %d video PASSED on try %d"%(n,t)); return
-            os.replace(tmp,self.path(n,"_rejected.mp4"))
-            if ok is None: raise Stop("shot %d: fewer than 2 critics gave a complete answer. The clip is kept as shot%d_rejected.mp4"%(n,n))
-            self.say("Shot %d video, try %d: critics said no: %s"%(n,t,fx))
-        raise Stop("shot %d did not pass in %d tries. Shots before it are kept; the next run continues here"%(n,VIDEO_TRIES))
+                os.replace(wait,self.path(n,".mp4")); checks.last_frame(self.path(n,".mp4"),self.path(n,"_last.png")); self.mark(s,"clip",self.path(n,".mp4")); self.say("Shot %d video PASSED"%n); return
+            os.replace(wait,self.path(n,"_rejected.mp4")); self.say("Shot %d video, try %d: critics said no: %s"%(n,done,fx))
     def narrator(self):
         """The Keeper's voice is made and measured BEFORE any picture or video, because a line that is too long would spoil a finished clip."""
         for s in self.S:

@@ -135,6 +135,10 @@ class Safety(unittest.TestCase):
     def test_pictures_first_then_video_keeps_the_pictures(self):
         self.go(last=3,pictures_only="yes"); n=self.w.paid.count("image"); self.assertEqual(self.videos(),0)
         self.assertTrue(self.go("approve-2",last=3)); self.assertEqual(self.videos(),3); self.assertEqual(self.w.paid.count("image"),n)
+    def test_paid_clip_waits_for_critics_and_is_not_bought_again(self):
+        out=lambda q: "" if "ONE short clip" in q else GOOD
+        self.w.gem=self.w.man=out; self.assertFalse(self.go(last=1)); self.assertEqual(self.videos(),1); self.assertIn("waits for them",self.report())
+        self.w.gem=self.w.man=lambda q: GOOD; self.assertTrue(self.go(last=1)); self.assertEqual(self.videos(),1)
     def test_final_check_can_be_repeated_after_an_outage(self):
         dead=lambda q: "" if "whole children's episode" in q else GOOD
         self.w.gem=self.w.man=dead; self.go(); self.assertFalse(os.path.exists("store/episode1_final.ok.json")); v=self.videos()
