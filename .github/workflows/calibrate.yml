@@ -1,0 +1,26 @@
+name: calibrate-critics
+# Pushing .github/calibrate-request.txt (line: approved=0.40) calibrates both critics on known clips. Costs about 0.30-0.40 USD; refuses to run without approved>=0.40.
+on:
+  push:
+    paths: [".github/calibrate-request.txt"]
+permissions:
+  contents: read
+jobs:
+  cal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow
+      - name: Fetch known clips
+        run: |
+          git fetch origin calibration-clips:calibration-clips && git worktree add cal calibration-clips
+          git fetch origin ep1-clips:ep1-clips && cp <(git show ep1-clips:shot1.mp4) cal/run3_shot1.mp4 || true
+      - name: Calibrate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          export APPROVED_USD=$(grep -E '^approved=' .github/calibrate-request.txt | cut -d= -f2)
+          python3 scripts/calibrate.py
