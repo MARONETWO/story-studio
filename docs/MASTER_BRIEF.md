@@ -237,3 +237,6 @@ The script-first standard (docs/FILMCRAFT.md: shot sheets with beat, POV, second
 
 ## MANUS (Dec 28 12:55)
 Mohammed has a Manus subscription. Secret MANUS_API_KEY is in GitHub Secrets and tested (free key check passed). Manus is a critic at EVERY step (script, pictures, each clip, final) and sometimes a builder (long browsing, story scraping, research). Head (ChatGPT/Codex) decides who builds. Code: scripts/manus_critic.py (check(), ask()). Manus uses his subscription credits, not API money; still tell him before big Manus jobs. API: https://open.manus.ai/docs/v2 (x-manus-api-key header; POST /v2/task.create; GET /v2/task.detail, task.listMessages).
+
+## SCRIPT STANDARD AND MANUS WITH EYES (Dec 28 13:10)
+docs/SCRIPT_STANDARD.md lists the 10 things every shot sheet must carry (reactions between speaker and listeners, makeup, full continuity, natural sounds only). scripts/script_lint.py checks it free and runs in preflight. Manus can receive uploaded clips and pictures (scripts/manus_critic.py upload(), ask(files=[...])) so it watches and listens as a critic. Everything is shared with every agent through the briefing card and the public repo.

@@ -17,9 +17,23 @@ def check():
 RAW="https://raw.githubusercontent.com/MARONETWO/story-studio/main/"
 BRIEF=("You are the CRITIC (sometimes the builder) in Story Studio, a solo founder's automated factory for story videos. FIRST read these public files completely, they hold the whole idea, rules, script and data: "
  +" ".join(RAW+f for f in ("docs/MASTER_BRIEF.md","docs/FILMCRAFT.md","docs/LAWS.md","docs/SCRIPT_EP1.md","pipeline/cast.json","pipeline/episode1.json"))
- +" . Judge only against those documents. Be strict, name exact shot numbers and give exact replacement text. Never ask for or show any key or password. End with VERDICT: PASS or FAIL.\n\nYOUR TASK:\n")
-def ask(prompt,title="critic",profile="standard",wait=900):
+ +" . Judge only against those documents. If a video or picture file is attached, WATCH and LISTEN to it fully (faces, bodies, camera movement, light, colour, sounds) and judge it against the script fields: reactions, makeup, continuity, lighting, foley, camera beats. Be strict, name exact shot numbers and give exact replacement text. Never ask for or show any key or password. End with VERDICT: PASS or FAIL.\n\nYOUR TASK:\n")
+def upload(path):
+    """Upload a local mp4/png to Manus (kept 48 h). Returns file id or None."""
+    s,d=call("POST","/file.upload",{"filename":os.path.basename(path)})
+    if s!=200: print("::warning::manus upload init failed",s,d); return None
+    fid=d["file"]["id"]
+    r=urllib.request.Request(d["upload_url"],data=open(path,"rb").read(),method="PUT")
+    try: urllib.request.urlopen(r,timeout=300)
+    except Exception as e: print("::warning::manus upload failed",e); return None
+    for _ in range(10):
+        time.sleep(3); s,x=call("GET","/file.detail?file_id=%s"%fid)
+        if '"uploaded"' in json.dumps(x): return fid
+    return fid
+def ask(prompt,title="critic",profile="standard",wait=900,files=()):
     prompt=BRIEF+prompt
+    ids=[f for f in (upload(x) for x in files) if f]
+    if ids: prompt=[{"type":"text","text":prompt}]+[{"type":"file","file_id":i} for i in ids]
     s,d=call("POST","/task.create",{"message":{"content":prompt},"title":title,"agent_profile":profile,"share_visibility":"private"})
     if s!=200: return "(manus error %s) %s"%(s,d)
     tid=d["task_id"]; t0=time.time()

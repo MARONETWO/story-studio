@@ -33,7 +33,10 @@
    "ambience": "calm waves lapping the pier piles, a soft steady sea breeze, a distant gentle foghorn once, gulls far away",
    "foley": "boots shifting on wooden planks, the creak of old boards, nylon rustle of Safia's raincoat, a tiny rattle of Sana's silver lunchbox as she hugs it, the soft hum and sweep of the lighthouse beam",
    "music": "soft solo accordion, warm and barely there, a gentle waltz feeling of home; bar 1 only a single held note; swells slightly on 'Is it food?' then stays low",
-   "transition_out": "the music thins and the light begins to flicker as the cut to shot 2 comes"
+   "transition_out": "the music thins and the light begins to flicker as the cut to shot 2 comes",
+   "reactions": "Sana speaks 'Is it food?': Rashad listens, eyebrows lift, lips twitch toward a smile; Safia, apart, hears but keeps watching the sea, a small tender half-smile that fades to worry. Rashad speaks 'It's a lighthouse, Sana.': Sana's face stays hopeful and blank, head tilting; Safia glances back, amused, then away. Sana 'Then I'm hungry.': Rashad's amusement breaks into a soft exasperated laugh through his nose; Safia's worry returns first.",
+   "makeup": "All three clean, dry, rosy-cheeked from the sea air, hair neat, a faint salt mist on hair and raincoat shoulders; Sana a little sleepy-hungry; Safia's eyes slightly red-rimmed and bright.",
+   "continuity": "TIME: just after sunset, first light of blue hour. GRADE: warm beam and cool blue sky, brightness reference for the whole episode. SPEECH: Sana, Rashad, Sana in turn, never overlapping; narrator before them. CAMERA: starts ankle height, ends chest height on the three faces (shot 2 starts there)."
   },
   {
    "n": 2,
@@ -66,7 +69,10 @@
    "ambience": "waves keep lapping, wind rises a little, the low foghorn moans once and long",
    "foley": "a sharp electric buzz and two clicks as the lamp flickers, a soft heavy THUNK as it dies, three quick gasps, a creak of boards as they step back",
    "music": "the accordion stops mid-phrase; a low sustained cello note holds under the foghorn",
-   "transition_out": "the cello note continues into shot 3"
+   "transition_out": "the cello note continues into shot 3",
+   "reactions": "No dialogue. Rashad notices first: eyebrows up, mouth opens. Sana copies a beat later, wide-eyed, clutching her lunchbox tighter. Safia gasps last and hardest, hand to her mouth, eyes shining. Their fear builds person to person as the beam flickers.",
+   "makeup": "Same faces, now colour draining from cheeks in the cooler light; mist beads on hair slightly heavier.",
+   "continuity": "TIME: minutes later, dusk deepening to night, fog thickening. GRADE: drops from warm to cold blue-grey as the beam dies; brightness falls. STORY: the light goes out. CAMERA: starts where shot 1 ended, ends low angle looking up at the dark tower (shot 3 starts there)."
   },
   {
    "n": 3,
@@ -98,7 +104,10 @@
    "ambience": "waves lapping all the way through, lonely wind, one long deep foghorn at the start and another at the end",
    "foley": "sleeve rustle, wet boards squeak, a faint far shout 'Ahoy!'",
    "music": "sparse lonely cello, one note every two seconds, a faint rising hopeful note under 'a light he can see'",
-   "transition_out": "the cello holds as the camera rests on the far lantern"
+   "transition_out": "the cello holds as the camera rests on the far lantern",
+   "reactions": "Safia speaks 'He's lost in the fog!': Rashad listens, face turning from alarm to focus. Rashad answers 'Then we need a light he can see.': Safia watches his face, her trembling lip steadies, hope flickers in her eyes. Sana, partly out of frame, hugs her lunchbox and looks from one to the other.",
+   "makeup": "Faces paler in the cold light, damp mist on cheeks and eyelashes, Safia's eyes wet.",
+   "continuity": "TIME: night, same night, a few minutes after shot 2. GRADE: cold blue-grey, only warm point is the tiny far boat lantern. DIALOGUE: two lines in turn. STORY: the problem is stated. CAMERA: ends in a two-shot of Safia and Rashad (shot 4 starts from this framing)."
   },
   {
    "n": 4,
@@ -131,7 +140,10 @@
    "ambience": "waves, a far foghorn, steady wind",
    "foley": "elastic snap of the goggle strap, a small bright metallic clink and hinge squeak as the lunchbox opens",
    "music": "the cello gets a plucked playful pizzicato as the idea forms, small, curious, quiet",
-   "transition_out": "pizzicato continues"
+   "transition_out": "pizzicato continues",
+   "reactions": "Rashad speaks his idea: Safia watches him with growing hope; Sana frowns, thinking. Sana opens the lunchbox and asks 'Is it a mirror?': Rashad's face lights up, goggles reflecting the spark; Safia smiles for the first time. Rashad 'Sana. That's genius.': Sana beams, proud; Safia laughs softly.",
+   "makeup": "Rashad's goggles down over his eyes, smudge-free; Sana's cheeks flushed with pride; everyone damp with mist.",
+   "continuity": "TIME: same night. GRADE: cold blue-grey, the only bright spot is the silver lid. OUTFITS: unchanged. DIALOGUE: Rashad, Sana, Rashad in turn. STORY: the idea. CAMERA: begins on the shot 3 two-shot framing and ends on the shiny lid."
   },
   {
    "n": 5,
@@ -164,7 +176,10 @@
    "ambience": "waves, soft wind, the foghorn far off",
    "foley": "a soft click of the lantern switch, a metal bracket scrape, a gentle electric hum, a hinge adjustment of the lunchbox lid",
    "music": "a warm held string note rises from the cello; one quiet rising piano figure on 'Let's light it up'",
-   "transition_out": "the string note swells into shot 6"
+   "transition_out": "the string note swells into shot 6",
+   "reactions": "Safia says 'Let's light it up.': Sana's tongue peeks out in concentration, arms steady; Rashad holds his breath, fingers crossed at his chest. Safia's brave face lights warm from the lantern.",
+   "makeup": "Safia's jaw set, eyes shining in the lantern glow; Sana's brow furrowed.",
+   "continuity": "TIME: same night. GRADE: cold fog with ONE warm light (the lantern). PROPS: only the pier lantern and the lunchbox lid; no match, no flame, no extra mirrors. STORY: the plan starts. CAMERA: ends following the reflected beam out to sea (shot 6 starts there)."
   },
   {
    "n": 6,
@@ -197,7 +212,10 @@
    "ambience": "waves, soft wind, a gentle sigh from the children",
    "foley": "a rising glassy chime on the bounce, two soft answering clicks of light, a gentle sigh from the children",
    "music": "the full wonder moment: strings and a gentle harp glissando, a hopeful theme, medium level",
-   "transition_out": "the theme resolves warm into shot 7"
+   "transition_out": "the theme resolves warm into shot 7",
+   "reactions": "No dialogue. The beam crosses the fog; Sana gasps and bounces on her toes; Rashad's mouth falls open then grows into a grin; Safia's hand rises to her chest and tears of joy gather. When the boat lantern flashes twice they look at each other and laugh silently.",
+   "makeup": "Golden light on wet cheeks, wide shining eyes, hair lifted by wind.",
+   "continuity": "TIME: same night. GRADE: cold fog with one golden-white beam; lighthouse still dark. STORY: the signal works and the boat answers. SPEECH: narrator only. CAMERA: starts at the lid and ends on the three amazed faces."
   },
   {
    "n": 7,
@@ -231,7 +249,10 @@
    "ambience": "waves, relaxed wind, a warm friendly foghorn",
    "foley": "a wooden bump of the boat on the pier, a heavy boot on planks, a rope thrown and caught, a cap being patted, quick children's running footsteps on boards",
    "music": "a light jolly accordion fragment on the hat joke, then it drops to a tense low note as the children run",
-   "transition_out": "the tense low note carries into the stairs"
+   "transition_out": "the tense low note carries into the stairs",
+   "reactions": "Barnaby booms 'Lost? Never. I was only looking for my hat.': the children freeze, then Sana tilts her head. Sana says 'It's on your head.': Barnaby's bluster stalls; Rashad and Safia press lips together to hold in laughs. Barnaby finds it 'Found it!': all three burst into relieved giggles. Safia then says 'But the light is still out!': smiles drop; Barnaby's grin collapses to worry; all look up at the dark tower.",
+   "makeup": "Barnaby weathered, damp white beard, blue cap crooked, ruddy cheeks; children's faces relieved, flushed.",
+   "continuity": "TIME: same night, slightly later; fog thinner, soft moon glow. GRADE: still cold blue-grey, brightness a little above shot 6 but below shot 1. OUTFITS: Barnaby white beard, blue cap, navy coat. DIALOGUE: four lines in turn. STORY: relief then new question. CAMERA: ends running to the tower door (shot 8 starts there)."
   },
   {
    "n": 8,
@@ -264,7 +285,10 @@
    "ambience": "a hollow draught, echo of the stair well, sea far below",
    "foley": "fast echoing footsteps on iron stairs, heavy breathing, a hand sliding on the cold rail, the lunchbox rattling on every step",
    "music": "a quiet racing heartbeat pulse, low strings, no melody",
-   "transition_out": "the pulse stops the instant they reach the lamp room"
+   "transition_out": "the pulse stops the instant they reach the lamp room",
+   "reactions": "No dialogue. Sana leads, determined and out of breath, Rashad right behind with wide scared-excited eyes, Safia last, glancing back once with a tight worried face. Their fear and hope pass along the line.",
+   "makeup": "Faces flushed, hair messier from running, breath visible in the cold stair, slightly sweaty.",
+   "continuity": "TIME: same night, moments later. GRADE: dim cold stairwell with pale blue window stripes. STORY: the climb. CAMERA: ends at the top step (shot 9 starts there)."
   },
   {
    "n": 9,
@@ -297,7 +321,10 @@
    "ambience": "an empty echoing room, wind through a gap, a faint far foghorn",
    "foley": "a tiny clink as the button rolls, a small sniff from Sana",
    "music": "almost silent: one cold high held note, then silence under 'Not food.'",
-   "transition_out": "the cold note carries into the last shot"
+   "transition_out": "the cold note carries into the last shot",
+   "reactions": "No dialogue until Sana's 'Not food.': Safia and Rashad stare at the empty frame, stunned, lips parted. Sana lifts the button and sniffs it; Rashad glances at her, a stunned half-laugh dies; Safia's jaw tightens.",
+   "makeup": "Faces flushed and a bit dusty from the stairs, hair mussed, cold moonlight on skin.",
+   "continuity": "TIME: same night. GRADE: cold silver moonlight, brightness below shot 1. PROPS: lens gone, small silver button engraved with V. STORY: the theft is discovered. CAMERA: starts at the doorway, ends on Sana holding the button (shot 10 starts there)."
   },
   {
    "n": 10,
@@ -330,8 +357,12 @@
    "ambience": "wind, a faint car engine far below, a low hollow hum, the sea",
    "foley": "the button being turned in fingers, a car door far below, tyres on gravel fading",
    "music": "a mysterious sustained low string chord and one soft piano note on 'V.', then it resolves unfinished to make people return; the Keeper's last line over silence",
-   "transition_out": "ends on an unresolved note for the cliffhanger"
+   "transition_out": "ends on an unresolved note for the cliffhanger",
+   "reactions": "The Keeper speaks first. Safia reads the V on the button, fear turning to resolve. Rashad's face hardens from worry to determination; Sana, for once not joking, takes Safia's sleeve. Safia whispers 'V.': Rashad and Sana look at her and nod.",
+   "makeup": "Moonlit tired faces, dust on cheeks, Safia's eyes narrowed and bright.",
+   "continuity": "TIME: same night, late. GRADE: cold silver, two small warm headlights far below. SPEECH: narrator first, then Safia's single word. STORY: cliffhanger and promise line. CAMERA: ends pushing in on Safia."
   }
  ],
- "council_round": "Round 1 (Dec 28): Gemini 6.5/10 and ChatGPT FAIL; merged fixes applied by Claude; round 2 pending Mohammed's go."
+ "council_round": "Round 1 (Dec 28): Gemini 6.5/10 and ChatGPT FAIL; merged fixes applied by Claude; round 2 pending Mohammed's go.",
+ "natural_sound_rule": "ONLY natural sounds exist in a clip: the place's ambience, the sound of every visible movement (boots, boards, fabric, hinges, breath, water, wind), and the voices. No invented or extra sounds, no stingers, no music in the clip."
 }

@@ -99,6 +99,8 @@ def preflight():
     except ImportError: bad.append("missing python package pillow")
     for t in ("ffmpeg","ffprobe"):
         if not shutil.which(t): bad.append("missing tool "+t)
+    import script_lint
+    bad+=script_lint.lint()
     ep=json.load(open("pipeline/episode1.json")); cast=json.load(open("pipeline/cast.json"))
     for sh in ep["shots"]:
         try:

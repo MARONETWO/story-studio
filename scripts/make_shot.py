@@ -32,7 +32,9 @@ def script_text(s):
     """The SCRIPT LAYER: beat-by-beat camera, lighting, ambience, foley (music is mixed later, never in the clip)."""
     if not s.get("lighting"): return ""
     return ("SCRIPT - CAMERA BEATS (second by second, the camera never rests): %s LIGHTING: %s AMBIENCE: %s FOLEY (every action makes its real sound): %s "
-            "NO MUSIC in this clip (the music cue is added later: %s).")%(s.get("camera_beats",""),s["lighting"],s["ambience"],s["foley"],s.get("music",""))
+            "NO MUSIC in this clip (the music cue is added later: %s). "
+            "EMOTIONAL INTERPLAY (how each person reacts while another speaks and after): %s MAKEUP AND LOOK (identical in every shot unless stated): %s CONTINUITY (time of day, colour grade, brightness, speech, story, camera link): %s "
+            "NATURAL SOUNDS ONLY: the place's ambience, the sound of every visible movement (boots, boards, fabric, hinges, breath, water, wind) and the voices; no extra, invented or unexplained sounds.")%(s.get("camera_beats",""),s["lighting"],s["ambience"],s["foley"],s.get("music",""),s.get("reactions",""),s.get("makeup",""),s.get("continuity",""))
 def build_prompt(ep,cast,n):
     s=ep["shots"][n-1]; c=cast["common"]
     chars=" ".join(cast["cast"][k]+"." for k in s["characters"])
