@@ -24,7 +24,7 @@ def sound_order(s):
             "Then, from %.1f seconds, the characters speak their lines in turn. Sound never starts suddenly: ambience is already there at second 0 and fades smoothly.")%(ks,ks)
 def move_text(s):
     if not s.get("cam_start"): return ""
-    return ("CAMERA MOVES (this is essential, the camera must visibly travel the whole shot): it starts framed as: %s. It ends framed as: %s. The move: %s. Waves, fog and background keep moving. DISTANCE: %s LIGHTHOUSE: %s "
+    return ("CAMERA MOVES (this is essential, the camera must visibly travel the whole shot): it starts framed as: %s. It ends framed as: %s. The move: %s. The camera keeps moving all the time and pauses only for a short held moment of thought or emotion. Waves, fog and background keep moving. DISTANCE: %s LIGHTHOUSE: %s "
       "POINT OF VIEW: %s. The picture follows that person's imagination and feelings; what the narrator says: %s. DIRECTOR STYLE: Ridley Scott (epic atmospheric wide frames, backlit fog, shafts of cold light, deep layered depth, slow confident camera). "
       "FACE LAW: every face shows a strong clear emotion in EVERY frame, also while silent and after a line ends; the feeling stays on the face (fear, joy, worry, hope, sweat, a trembling lip, a smile); no face is ever neutral.")%(
       s["cam_start"],s["cam_end"],s["cam_move"],s.get("distance") or "keep every distance true to the story.",s.get("light_state",""),s["pov"],s.get("keeper") or s["summary"])
@@ -66,7 +66,7 @@ def plan_text(ep,n):
     story=" ".join("(%d) %s"%(x["n"],x["summary"]) for x in S)
     nb=("PREVIOUS SHOT %d ends framed as: %s. "%(n-1,S[n-2].get("cam_end","")) if n>1 else "This is the first shot. ")+("NEXT SHOT %d starts framed as: %s. "%(n+1,S[n].get("cam_start","")) if n<len(S) else "This is the last shot: it must show the story's cliffhanger. ")
     return ("=== THE PLAN (read this first; judge only against it) ===\nSTORY OF THE EPISODE: "+story+"\n"+cast["common"]["world"]+"\n"
-            "POINT OF VIEW RULE: story action is shown from the CHARACTER'S point of view (what they see, think, imagine, feel); only while the Keeper speaks is the view his. Director style: Ridley Scott. THIS SHOT'S POV: "+s["pov"]+"\n"
+            "CAMERA MOVES ALL THE TIME (pauses only for a held moment of thought). POINT OF VIEW RULE: story action is shown from the CHARACTER'S point of view (what they see, think, imagine, feel); only while the Keeper speaks is the view his. Director style: Ridley Scott. THIS SHOT'S POV: "+s["pov"]+"\n"
             "THIS SHOT %d (beat: %s, %d seconds): ACTION: %s | START framing: %s | END framing: %s | CAMERA MOVE: %s | LIGHT: %s | DISTANCE: %s | FACES: %s | NARRATOR SAYS: %s | SOUND: %s\n%s\n=== END OF PLAN ===\n")%(
             n,s["beat"],s["seconds"],s["action"],s.get("cam_start",""),s.get("cam_end",""),s.get("cam_move",""),s.get("light_state",""),s.get("distance",""),s["faces"],s.get("keeper",""),s["sound"],nb)
 HARD={1,3,4,5,6,7,9,11}
