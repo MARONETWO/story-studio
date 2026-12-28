@@ -233,3 +233,7 @@ Script is the most important thing. Read docs/FILMCRAFT.md (film, Shorts, sound,
 
 ## APPLIES TO EVERYTHING (Dec 28 10:33)
 The script-first standard (docs/FILMCRAFT.md: shot sheets with beat, POV, second-by-second camera, lighting, ambience, foley, music cue, faces, dialogue, transition) applies to EVERY script and video in EVERY project and length: Harbor Hollow, Little Grown Ups, The Quiet Reef, Human Mind Avatar Videos, Instagram ads, video-to-app, 15 s to 30 min. No script goes to a paid step without it.
+
+
+## MANUS (Dec 28 12:55)
+Mohammed has a Manus subscription. Secret MANUS_API_KEY is in GitHub Secrets and tested (free key check passed). Manus is a critic at EVERY step (script, pictures, each clip, final) and sometimes a builder (long browsing, story scraping, research). Head (ChatGPT/Codex) decides who builds. Code: scripts/manus_critic.py (check(), ask()). Manus uses his subscription credits, not API money; still tell him before big Manus jobs. API: https://open.manus.ai/docs/v2 (x-manus-api-key header; POST /v2/task.create; GET /v2/task.detail, task.listMessages).
