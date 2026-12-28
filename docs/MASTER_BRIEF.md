@@ -229,3 +229,7 @@ Every shot sheet has cam_start, cam_end and cam_move; critics check that the cam
 
 ## SCRIPT-FIRST LAW (Dec 28 10:27)
 Script is the most important thing. Read docs/FILMCRAFT.md (film, Shorts, sound, camera knowledge) and docs/SCRIPT_EP1.md (full screenplay: camera beats, lighting, ambience, foley, music per shot) BEFORE anything. Solve every problem in the script; the three-way council (Claude, Gemini, ChatGPT) approves the script before any paid run.
+
+
+## APPLIES TO EVERYTHING (Dec 28 10:33)
+The script-first standard (docs/FILMCRAFT.md: shot sheets with beat, POV, second-by-second camera, lighting, ambience, foley, music cue, faces, dialogue, transition) applies to EVERY script and video in EVERY project and length: Harbor Hollow, Little Grown Ups, The Quiet Reef, Human Mind Avatar Videos, Instagram ads, video-to-app, 15 s to 30 min. No script goes to a paid step without it.
