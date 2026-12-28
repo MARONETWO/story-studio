@@ -1,4 +1,4 @@
-# SCRIPT EP1 v5 (ChatGPT round 5). Total 60 s
+# SCRIPT EP1 v6 (ChatGPT round 6 final lock). Total 60 s
 
 ## SHOT 1 (10 s)
 POV: Sana's fascination with the brilliant reflection on her lunchbox. Her hungry excitement gives way to curiosity about the light sweeping the sea.
