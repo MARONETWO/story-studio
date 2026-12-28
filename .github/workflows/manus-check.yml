@@ -1,0 +1,17 @@
+name: manus-check
+# Pushing .github/manus-check.txt runs a FREE read-only test of the Manus API key. Spends nothing.
+on:
+  push:
+    paths: [".github/manus-check.txt"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Manus key check
+        env:
+          MANUS_API_KEY: ${{ secrets.MANUS_API_KEY }}
+        run: python3 scripts/manus_critic.py
