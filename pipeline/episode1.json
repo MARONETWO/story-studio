@@ -8,7 +8,7 @@
    "chain": false,
    "pov": "the Keeper's eye: the narrator's own view, a gentle unseen observer a few steps behind the children (inside the lighthouse he follows them up); we see what he sees. quiet observer a few steps behind the children, seeing what they see",
    "shot_size": "medium-wide, whole bodies visible, children fill about 45 percent of the frame height",
-   "camera": "slow smooth tilt-up and dolly-in: the camera rises from the boots, past the lunchbox, up to the three faces",
+   "camera": "slow smooth rise and dolly-in: the camera lifts from ankle height up and around to chest height, closing from the full bodies to the three faces",
    "emotion": "calm evening with a gentle tease of fun",
    "place": "wooden pier at blue-hour dusk, the red-and-white lighthouse on the left with its beam sweeping slowly through light mist, calm sea ahead",
    "characters": [
@@ -23,9 +23,9 @@
    "keeper": "In the town of Harbor Hollow, one light kept every boat safe.",
    "beat": "ordinary life and hook",
    "mood_track": "emotion: calm with a gentle tease; light and palette: blue-hour dusk, soft cool light, gentle blue-grey and warm lantern accents; music: soft solo accordion, barely there (mix later); location: wooden pier at blue-hour dusk, the red-and-white lighthouse on the left with its",
-   "cam_start": "very low angle on the wet pier planks: the three children's boots and the corner of Sana's silver lunchbox in the foreground, the tall red-and-white lighthouse far ahead with its bright beam sweeping over tiny boats far out at sea",
+   "cam_start": "low-angle full-body wide shot with the camera at ankle height: all three children are COMPLETELY in frame from boots to heads, standing at the pier's end facing the sea, the tall red-and-white lighthouse far ahead with its bright beam sweeping over tiny boats far out at sea",
    "cam_end": "chest-height medium three-shot of Sana, Rashad and Safia, faces about 45 percent of the frame height, the lit lighthouse behind them",
-   "cam_move": "slow smooth tilt-up and dolly-in: the camera rises from the boots, past the lunchbox, up to the three faces",
+   "cam_move": "slow smooth rise and dolly-in: the camera lifts from ankle height up and around to chest height, closing from the full bodies to the three faces",
    "light_state": "The lighthouse is LIT: bright beam sweeping over the sea.",
    "distance": ""
   },

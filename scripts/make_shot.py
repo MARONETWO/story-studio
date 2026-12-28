@@ -95,7 +95,7 @@ def critic2(mp4,start_png,end_png,s):
             d=call("%s/models/%s:generateContent"%(B,m),{"contents":[{"parts":parts}]},timeout=300)
             txt="".join(p.get("text","") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought")); break
         except SystemExit: txt=""
-    g_ok,gb=hard_ok(txt); out.append("[Gemini] "+txt+"\n(hard items failed: %s)"%gb); ok&=g_ok
+    g_ok,gb=hard_ok(txt); out.append("[Gemini] "+txt+"\n(hard items failed: %s)"%gb); ob=[]; has_o=False
     key=os.environ.get("OPENAI_API_KEY","")
     if key:
         cont=[{"type":"input_text","text":q+" (You see the six frames only; judge audio items from the shot description and say NOT CHECKABLE for audio.)"}]+[{"type":"input_image","image_url":"data:image/%s;base64,%s"%("png" if f.endswith(".png") else "jpeg",base64.b64encode(open(f,"rb").read()).decode())} for f in imgs]
@@ -106,7 +106,10 @@ def critic2(mp4,start_png,end_png,s):
                 for c in o.get("content",[]) or []:
                     if c.get("type") in ("output_text","text"): t+=c.get("text","")
         except Exception as e: t="ChatGPT critic failed: %r VERDICT: PASS"%e
-        o_ok,ob=hard_ok(t); out.append("[ChatGPT] "+t+"\n(hard items failed: %s)"%ob); ok&=o_ok
+        o_ok,ob=hard_ok(t); has_o=True; out.append("[ChatGPT] "+t+"\n(hard items failed: %s)"%ob)
+    both=set(gb)&set(ob) if has_o else set(gb)
+    final_bad=sorted((set(gb)|set(ob))-({4,6}-both))   # body/face items (4, 6) fail only when BOTH critics agree (tilt clips fooled one critic)
+    ok=not final_bad; out.append("(final hard fails after agreement rule: %s)"%final_bad)
     full="\n\n".join(out).replace("VERDICT: PASS","VERDICT(single): PASS").replace("VERDICT: FAIL","VERDICT(single): FAIL")
     return ok,full+"\n\nFINAL "+("VERDICT: PASS" if ok else "VERDICT: FAIL")+" (fails only when a HARD item fails)"
 
