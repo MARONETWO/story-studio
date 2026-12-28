@@ -148,7 +148,7 @@ def main():
         for f in ("store/shot%d.mp4"%x,"store/shot%d_critic.txt"%x,"store/shot%d_last.png"%x):
             if os.path.exists(f): os.remove(f)
         kf.note("Redo video","shot %d clip cleared, pictures kept, video will be remade"%x)
-    report=[]; carry=""; ok_all=True
+    report=[]; carry=""; ok_all=True; fails_in_row=0; SHOT_CAP=float(os.environ.get('SHOT_CAP','1.40'))
     try:
         for n in range(a,b+1):
             s=ep["shots"][n-1]
@@ -167,9 +167,15 @@ def main():
                 t=open(cf).read(); ok="VERDICT: PASS" in t.upper().replace("**","")
                 res=["existing clip kept, critic: "+t[-500:]]
                 kf.note("Shot %d existing clip"%n,t[-700:])
+            sp0=kf.spent
             if not ok: ok,res=video(n,ep,cast,s,brief,carry)
             if "EMOTION_CARRY" in brief: carry=brief.split("EMOTION_CARRY")[-1].split("MUSIC_MOOD")[0].strip(": \n")[:300]
             report.append("SHOT %d: %s\n%s\nspent so far %.2f USD\n"%(n,"PASSED" if ok else "NOT PASSED (best try kept)","\n".join(res),kf.spent)); ok_all&=ok
+            fails_in_row=0 if ok else fails_in_row+1
+            if fails_in_row>=2 and os.environ.get("PICTURES_ONLY","no").lower()!="yes":
+                report.append("CIRCUIT BREAKER: 2 shots in a row did not pass. Run stopped on purpose so no more money is spent on the same flaw. Spent %.2f USD."%kf.spent); kf.note("Circuit breaker","2 shots in a row failed, stopped at shot %d, spent %.2f"%(n,kf.spent)); ok_all=False; break
+            if kf.spent-sp0>SHOT_CAP:
+                report.append("SHOT CAP: shot %d cost %.2f USD, above the per-shot cap %.2f. Run stopped on purpose."%(n,kf.spent-sp0,SHOT_CAP)); kf.note("Shot cap","shot %d cost too much, stopped"%n); ok_all=False; break
     except SystemExit:
         report.append("RUN STOPPED EARLY (ceiling or an API error). Spent %.2f USD."%kf.spent); ok_all=False
     open("store/REPORT.md","w").write("# Episode 1 run report\n\n"+"\n".join(report)+"\nTOTAL SPENT (upper estimate): %.2f USD\n"%kf.spent)
