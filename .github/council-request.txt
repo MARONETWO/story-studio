@@ -1,2 +1,2 @@
 approved=0.10
-round=5 review of v4 with image-level checks
+round=6 review of v5
