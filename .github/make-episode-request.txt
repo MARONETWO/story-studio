@@ -5,3 +5,4 @@ dry_run=no
 pictures_only=no
 first=1
 last=13
+# roll-call diagnostics

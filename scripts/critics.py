@@ -72,8 +72,11 @@ def clip(mp4,frames,refs,plan,title):
 def roll_call():
     """Names of critics that really work now. Costs a fraction of a cent."""
     up=[]
-    if "OK" in _g(EYES,[{"text":"Reply with the single word OK"}]).upper()[:20]: up.append("Gemini")
-    if "OK" in _o([{"type":"input_text","text":"Reply with the single word OK"}]).upper()[:20]: up.append("ChatGPT")
+    g=_g(EYES,[{"text":"Reply with the single word OK"}]); o=_o([{"type":"input_text","text":"Reply with the single word OK"}])
+    if "OK" in g.upper()[:20]: up.append("Gemini")
+    if "OK" in o.upper()[:20]: up.append("ChatGPT")
+    try: api.note("Roll call","Gemini said: %r | ChatGPT said: %r"%(g[:160],o[:160]))
+    except Exception: pass
     if os.environ.get("MANUS_API_KEY"):
         try:
             import manus_critic
