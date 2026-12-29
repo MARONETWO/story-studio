@@ -1,0 +1,32 @@
+[Gemini] FAIL on [2, 3, 4]
+1. PASS - Character features, hair, and attire remain consistent with the references.
+2. FAIL - The lighthouse beam remains static; no pancake-shaped patch of light sweeps across the lunchbox.
+3. FAIL - Sana's left fingers heavily melt and merge into the side of the metal lunchbox.
+4. FAIL - The lunchbox is held up rather than sitting flat on the rail, and the post fixture is a bell instead of the requested lamp hood.
+5. PASS - Sana clearly speaks the exact requested line.
+6. PASS - One continuous shot, accurate blue-grey dusk lighting, and no text.
+7. FAIL - The camera slowly pushes forward instead of arcing from behind Sana's right shoulder to her side.
+8. PASS - Sana's face effectively conveys wide-eyed, hungry hope.
+9. PASS - Ambient water and seagull sounds fit the seaside setting.
+
+FIX: Animate the lighthouse beam sweeping across the lunchbox, resolve the finger distortion on Sana's left hand, and place the lunchbox resting flat on the rail.
+
+[ChatGPT] ABSENT (no complete answer): error HTTP 429 {
+  "error": {
+    "code": "api_key_spend_limit_exceeded",
+    "message": "Your API key has reached its configured spend limit. Update your limit at https://platform.openai.com/goto/api
+
+[Manus] FAIL on [2, 3, 4]
+1. PASS - The three children retain their recognizable hair, faces, clothing, and colors throughout.
+2. FAIL - Sana’s eyes brighten, but no distinct round patch of light visibly slides across the lunchbox lid.
+3. FAIL - There is brief double-image ghosting during the camera move.
+4. FAIL - The pier fixture is a brass bell, not the specified downward-facing lamp hood.
+5. PASS - Sana clearly says “Is it food?” No other speech or music is audible.
+6. PASS - The clip stays in cold blue-grey dusk with no visible cut, fire, or text.
+7. FAIL - The camera makes a broad arc, but Sana looks toward frame left at the end instead of frame right.
+8. PASS - Sana’s widening eyes and smile convey playful wonder and hopeful curiosity.
+9. PASS - The foghorn, ocean ambience, and light taps fit the seaside setting.
+
+FIX: Replace the bell with the specified lamp and show the round light patch sliding across the lunchbox; have Sana look frame right at the end.
+
+RESULT: FAIL

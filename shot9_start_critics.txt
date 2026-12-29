@@ -1,0 +1,16 @@
+[Gemini] FAIL on [2, 3]
+1. PASS - All four characters appear correctly dressed and match their reference sheets.
+2. FAIL - Captain Barnaby faces inward toward the children instead of away toward the harbor.
+3. FAIL - The lighthouse lacks the specified red and white stripes, though other props match well.
+4. PASS - Character postures are natural and eyelines remain focused within the scene.
+5. PASS - The image shows the intended cold blue dusk palette with no overlay text.
+6. (advice) PASS - Character expressions reasonably capture the intended dry and mild tones.
+
+FIX: Turn Captain Barnaby so he faces out toward the harbor, and add red and white stripes to the lighthouse.
+
+[ChatGPT] ABSENT (no complete answer): error HTTP 429 {
+  "error": {
+    "code": "api_key_spend_limit_exceeded",
+    "message": "Your API key has reached its configured spend limit. Update your limit at https://platform.openai.com/goto/api
+
+RESULT: FAIL

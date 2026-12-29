@@ -1,0 +1,24 @@
+[Gemini] 1 PASS: First frame aligns with the provided START picture.
+2 PASS: Last frame approximates the intended END picture framing.
+3 FAIL: Characters do not perform their required actions (tightening strap, pressing lunchbox to chest, flinching).
+4 PASS: Bodies and physical geometry remain stable and believable.
+5 FAIL: Characters turn their heads towards the lighthouse during the shot, violating the instruction to watch "without turning".
+6 PASS: Character models and clothing remain consistent throughout.
+7 PASS: Lighting correctly dims and matches the cold dusk setting.
+8 FAIL: Faces remain mostly neutral, missing the required expressions of fear and disbelief.
+9 PASS: No unauthorized elements like fire or floating objects appear.
+10 PASS: Camera executes a continuous push-in as specified.
+11 PASS: The lighthouse goes dark at the correct moment and background distances remain true.
+12 FAIL: Clear emotions are not displayed on the faces throughout the frames.
+
+VERDICT(single): FAIL
+FIX: Ensure all characters maintain fixed eyelines on the lighthouse from the very beginning without turning their heads, animate the specific required physical actions (tightening strap, pressing lunchbox, flinching), and apply the detailed emotional expressions.
+(hard items failed: [3, 5])
+
+[ChatGPT] ChatGPT critic failed: <HTTPError 429: 'Too Many Requests'> VERDICT(single): PASS
+(hard items failed: [])
+
+(final hard fails after agreement rule: [3, 5])
+
+FINAL VERDICT: FAIL (fails only when a HARD item fails)
+MANUS: 1. **Beam timing misses shot 2.** At 0.0 and 0.5 s the beam still looks strong and continuous; at 1.0 s it is still bright, and the tower appears fully dark only around 2.0 s. The planned interruption at 0.5 s, weak return at 1.0 s, and full extinction at 1.5 s are not clearly shown.\n\n   **Replace the beam timing text with:**  \n   > \u201c0.0\u20130.5 s: the full ivory beam sweeps. At exactly 0.5 s it stutters and sharply dims. At 1.0 s it returns once, visibly weak. At 1.5 s it cuts out completely; the lantern room and tower remain dark through the end, with no residual glow or sparks.\u201d\n\n2. **The revised camera move and Rashad\u2019s reaction are not delivered.** The clip makes a steady push over Rashad\u2019s shoulder, but does not move around to show the children\u2019s faces before returning behind them, as the plan\u2019s version-change note requires. Rashad\u2019s face remains hidden, so his disbelief and tightening jaw cannot be seen. The shot sheet\u2019s listed camera beats specify only a push, which conflicts with that revision note.\n\n   **Replace `CAMERA_BEATS` with:**  \n   > \u201c0\u20130.5 s: begin a restrained push over Rashad\u2019s right shoulder. 0.5\

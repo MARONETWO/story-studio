@@ -1,0 +1,12 @@
+[Gemini try 1] 1. **PASS** – Character models, hair, and outfits match the references accurately.
+2. **PASS** – Expressions convey appropriate concern and suspense.
+3. **PASS** – Staging adheres to the script, facing forward into the doorway rather than toward the camera.
+4. **PASS** – Character scales and architectural proportions are consistent.
+5. **PASS** – Illumination comes logically from the window opening without visual artifacts.
+6. **PASS** – Cool, muted palette effectively supports the tense mood.
+7. **PASS** – No extraneous elements, text, or collage effects.
+8. **PASS** – Lighting and atmosphere align with the cold dusk setting.
+
+**VERDICT: PASS**
+
+**FIX:** None required; maintain this continuity of character placement and lighting into shot 9.

@@ -1,0 +1,16 @@
+[Gemini] PASS
+1. PASS - Characters, clothing, and hair accurately match reference sheets and positions.
+2. PASS - Camera angle captures the trio from behind-right facing right, with the darkened lighthouse properly framed.
+3. PASS - Pier bell-post and lunchbox match references, with both lamps correctly unlit.
+4. PASS - Poses are natural and all characters look out toward the sea rather than at the camera.
+5. PASS - Color grading reflects the cold dusk atmosphere without text or fire.
+6. PASS - Facial expressions adequately convey dread, alarm, and disbelief.
+
+FIX: None needed; scene closely matches the continuity plan.
+
+[ChatGPT] ABSENT (no complete answer): error HTTP 429 {
+  "error": {
+    "code": "api_key_spend_limit_exceeded",
+    "message": "Your API key has reached its configured spend limit. Update your limit at https://platform.openai.com/goto/api
+
+RESULT: PASS
