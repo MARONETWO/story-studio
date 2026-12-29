@@ -1,0 +1,25 @@
+[Gemini try 1] 1 PASS - Characters match the references accurately in costume, hair, proportions, and props.
+2 PASS - Expressions convey shock, mystery, and focused curiosity.
+3 FAIL - Sana is not pointing; the plan requires Sana to indicate the glint with one steady pointing gesture while holding the lunchbox beneath her left arm. Additionally, the camera angle is looking directly at the children rather than a low oblique medium close-up across the raised rim where only the button's silver bevel/crescent is visible.
+4 PASS - Scale and proportions between characters and the environment are well balanced.
+5 PASS - Natural cold ambient light from the glass windows, dark lamp room, no fire or floating artifacts.
+6 PASS - The overcast, mysterious atmosphere supports the narrative beat.
+7 PASS - Clean rendering with no extra characters, collage, or text.
+8 PASS - Cold blue-grey dusk lighting matches previous shots and continuity requirements.
+
+VERDICT: FAIL
+
+FIX: Have Sana point firmly toward the ledge with one arm while tucking the lunchbox under her left arm, and pull Safia's reaching hand back so only her mustard coat cuff hovers clear above the ledge. Lower the camera angle across the raised brass rim so only the silver bevel edge of the button is visible rather than its full top face.
+
+[Gemini try 2] 1 PASS - Sana, Safia, and Rashad match their reference sheets in hair, features, and outfits.
+2 PASS - Rashad's mouth parts in disbelief, Safia looks startled, and Sana maintains a deadpan expression while pointing.
+3 FAIL - The framing does not match the locked end-framing specifications (which requires a low oblique medium close-up across the raised brass rim where only the button's silver crescent shows and Safia's mustard cuff hovers clear), and the children have walked inside to surround a counter from opposite sides instead of remaining at the doorway threshold.
+4 PASS - Body and facial proportions are consistent with the environment and each other.
+5 PASS - Natural cold ambient light from the seaward windows, lighthouse lamp is dark, no floating objects or forbidden elements.
+6 PASS - The cold, quiet mystery and suspenseful mood are well conveyed.
+7 PASS - Clean render with no text, extra characters, or collage artifacts.
+8 PASS - Cold blue-grey dusk palette matches continuity.
+
+VERDICT: FAIL
+
+FIX: Reframe to the intended end-shot: a low oblique medium close-up across the raised brass rim focusing near the button's silver bevel, keeping the children positioned together near the threshold with Safia's mustard cuff hovering near the ledge rather than having them stand on opposite sides of a full counter in a wide three-shot.

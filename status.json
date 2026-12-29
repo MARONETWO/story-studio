@@ -1,0 +1,66 @@
+{
+ "ref_SANA": "9a5c24942bf37277",
+ "ref_RASHAD": "7492e51ebbfbfe3f",
+ "ref_SAFIA": "8698b08360aff79d",
+ "ref_PIER_LAMP": "dd18b88cfe84efec",
+ "ref_LUNCHBOX": "8183d52de9102fc6",
+ "ref_BARNABY": "19abf8a68a4982b0",
+ "ref_LENS_RING": "e42db1087e7bc4c8",
+ "ref_V_BUTTON": "3137563530440c02",
+ "shot1": {
+  "finger": "460fbc892339966d",
+  "start": "aa317f43375783dd",
+  "before": "-",
+  "end": "0dec89427bbb1dfa",
+  "end_from": "f2a4c3d842b57ee1"
+ },
+ "shot2": {
+  "finger": "d290a4ad8948050e",
+  "start": "0dec89427bbb1dfa",
+  "before": "0dec89427bbb1dfa",
+  "end": "a64f01b7f12d5fa2",
+  "end_from": "2e95646f50ce0742"
+ },
+ "shot3": {
+  "finger": "6eccde0f5701fac5",
+  "start": "a64f01b7f12d5fa2",
+  "before": "a64f01b7f12d5fa2",
+  "end": "1a39a764dfbe4184",
+  "end_from": "df7418a0570bf369"
+ },
+ "shot4": {
+  "finger": "13751b54a8e1dde1",
+  "start": "1a39a764dfbe4184",
+  "before": "1a39a764dfbe4184",
+  "end": "dba764c0839b2490",
+  "end_from": "9466a1d6d546cf3f"
+ },
+ "shot5": {
+  "finger": "c5885a186f716d3a",
+  "start": "dba764c0839b2490",
+  "before": "dba764c0839b2490",
+  "end": "cb7677fd5622079c",
+  "end_from": "25d42a7245a7e565"
+ },
+ "shot6": {
+  "finger": "b15cf9a2d52fe071",
+  "start": "cb7677fd5622079c",
+  "before": "cb7677fd5622079c",
+  "end": "73a66adcddd27bf0",
+  "end_from": "96978bb36328f850"
+ },
+ "shot7": {
+  "finger": "5a4f13857cec298e",
+  "start": "73a66adcddd27bf0",
+  "before": "73a66adcddd27bf0",
+  "end": "6b51cc112e7473c7",
+  "end_from": "5e79dd8f8f846735"
+ },
+ "shot8": {
+  "finger": "0eaf5ad08166b470",
+  "start": "6b51cc112e7473c7",
+  "before": "6b51cc112e7473c7",
+  "end": "82229c8191e5299d",
+  "end_from": "f9484cd7292f131f"
+ }
+}

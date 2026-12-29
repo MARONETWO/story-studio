@@ -1,0 +1,15 @@
+[Gemini] FAIL on [2]
+1. PASS - Characters and attire closely align with reference sheets.
+2. FAIL - Barnaby faces inward toward the children instead of away toward the harbour.
+3. PASS - Props and lamp illumination states accurately match references.
+4. PASS - Body postures appear natural and eyelines look away from the camera.
+5. PASS - Cold blue-grey dusk atmosphere is captured with no text or fire.
+6. PASS - Sana's neutral expression fits, though Barnaby's complex emotion is understated.
+FIX: Turn Captain Barnaby away from the pier toward the harbour and tighten framing over Sana's shoulder.
+
+[ChatGPT] ABSENT (no complete answer): error HTTP 429 {
+  "error": {
+    "code": "api_key_spend_limit_exceeded",
+    "message": "Your API key has reached its configured spend limit. Update your limit at https://platform.openai.com/goto/api
+
+RESULT: FAIL

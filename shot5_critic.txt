@@ -1,0 +1,24 @@
+[Gemini] 1. PASS: Matches START picture.
+2. FAIL (Advisory): Ends on a wide shot, not the required close-up over Safia's shoulder.
+3. FAIL: Includes an invented, sci-fi beam sound effect, directly violating the "No invented beam sound" instruction.
+4. PASS: Anatomy remains stable.
+5. PASS (Advisory): Characters face the correct direction.
+6. PASS: Identities and outfits are consistent.
+7. PASS: Dusk lighting is correct.
+8. PASS (Advisory): Emotions are adequately portrayed.
+9. FAIL: The light beam renders as a solid 2D graphical overlay that clips straight through the lunchbox lid instead of reflecting off its surface.
+10. FAIL (Advisory): The camera is entirely static, ignoring the detailed rising curve movement.
+11. PASS: Background elements and distances are stable.
+12. PASS (Advisory): Faces maintain appropriate expressions.
+
+VERDICT(single): FAIL
+FIX: Animate the rising curved camera move to end over Safia's shoulder. Remove the magical sound effect from the light turning on. Render the light beam as true illumination that reflects accurately off the metal lid, rather than a solid object intersecting it.
+(hard items failed: [3, 9])
+
+[ChatGPT] ChatGPT critic failed: <HTTPError 429: 'Too Many Requests'> VERDICT(single): PASS
+(hard items failed: [])
+
+(final hard fails after agreement rule: [3, 9])
+
+FINAL VERDICT: FAIL (fails only when a HARD item fails)
+MANUS: ## Problems\n\n1. **Camera is static throughout.** The sampled frames from 0.2s to 4.9s hold essentially the same composition. The required rising curve, move to Safia\u2019s profile, pass by the lamp, and finish over her left shoulder do not happen. This fails the camera-movement rule and shot 5\u2019s specified camera beats.\n\n2. **The opening and ending framings do not match the shot boundaries.** At 0.2s the clip opens on a wide view of all three children, not the required low oblique view across the shelf. It ends on that same wide view, not the close over Safia\u2019s left shoulder that should match shot 6\u2019s start.\n\n3. **Light path and timing are unclear.** The vertical shaft overlaps Rashad in the image and does not visibly land on the lid until after the planned 2.4s switch moment. The reflection is not clearly shown as a clean, right-angle bounce from lid to sea: there is a streak across the near foreground toward Safia and a separate-looking streak at the horizon. The required path should be unmistakable and unobstructed.\n\n4. **Lighting does not hold the specified look.** The opening reads as bright overcast daylight rather than the locked same-night blue-grey d

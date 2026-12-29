@@ -1,0 +1,24 @@
+[Gemini] 1. PASS: The initial framing, character placement, and environmental details match the START picture.
+2. PASS: The final composition generally aligns with the intended END picture layout.
+3. FAIL: Characters walk out of position instead of remaining static; Safia never lowers her hand to the switch as scripted.
+4. FAIL: Safia's body movement is physically unnatural, exhibiting severe morphing and structural shifting between seconds 2 and 4.
+5. FAIL: Safia turns completely around and walks toward the camera, directly violating the absolute rule to remain seaward-facing.
+6. FAIL: Safia's facial features and proportions warp noticeably during her unscripted turn.
+7. PASS: The cold, blue-grey dusk lighting and colour grade are consistent with the previous shot.
+8. FAIL: The characters lack the requested "anxious worry," instead displaying mostly blank expressions.
+9. FAIL: The brass lantern and switch assembly suffer from severe continuity errors, vanishing and reappearing differently.
+10. FAIL: The camera abandons the scripted shallow arc, executing an erratic orbit to the front before snapping back.
+11. PASS: The fishing boat remains small and distant, and the lighthouse lamp remains dark.
+12. FAIL: Faces frequently revert to neutral, empty stares, particularly the non-speaking characters.
+
+VERDICT(single): FAIL
+FIX: Lock character bodies to face the sea at all times; eliminate Safia's turning and walking; strictly follow the scripted shallow camera arc; ensure Safia lowers her hand to rest beside the switch.
+(hard items failed: [3, 4, 5, 6, 9])
+
+[ChatGPT] ChatGPT critic failed: <HTTPError 429: 'Too Many Requests'> VERDICT(single): PASS
+(hard items failed: [])
+
+(final hard fails after agreement rule: [3, 5, 9])
+
+FINAL VERDICT: FAIL (fails only when a HARD item fails)
+MANUS: ## SHOT 3 \u2014 Problems\n\n1. **Lighting and time of day:** From 0\u20136 s, the scene reads as bright overcast daylight, not the specified night in cold blue-grey darkness with a dim horizon rim. The lighthouse stays dark as required, but the boat\u2019s pinpoint lantern and its small halo are not visible.\n\n2. **Camera move and staging:** The clip opens wide behind Rashad rather than tight over Safia\u2019s left shoulder. The camera barely travels at first, then cuts abruptly at about 2.5\u20133 s; Safia turns toward the camera instead of remaining seaward-facing while the camera moves around her. That breaks the planned continuous arc and the camera-moves-not-people rule.\n\n3. **Lantern continuity:** A hanging glass/oil-style lantern appears on the post in the opening; after the cut, the shot shows a different hooded brass fixture and switch. Keep the same fixed brass lantern and switch in the same position throughout. At the end, the hood\u2019s required position above the broad rail-top shelf is not clearly established.\n\n4. **Sound and Foley:** The dialogue is clear, in order, and close to the planned timing; sea, wind, and the decaying foghorn are audible, with no music
