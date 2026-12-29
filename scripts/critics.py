@@ -75,7 +75,7 @@ def roll_call():
     g=_g(EYES,[{"text":"Reply with the single word OK"}]); o=_o([{"type":"input_text","text":"Reply with the single word OK"}])
     if "OK" in g.upper()[:20]: up.append("Gemini")
     if "OK" in o.upper()[:20]: up.append("ChatGPT")
-    try: api.note("Roll call","Gemini said: %r | ChatGPT said: %r"%(g[:160],o[:160]))
+    try: api.note("Roll call","Gemini said: %r | ChatGPT said: %r"%(g[:700],o[:200]))
     except Exception: pass
     if os.environ.get("MANUS_API_KEY"):
         try:
