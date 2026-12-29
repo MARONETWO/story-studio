@@ -1,7 +1,7 @@
 # One approval_id for each amount Mohammed types. It cannot be used twice.
-approval_id=none
-ceiling=0
-dry_run=yes
+approval_id=go8-dec29-0652
+ceiling=8.00
+dry_run=no
 pictures_only=no
 first=1
 last=13
